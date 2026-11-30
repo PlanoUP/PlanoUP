@@ -771,7 +771,7 @@ describe('clientes em processo (cadastro, documentos e histórico)', () => {
 })
 
 // =====================================================================================
-// Legalize Corretor · Fase 01 (migrations 0013 e 0014)
+// Impulsigo Corretor · Fase 01 (migrations 0013 e 0014)
 // =====================================================================================
 describe('CRM: etapas, agenda, propostas e histórico', () => {
   let broker
@@ -896,7 +896,7 @@ describe('planos comerciais (preços de teste)', () => {
     const rows = await as('anon', () => q(`select code, public_name, setup_fee::float, monthly_fee::float from public.plans where audience = 'solo' order by position`))
     assert.deepEqual(rows, [
       { code: 'presenca_pro', public_name: 'PRESENÇA PRO', setup_fee: 990, monthly_fee: 99 },
-      { code: 'legalize_premium', public_name: 'LEGALIZE PREMIUM', setup_fee: 2490, monthly_fee: 249 },
+      { code: 'corretor_premium', public_name: 'PREMIUM', setup_fee: 2490, monthly_fee: 249 },
     ])
   })
 

@@ -4,7 +4,67 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.vercel.app"
+        }
+      ],
+      "destination": "/inicio",
+      "permanent": false
+    },
+    {
+      "source": "/impulsigo",
+      "destination": "/impulsigo/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/inicio",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.vercel.app"
+        }
+      ],
+      "destination": "/impulsigo/index.html"
+    },
+    {
+      "source": "/corretores",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.vercel.app"
+        }
+      ],
+      "destination": "/impulsigo/corretores.html"
+    },
+    {
+      "source": "/imobiliarias",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.vercel.app"
+        }
+      ],
+      "destination": "/impulsigo/imobiliarias.html"
+    },
+    {
+      "source": "/impulsigo/",
+      "destination": "/impulsigo/index.html"
+    },
+    {
+      "source": "/impulsigo/corretores",
+      "destination": "/impulsigo/corretores.html"
+    },
+    {
+      "source": "/impulsigo/imobiliarias",
+      "destination": "/impulsigo/imobiliarias.html"
+    },
     {
       "source": "/corretor/:slug/imovel/:property",
       "destination": "/api/share?slug=:slug&property=:property"
@@ -14,7 +74,7 @@
       "destination": "/api/share?slug=:slug"
     },
     {
-      "source": "/((?!assets/|models/|api/).*)",
+      "source": "/((?!assets/|models/|api/|impulsigo/).*)",
       "destination": "/index.html"
     }
   ],

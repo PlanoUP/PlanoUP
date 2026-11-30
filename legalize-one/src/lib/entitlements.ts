@@ -4,7 +4,7 @@
  * pelo banco (trigger `enforce_property_plan`). Valores PROVISÓRIOS, sem cobrança.
  * Use `hasFeature` / `limitOf` / `canAdd` — nunca compare o código do plano no meio da UI.
  */
-export type PlanCode = 'start' | 'pro' | 'premium' | 'corretor' | 'presenca_pro' | 'legalize_premium'
+export type PlanCode = 'start' | 'pro' | 'premium' | 'corretor' | 'presenca_pro' | 'corretor_premium'
 
 export type Feature =
   | 'model3d'
@@ -101,9 +101,9 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       support: 'whatsapp',
     },
   },
-  legalize_premium: {
-    plan: 'legalize_premium',
-    name: 'Legalize Premium',
+  corretor_premium: {
+    plan: 'corretor_premium',
+    name: 'Premium Corretor',
     limits: { max_properties: 150, max_users: 2, max_brokers: 1 },
     features: {
       model3d: true,

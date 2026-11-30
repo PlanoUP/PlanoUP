@@ -175,7 +175,7 @@ export function buildTables(): Tables {
     client_documents: [],
     client_events: [],
     profiles: [{ id: DEMO.userId, full_name: DEMO.name, is_platform_admin: false }],
-    tenants: [{ id: DEMO.tenantId, name: `${DEMO.name} (demonstração)`, slug: DEMO.accountSlug, status: 'active', kind: 'solo', plan_code: 'legalize_premium' }],
+    tenants: [{ id: DEMO.tenantId, name: `${DEMO.name} (demonstração)`, slug: DEMO.accountSlug, status: 'active', kind: 'solo', plan_code: 'corretor_premium' }],
     tenant_members: [
       { tenant_id: DEMO.tenantId, user_id: DEMO.userId, role: 'owner', tenants: { name: DEMO.name, slug: DEMO.accountSlug } },
     ],
@@ -250,7 +250,7 @@ export function buildTables(): Tables {
     })),
     plans: [
       { code: 'presenca_pro', name: 'Presença Pro', limits: { max_properties: 50, max_users: 1, max_brokers: 1 }, active: true, position: 10 },
-      { code: 'legalize_premium', name: 'Legalize Premium', limits: { max_properties: 150, max_users: 2, max_brokers: 1 }, active: true, position: 11 },
+      { code: 'corretor_premium', name: 'Premium Corretor', limits: { max_properties: 150, max_users: 2, max_brokers: 1 }, active: true, position: 11 },
     ],
   }
 }

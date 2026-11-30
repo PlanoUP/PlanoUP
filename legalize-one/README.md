@@ -207,7 +207,7 @@ Arquitetura, modelo de dados, riscos e roadmap: [`SAAS_AUDIT.md`](./SAAS_AUDIT.m
 - **Imobiliárias internas:** `demo` ("Sua Imobiliária", demonstração com imóveis, contatos e visitas fictícios) e
   `impulsigo` (recebe os pedidos de demonstração da página de venda). Ficam fora dos totais da plataforma
   (`platform.internalSlugs`).
-- **Página de venda do Impulsigo:** `marketing/impulsigo/` (HTML estático, projeto Vercel próprio). O formulário grava
+- **Páginas da Impulsigo:** `public/impulsigo/` (HTML estático servido pelo próprio app: `index.html` = empresa, `corretores.html` = Impulsigo Corretor, `imobiliarias.html` = Impulsigo Imobiliária; em impulsigo.vercel.app ficam em `/inicio`, `/corretores` e `/imobiliarias`; em qualquer outro endereço, em `/impulsigo/`). O formulário grava
   o pedido pela RPC pública `submit_lead` na imobiliária `impulsigo` e dispara o aviso por e-mail.
 - **Pré-visualização:** `/?previa=<endereço-curto>` abre o site de uma imobiliária que ainda não tem domínio
   (faixa "Pré-visualização" no topo; `?previa=sair` volta). `/entrar?previa=<endereço-curto>` mostra o login com a
@@ -218,19 +218,19 @@ Arquitetura, modelo de dados, riscos e roadmap: [`SAAS_AUDIT.md`](./SAAS_AUDIT.m
   para o Supabase não pausar por inatividade; exportação em planilha como cópia de segurança dos dados.
   - Sem backend, `/entrar` informa que o painel ainda não está ativo.
 
-## Legalize Corretor — Fase 01 (em andamento, branch `claude/legalize-corretor-fase-01`)
+## Impulsigo Corretor — Fase 01 (em andamento, branch `claude/legalize-corretor-fase-01`)
 
 Produto para o corretor autônomo sobre a mesma base (conta `kind = 'solo'`). Plano completo, gap por módulo e
-decisões: documento "Legalize Corretor — Auditoria e plano da Fase 01". Marca da plataforma: **Impulsigo** (mantida).
+decisões: documento "Impulsigo Corretor — Auditoria e plano da Fase 01". Marca da plataforma: **Impulsigo** (mantida).
 
 | Entrega | Situação |
 | ------- | -------- |
 | `0013_crm_stages.sql`: funil em 8 etapas (`qualified`, `proposal`) e conta `pending` (cadastro aguardando aprovação) | Testada no PGlite. **Não aplicada no Supabase** |
-| `0014_corretor_fase01.sql`: `crm_tasks` (tarefas/visitas), `proposals`, `lead_events` (histórico por gatilho), preços nos planos + Presença Pro e Legalize Premium, `brokers.social_links`/`seo_description`, RPC `create_solo_account` | Testada no PGlite (12 testes novos). **Não aplicada no Supabase** |
+| `0014_corretor_fase01.sql`: `crm_tasks` (tarefas/visitas), `proposals`, `lead_events` (histórico por gatilho), preços nos planos + Presença Pro e Premium, `brokers.social_links`/`seo_description`, RPC `create_solo_account` | Testada no PGlite (12 testes novos). **Não aplicada no Supabase** |
 | Painel → **Meu site** (`/dashboard/meu-site`): perfil público do corretor sem código (foto, capa, apresentação, atuação, contato, redes, cor, publicar) | Pronto |
 | Painel → **Contatos → Funil**: Kanban por etapa (arrastar no computador, seletor de etapa no celular) + lista | Pronto |
 | Admin da plataforma: contas "Aguardando aprovação" + botão **Aprovar conta** | Pronto |
-| Interface reconhece os planos `corretor`, `presenca_pro` e `legalize_premium` | Pronto |
+| Interface reconhece os planos `corretor`, `presenca_pro` e `corretor_premium` | Pronto |
 
 **Demonstração do corretor autônomo (sem login, sem banco):** abra `/demo` (ou `/demonstracao`). A aba entra no
 modo demonstração (`src/demo`): o app inteiro passa a usar um banco fictício em memória no navegador, com o corretor

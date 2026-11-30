@@ -1,5 +1,5 @@
 -- =====================================================================================
--- Legalize Corretor · Fase 01 — novos valores de enum (só acréscimos).
+-- Impulsigo Corretor · Fase 01 — novos valores de enum (só acréscimos).
 --
 -- Fica numa migration própria porque um valor novo de enum só pode ser usado depois que a
 -- transação que o criou termina (o Supabase aplica cada migration na sua transação).

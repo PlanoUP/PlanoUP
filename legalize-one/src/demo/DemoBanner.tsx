@@ -13,7 +13,7 @@ export function DemoBanner() {
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-[13px] sm:px-6">
         <p className="font-semibold">
           <span className="mr-2 rounded bg-navy-950 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.08em] text-gold-400">DEMONSTRAÇÃO</span>
-          Dados fictícios · nada é salvo
+          Impulsigo Corretor · dados fictícios, nada é salvo
         </p>
         <nav className="ml-auto flex items-center gap-4 font-semibold">
           {onPanel ? (

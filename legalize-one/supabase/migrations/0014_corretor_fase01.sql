@@ -1,5 +1,5 @@
 -- =====================================================================================
--- Legalize Corretor · Fase 01 — CRM (agenda, propostas, histórico), planos comerciais,
+-- Impulsigo Corretor · Fase 01 — CRM (agenda, propostas, histórico), planos comerciais,
 -- redes do corretor e cadastro aberto com aprovação.
 -- Só acréscimos: nenhuma tabela, coluna ou política existente é removida ou muda de sentido.
 -- =====================================================================================
@@ -233,7 +233,7 @@ insert into public.plans (code, name, public_name, audience, position, setup_fee
    array['Site profissional', 'Vitrine de imóveis', 'Integração com WhatsApp', 'CRM básico', 'Indicadores essenciais'],
    '{"max_properties": 50, "max_users": 1, "max_brokers": 1}',
    '{"model3d": false, "virtual_tour": false, "analytics_advanced": false, "reports": false, "premium_listings": false, "custom_domain": false, "qr_codes": false, "support": "whatsapp"}'),
-  ('legalize_premium', 'Legalize Premium', 'LEGALIZE PREMIUM', 'solo', 11, 2490, 249,
+  ('corretor_premium', 'Premium Corretor', 'PREMIUM', 'solo', 11, 2490, 249,
    array['Tudo do Presença Pro', 'Dashboard comercial avançado', 'Relatórios para proprietários', 'QR Codes rastreáveis',
          'Recursos de apresentação premium', 'Acompanhamento ampliado'],
    '{"max_properties": 150, "max_users": 2, "max_brokers": 1}',

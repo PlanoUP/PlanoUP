@@ -192,7 +192,7 @@ function rpc(name: string, args: Row): unknown {
       return t.broker_testimonials
     case 'tenant_entitlements':
       return {
-        plan: 'legalize_premium',
+        plan: 'corretor_premium',
         limits: { max_properties: 150, max_users: 2, max_brokers: 1 },
         features: { model3d: true, virtual_tour: true, analytics_advanced: true, reports: true, premium_listings: true, custom_domain: false, qr_codes: true, support: 'priority' },
         usage: { properties: t.properties.filter((p) => p.status !== 'archived').length, users: 1, brokers: 1 },
