@@ -432,3 +432,13 @@ chamadas `unsplash(...)` por `storageImage(...)` nos dados, sem alterar componen
 - `/corretores` segue a ordem: início, por que ter, soluções, como funciona (demonstração em 3 níveis; no celular o painel só carrega quando pedido), personalizar (5 etapas, Editar/Ver prévia no celular), diferenciais, planos (o que inclui + comparação sob demanda), como contratar, dúvidas, formulário.
 - Condições comerciais ficam em `src/marketing/offer.ts`. `COMMERCIAL_WHATSAPP` está vazio de propósito: o botão de WhatsApp comercial só aparece quando o número oficial for definido.
 - Auditoria: `auditoria-impulsigo/refinamento/RELATORIO.md`.
+
+## Planos do corretor, limites e diferenciais (Fases 1 e 2 — branch `claude/impulsigo-comercial-fase2`)
+
+- Planos: Presença Pro (R$ 69,90, 50 imóveis, 20 fotos/imóvel) e Premium (R$ 119,90, 150 imóveis, 30 fotos, 3 vídeos), implantação gratuita.
+  Fonte única: `src/lib/entitlements.ts` (painel) + `supabase/migrations/0015_planos_comerciais.sql` (banco); `src/__tests__/plans.test.ts` confere que batem com `src/marketing/offer.ts`.
+- Limites validados no banco: trigger `property_media_plan` (fotos e vídeos) e `enforce_property_plan` (imóveis).
+- Fotos: 1920 px, WebP com qualidade adaptativa (~150–300 KB) e miniatura de 640 px para os cards (`src/dashboard/mediaApi.ts`).
+- Cartão de visita digital: `/corretor/:slug/cartao` (vCard, compartilhar, QR). QR Code por imóvel (Premium) no editor do imóvel. Vídeos do YouTube/Vimeo (Premium, migration 0016).
+- QR gerado no navegador (`src/lib/qr.ts`, biblioteca `uqr` carregada sob demanda).
+- Publicação, backup, reversão e projeção de custos: `docs/PUBLICACAO-PLANOS-CORRETOR.md`.
