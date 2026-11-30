@@ -1,3 +1,5 @@
+// `/demo`: liga a demonstração do corretor (dados fictícios, sem login) antes do roteador e do backend.
+import './demo/boot'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter-tight'
 import './index.css'

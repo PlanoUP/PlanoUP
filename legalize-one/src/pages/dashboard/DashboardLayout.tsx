@@ -8,7 +8,7 @@ import { PlatformMark } from '@/components/ui/PlatformMark'
 import { WorkspaceProvider } from '@/dashboard/WorkspaceProvider'
 import { countNewLeads } from '@/dashboard/leadsApi'
 import { visibleNav, type NavItem } from '@/dashboard/nav'
-import { useWorkspaceState } from '@/dashboard/workspace'
+import { roleLabelOf, useWorkspaceState } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { ROLE_LABELS } from '@/lib/permissions'
 import { cn } from '@/utils/cn'
@@ -53,7 +53,7 @@ function Shell() {
   const auth = useAuth()
   const { current } = useWorkspaceState()
   const location = useLocation()
-  const nav = visibleNav(current?.role, auth.isPlatformAdmin, Boolean(current?.brokerId))
+  const nav = visibleNav(current?.role, auth.isPlatformAdmin, Boolean(current?.brokerId), current?.kind === 'solo')
   // Administrador da plataforma: ambiente próprio (azul, marca Impulsigo, menu separado em plataforma × imobiliária).
   const platformView = auth.isPlatformAdmin
   const groups = platformView
@@ -62,8 +62,13 @@ function Shell() {
         { title: current ? `Em foco: ${current.tenantName}` : 'Imobiliária', items: nav.filter((i) => !i.end && !i.platformOnly) },
       ]
     : [{ title: null, items: nav }]
-  const roleLabel = platformView ? ROLE_LABELS.platform_admin : current ? ROLE_LABELS[current.role] : null
-  const mobileNav: NavItem[] = [...nav.filter((i) => !i.secondary), { to: '/dashboard/mais', label: 'Mais', icon: Menu }]
+  const roleLabel = platformView ? ROLE_LABELS.platform_admin : current ? roleLabelOf(current, ROLE_LABELS) : null
+  // Barra do celular: rótulos curtos ("Meus imóveis" → "Imóveis").
+  const shortLabel = (label: string) => label.replace(/^Meus /, '').replace(/^./, (c) => c.toUpperCase())
+  const mobileNav: NavItem[] = [
+    ...nav.filter((i) => !i.secondary).map((i) => ({ ...i, label: shortLabel(i.label) })),
+    { to: '/dashboard/mais', label: 'Mais', icon: Menu },
+  ]
   // Senha temporária ou (admin da plataforma) verificação em duas etapas pendente: só "Minha conta".
   const mustChange = (auth.mustChangePassword || auth.mfa === 'enroll_required') && location.pathname !== '/dashboard/conta'
   // Recalcula ao navegar (ex.: depois de atender um contato novo).

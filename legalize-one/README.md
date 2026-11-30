@@ -232,6 +232,13 @@ decisões: documento "Legalize Corretor — Auditoria e plano da Fase 01". Marca
 | Admin da plataforma: contas "Aguardando aprovação" + botão **Aprovar conta** | Pronto |
 | Interface reconhece os planos `corretor`, `presenca_pro` e `legalize_premium` | Pronto |
 
+**Demonstração do corretor autônomo (sem login, sem banco):** abra `/demo` (ou `/demonstracao`). A aba entra no
+modo demonstração (`src/demo`): o app inteiro passa a usar um banco fictício em memória no navegador, com o corretor
+Lucas Andrade, 8 imóveis, 14 contatos em todas as etapas e indicadores. Painel (`/dashboard`) e site público
+(`/corretor/demo`) funcionam juntos — um contato enviado pelo site aparece no CRM. Faixa "DEMONSTRAÇÃO" em todas as
+telas; nada vai ao Supabase; "Sair" (ou fechar a aba) desliga. O painel reconhece conta `solo` (corretor autônomo):
+menu sem Equipe/Clientes/Minha imobiliária e textos de corretor.
+
 **Compatível antes e depois da migração:** `src/dashboard/schema.ts` verifica se a tabela `crm_tasks` existe. Sem as
 migrations, o painel usa o funil de 6 etapas e o "Meu site" sem as redes extras — o mesmo build roda nos dois bancos.
 (O navegador registra um 404 dessa verificação enquanto o banco não for migrado; é esperado.)

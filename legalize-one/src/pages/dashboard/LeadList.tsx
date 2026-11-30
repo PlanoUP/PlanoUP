@@ -111,7 +111,7 @@ export default function LeadList() {
         <div>
           <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Contatos</h1>
           <p className="mt-1 text-[14.5px] text-slate">
-            {ws.can('leads.view_all') ? 'Todos os contatos da imobiliária.' : 'Contatos sob sua responsabilidade.'}
+            {ws.kind === 'solo' ? 'Quem procurou você pelo site, WhatsApp e indicações.' : ws.can('leads.view_all') ? 'Todos os contatos da imobiliária.' : 'Contatos sob sua responsabilidade.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

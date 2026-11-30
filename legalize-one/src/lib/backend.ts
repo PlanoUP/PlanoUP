@@ -1,4 +1,5 @@
 import { integrations } from '@/config/site'
+import { isDemoMode } from '@/demo/mode'
 
 /**
  * MODO DUPLO da plataforma.
@@ -10,6 +11,7 @@ import { integrations } from '@/config/site'
  * entra no frontend.
  */
 export function isBackendEnabled(): boolean {
+  if (isDemoMode()) return true
   const { url, anonKey } = integrations.supabase
   return Boolean(url && anonKey)
 }

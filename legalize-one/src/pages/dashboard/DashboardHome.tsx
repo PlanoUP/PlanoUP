@@ -5,7 +5,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { isOpenLead, listLeads } from '@/dashboard/leadsApi'
 import { PlatformOverview } from '@/dashboard/PlatformOverview'
 import { listProperties, STATUS_LABELS, type PropertyStatus } from '@/dashboard/propertiesApi'
-import { useWorkspace } from '@/dashboard/workspace'
+import { roleLabelOf, useWorkspace } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { limitOf, parseEntitlements, PLANS } from '@/lib/entitlements'
@@ -64,7 +64,7 @@ export default function DashboardHome() {
                 Olá{auth.fullName ? `, ${auth.fullName.split(' ')[0]}` : ''}!
               </h1>
               <p className="mt-1 text-[15px] text-slate">
-                {ws.tenantName} · {ROLE_LABELS[ws.role]}
+                {ws.kind === 'solo' ? roleLabelOf(ws, ROLE_LABELS) : `${ws.tenantName} · ${ROLE_LABELS[ws.role]}`}
               </p>
             </>
           )}
@@ -89,7 +89,7 @@ export default function DashboardHome() {
             {leads ? (newLeads === 1 ? '1 contato novo' : `${newLeads} contatos novos`) : 'Contatos'}
           </span>
           <span className="block text-[14px] text-white/70">
-            {leads ? `${openLeads} em aberto · ${ws.can('leads.view_all') ? 'toda a imobiliária' : 'sob sua responsabilidade'}` : 'Carregando…'}
+            {leads ? `${openLeads} em aberto · ${ws.kind === 'solo' ? 'na sua carteira' : ws.can('leads.view_all') ? 'toda a imobiliária' : 'sob sua responsabilidade'}` : 'Carregando…'}
           </span>
         </span>
         <ArrowRight className="size-5 shrink-0 text-gold-400" aria-hidden="true" />

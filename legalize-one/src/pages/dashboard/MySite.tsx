@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { ACCENT_COLORS } from '@/broker/profile'
 import type { BrokerAccent } from '@/broker/types'
 import { Button } from '@/components/ui/Button'
+import { isDemoMode } from '@/demo/mode'
 import { getMySite, saveMySite, uploadSiteImage, type MySite as MySiteData } from '@/dashboard/brokerSiteApi'
 import {
   SOCIAL_KEYS,
@@ -89,7 +90,7 @@ function Editor({ initial }: { initial: MySiteData }) {
           <p className="mt-1 text-[14.5px] text-slate">Sua página profissional: apresentação, imóveis e contato pelo WhatsApp.</p>
         </div>
         {pageUrl && saved.published && !pending && (
-          <a href={pageUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+          <a href={pageUrl} {...(isDemoMode() ? {} : { target: '_blank', rel: 'noreferrer' })} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
             Ver minha página <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
         )}

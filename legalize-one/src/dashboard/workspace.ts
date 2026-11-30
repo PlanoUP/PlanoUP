@@ -9,6 +9,13 @@ export interface Workspace {
   role: Role
   /** Cadastro de corretor do usuário nesta imobiliária (corretores criam imóveis em nome próprio). */
   brokerId: string | null
+  /** `solo` = corretor autônomo (sem imobiliária): menu e textos do painel mudam. */
+  kind: 'agency' | 'solo'
+}
+
+/** Como o papel aparece no painel ("Corretor autônomo" para o dono de uma conta solo). */
+export function roleLabelOf(ws: Pick<Workspace, 'role' | 'kind'>, labels: Record<Role, string>): string {
+  return ws.kind === 'solo' && ws.role === 'owner' ? 'Corretor autônomo' : labels[ws.role]
 }
 
 export interface WorkspaceState {

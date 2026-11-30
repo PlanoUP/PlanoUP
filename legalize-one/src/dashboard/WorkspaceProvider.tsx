@@ -47,24 +47,32 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const active = options.find((o) => o.tenantId === selected) ?? options[0] ?? null
   const membership = active ? auth.memberships.find((m) => m.tenantId === active.tenantId) : undefined
 
-  const { data: brokerId, loading: loadingBroker } = useAsyncData(async () => {
-    if (!active || !auth.userId) return null
+  const { data: extra, loading: loadingBroker } = useAsyncData(async () => {
+    if (!active || !auth.userId) return { brokerId: null, kind: 'agency' as const }
     const supabase = await requireSupabase()
-    const { data } = await supabase
-      .from('brokers')
-      .select('id')
-      .eq('tenant_id', active.tenantId)
-      .eq('user_id', auth.userId)
-      .eq('active', true)
-      .maybeSingle()
-    return (data?.id as string | undefined) ?? null
+    const [{ data }, { data: tenant }] = await Promise.all([
+      supabase
+        .from('brokers')
+        .select('id')
+        .eq('tenant_id', active.tenantId)
+        .eq('user_id', auth.userId)
+        .eq('active', true)
+        .maybeSingle(),
+      supabase.from('tenants').select('kind').eq('id', active.tenantId).maybeSingle(),
+    ])
+    return {
+      brokerId: (data?.id as string | undefined) ?? null,
+      kind: tenant?.kind === 'solo' ? ('solo' as const) : ('agency' as const),
+    }
   }, `${active?.tenantId}:${auth.userId}`)
+  const brokerId = extra?.brokerId
+  const kind = extra?.kind ?? 'agency'
 
   const allowed = Boolean(active && (membership || auth.isPlatformAdmin))
   const role = membership?.role ?? 'platform_admin'
   const current = useMemo<Workspace | null>(
-    () => (active && allowed ? { ...active, role, brokerId: brokerId ?? null } : null),
-    [active, allowed, role, brokerId],
+    () => (active && allowed ? { ...active, role, brokerId: brokerId ?? null, kind } : null),
+    [active, allowed, role, brokerId, kind],
   )
 
   const select = useCallback((tenantId: string) => {
