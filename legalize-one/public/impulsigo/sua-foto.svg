@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6edf7"/>
+      <stop offset="1" stop-color="#c9d5e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#g)"/>
+  <circle cx="320" cy="300" r="120" fill="#9fb0c9"/>
+  <path d="M90 800c0-150 103-260 230-260s230 110 230 260z" fill="#9fb0c9"/>
+  <text x="320" y="740" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600" fill="#5b6782">Sua foto aqui</text>
+</svg>

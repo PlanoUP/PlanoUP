@@ -46,6 +46,15 @@ export type AnalyticsEvent =
   | 'property_contact_request_opened'
   // Página do corretor
   | 'share_clicked'
+  // Páginas da Impulsigo (só dataLayer/GTM, quando instalado — nada é gravado no banco)
+  | 'impulsigo_demo_viewed'
+  | 'live_panel_action'
+  | 'before_after_used'
+  | 'builder_started'
+  | 'builder_template_changed'
+  | 'builder_completed'
+  | 'plan_selected'
+  | 'contract_requested'
 
 type EventPayload = Record<string, string | number | boolean | undefined>
 

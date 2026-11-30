@@ -6,6 +6,10 @@ export const PropertyDetails = lazy(() => import('@/pages/PropertyDetails'))
 export const Sell = lazy(() => import('@/pages/Sell'))
 export const Privacy = lazy(() => import('@/pages/Privacy'))
 
+// Páginas da Impulsigo (marca-mãe): empresa e Impulsigo Corretor.
+export const ImpulsigoHome = lazy(() => import('@/pages/impulsigo/ImpulsigoHome'))
+export const ImpulsigoCorretor = lazy(() => import('@/pages/impulsigo/ImpulsigoCorretor'))
+
 // Página profissional do corretor (/corretor/:slug).
 export const BrokerLayout = lazy(() => import('@/pages/broker/BrokerLayout'))
 export const BrokerProfile = lazy(() => import('@/pages/broker/BrokerProfile'))

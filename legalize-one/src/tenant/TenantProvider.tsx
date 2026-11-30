@@ -12,7 +12,16 @@ type Status = 'ready' | 'loading' | 'not_found' | 'error'
  * Sem backend: pronto imediatamente com a marca padrão (sem tela intermediária — V1 intacta).
  * Com backend: tela neutra curta enquanto resolve (evita mostrar a marca errada).
  */
+/** Páginas da Impulsigo (marca-mãe): não dependem da imobiliária do endereço. */
+const PLATFORM_PATHS = ['/inicio', '/corretores']
+const isPlatformPage = () => typeof window !== 'undefined' && PLATFORM_PATHS.includes(window.location.pathname.replace(/\/+$/, ''))
+
 export function TenantProvider({ children }: { children: ReactNode }) {
+  if (isPlatformPage()) return children
+  return <TenantResolver>{children}</TenantResolver>
+}
+
+function TenantResolver({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>(() => (isBackendEnabled() ? 'loading' : 'ready'))
   const [brokerPage, setBrokerPage] = useState(false)
 

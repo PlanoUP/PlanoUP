@@ -25,23 +25,11 @@
   "rewrites": [
     {
       "source": "/inicio",
-      "has": [
-        {
-          "type": "host",
-          "value": "impulsigo.vercel.app"
-        }
-      ],
-      "destination": "/impulsigo/index.html"
+      "destination": "/impulsigo.html"
     },
     {
       "source": "/corretores",
-      "has": [
-        {
-          "type": "host",
-          "value": "impulsigo.vercel.app"
-        }
-      ],
-      "destination": "/impulsigo/corretores.html"
+      "destination": "/impulsigo.html"
     },
     {
       "source": "/imobiliarias",

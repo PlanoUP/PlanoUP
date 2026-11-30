@@ -30,6 +30,8 @@ import {
   Team,
   TenantSettingsPage,
   MySite,
+  ImpulsigoHome,
+  ImpulsigoCorretor,
 } from './lazyPages'
 
 function withSuspense(node: ReactNode) {
@@ -49,6 +51,9 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
+  // Páginas da Impulsigo: fora do site da imobiliária (layout e marca próprios).
+  { path: 'inicio', element: withSuspense(<ImpulsigoHome />), errorElement: <NotFound /> },
+  { path: 'corretores', element: withSuspense(<ImpulsigoCorretor />), errorElement: <NotFound /> },
   {
     // Página profissional do corretor: layout próprio (o corretor é a marca); a página do imóvel é a mesma do site.
     path: 'corretor/:brokerSlug',

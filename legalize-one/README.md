@@ -405,3 +405,14 @@ URLs de imagem são montadas em `src/lib/images.ts`:
 O `SmartImage` exibe a ilustração arquitetônica (`SceneArt`) enquanto a foto carrega, se ela falhar ou se a URL
 estiver vazia — a experiência não depende do Unsplash estar disponível. Migrar para o Supabase Storage é trocar as
 chamadas `unsplash(...)` por `storageImage(...)` nos dados, sem alterar componentes.
+
+## Páginas da Impulsigo no app (P0 — branch `claude/impulsigo-experiencia-p0`)
+
+- `/inicio` (empresa) e `/corretores` (Impulsigo Corretor) são páginas React (`src/pages/impulsigo`, `src/marketing`).
+  Não passam pela resolução de imobiliária (`PLATFORM_PATHS` em `TenantProvider`).
+- Personalizador "Veja como seria o seu site" (`src/marketing/corretor/SiteBuilder.tsx`): usa o mesmo topo do site
+  publicado (`src/broker/BrokerHeroView.tsx`, modelos signature/modern/essential). Nada sai do navegador.
+- Contato comercial: `src/marketing/contract.ts` (RPC `submit_lead` na conta da Impulsigo). Não cria conta nem cobra.
+- Planos e Programa Fundadores: `src/marketing/offer.ts` (`FOUNDERS_OFFER.enabled = false`; prévia com `?previa=fundadores`).
+- `npm run build` também gera `dist/impulsigo.html` (Open Graph da Impulsigo), servido em `/inicio` e `/corretores`.
+- Auditoria com capturas antes/depois, gravações e relatório: `auditoria-impulsigo/`.
