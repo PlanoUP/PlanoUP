@@ -307,7 +307,7 @@ function Preview({ form, accentHex }: { form: SiteForm; accentHex: string }) {
       />
       <div className="-mt-9 px-4 pb-4">
         <span className="flex size-[72px] items-center justify-center overflow-hidden rounded-full border-4 border-white bg-navy-950 font-display text-[22px] font-bold text-gold-400">
-          {form.photo_url ? <img src={form.photo_url} alt="" className="size-full object-cover" /> : initials || '?'}
+          {form.photo_url ? <img src={form.photo_url} alt="" className="size-full object-cover object-top" /> : initials || '?'}
         </span>
         <p className="mt-2 truncate font-display text-[17px] font-bold text-navy-950">{form.name || 'Seu nome'}</p>
         <p className="truncate text-[12.5px] text-slate">
@@ -352,7 +352,7 @@ function ImagePicker({
             round ? 'size-20 rounded-full' : 'h-20 w-36 rounded-xl',
           )}
         >
-          {url ? <img src={url} alt="" className="size-full object-cover" /> : <ImagePlus className="size-5 text-slate" aria-hidden="true" />}
+          {url ? <img src={url} alt="" className="size-full object-cover object-top" /> : <ImagePlus className="size-5 text-slate" aria-hidden="true" />}
         </span>
         <label
           className={cn(

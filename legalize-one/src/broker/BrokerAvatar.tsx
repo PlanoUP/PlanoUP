@@ -10,7 +10,7 @@ export function BrokerAvatar({ name, photoUrl, className }: { name: string; phot
     .map((w) => w[0]?.toUpperCase())
     .join('')
   return photoUrl ? (
-    <img src={photoUrl} alt={`Foto de ${name}`} className={cn('rounded-full bg-sand object-cover', className)} loading="eager" decoding="async" />
+    <img src={photoUrl} alt={`Foto de ${name}`} className={cn('rounded-full bg-sand object-cover object-top', className)} loading="eager" decoding="async" />
   ) : (
     <span aria-hidden="true" className={cn('flex items-center justify-center rounded-full bg-navy-950 font-display font-bold text-white', className)}>
       {initials}

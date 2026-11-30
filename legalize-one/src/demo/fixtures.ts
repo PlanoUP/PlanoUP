@@ -87,7 +87,7 @@ function buildProperties(): { rows: Row[]; media: Row[] } {
       broker_name: DEMO.name,
       broker_creci: 'CRECI 00000-F (demonstração)',
       broker_whatsapp: null,
-      broker_photo_url: '/demo/corretor-demo.svg',
+      broker_photo_url: '/demo/corretor-demo-foto.webp',
     })
     p.gallery.forEach((g, j) =>
       media.push({
@@ -226,7 +226,7 @@ export function buildTables(): Tables {
         phone: null,
         email: null,
         instagram_url: null,
-        photo_url: '/demo/corretor-demo.svg',
+        photo_url: '/demo/corretor-demo-foto.webp',
         cover_url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=70',
         logo_url: null,
         accent_color: 'navy',
