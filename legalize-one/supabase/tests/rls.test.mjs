@@ -979,8 +979,9 @@ describe('limites dos planos do corretor (validados no banco)', () => {
     ])
   })
 
-  test('a migration 0015 pode ser aplicada de novo sem efeito colateral', async () => {
+  test('as migrations 0015 e 0016 podem ser aplicadas de novo sem efeito colateral', async () => {
     await db.exec(sql('migrations/0015_planos_comerciais.sql'))
+    await db.exec(sql('migrations/0016_videos_imoveis.sql'))
     const rows = await q(`select code, monthly_fee::float as fee, limits ->> 'max_photos_per_property' as photos from public.plans where code in ('presenca_pro', 'corretor_premium') order by position`)
     assert.deepEqual(rows, [
       { code: 'presenca_pro', fee: 69.9, photos: '20' },
@@ -988,5 +989,50 @@ describe('limites dos planos do corretor (validados no banco)', () => {
     ])
     const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1`, [prop])
     assert.equal(n, 30)
+  })
+})
+
+describe('vídeos nos anúncios (Premium, só links do YouTube/Vimeo)', () => {
+  let solo
+  let prop
+  const video = (url, extra = {}) => q(`insert into public.property_media (tenant_id, property_id, kind, url, storage_path) values ($1, $2, 'video', $3, $4) returning id`,
+    [solo, prop, url, extra.storage_path ?? null])
+
+  before(async () => {
+    solo = (await q(`select id from public.tenants where slug = 'bia-lima'`))[0].id
+    // O Presença Pro desta conta já está no limite de 50 imóveis (teste anterior): cria no Premium.
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'corretor_premium')`, [solo]))
+    prop = (await as('newbie', () => q(`insert into public.properties (tenant_id, title, type, neighborhood, city) values ($1, 'Cobertura com vídeo', 'cobertura', 'Ponta Negra', 'Natal') returning id`, [solo])))[0].id
+  })
+
+  test('Presença Pro não cadastra vídeo', async () => {
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+    await as('newbie', () => rejects(video('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), /plan_feature_unavailable:property_videos/))
+  })
+
+  test('Premium: até 3 vídeos por imóvel, só links válidos e sem arquivo', async () => {
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'corretor_premium')`, [solo]))
+    await as('newbie', () => video('https://www.youtube.com/watch?v=dQw4w9WgXcQ'))
+    await as('newbie', () => video('https://vimeo.com/123456789'))
+    await as('newbie', () => rejects(video('https://evil.example.com/v.mp4'), /invalid_video_url/))
+    await as('newbie', () => rejects(video('javascript:alert(1)'), /invalid_video_url/))
+    await as('newbie', () => rejects(video('https://youtu.be/dQw4w9WgXcQ', { storage_path: `${solo}/${prop}/v.mp4` }), /invalid_video_url/))
+    await as('newbie', () => video('https://youtu.be/dQw4w9WgXcQ'))
+    await as('newbie', () => rejects(video('https://youtu.be/aaaaaaaaaaa'), /plan_limit_reached:max_videos_per_property/))
+    // Trocar o link de um vídeo existente vale a mesma validação.
+    await as('newbie', () => rejects(q(`update public.property_media set url = 'https://evil.example.com/x' where property_id = $1 and kind = 'video' and url like 'https://vimeo%'`, [prop]), /invalid_video_url/))
+  })
+
+  test('fotos continuam com o limite do plano e não contam como vídeo', async () => {
+    await as('newbie', () => q(`insert into public.property_media (tenant_id, property_id, storage_path) values ($1, $2, 'x.webp')`, [solo, prop]))
+    const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1 and kind = 'video'`, [prop])
+    assert.equal(n, 3)
+  })
+
+  test('outra conta não cadastra vídeo no imóvel do corretor; downgrade não apaga vídeos', async () => {
+    await as('ownerA', () => rejects(q(`insert into public.property_media (tenant_id, property_id, kind, url) values ($1, $2, 'video', 'https://youtu.be/bbbbbbbbbbb')`, [solo, prop]), /row-level security|max_videos/))
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+    const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1 and kind = 'video'`, [prop])
+    assert.equal(n, 3)
   })
 })

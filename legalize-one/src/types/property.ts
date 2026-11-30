@@ -1,4 +1,5 @@
 import type { SceneArtVariant } from './media'
+import type { VideoEmbed } from '@/lib/video'
 import type { Model3DConfig } from './model3d'
 import type { PropertyTour } from './tour'
 
@@ -52,6 +53,8 @@ export interface Property {
   /** Imagem de capa exibida antes do carregamento (nunca baixa o GLB). */
   model3DPoster?: string
   model3DConfig?: Model3DConfig
+  /** Vídeos hospedados no YouTube/Vimeo (plano Premium do corretor). */
+  videos?: VideoEmbed[]
 }
 
 export interface PropertyWithTour extends Property {

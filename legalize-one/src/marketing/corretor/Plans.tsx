@@ -97,6 +97,19 @@ export function Plans() {
                 </tr>
               </thead>
               <tbody>
+                {(
+                  [
+                    ['Imóveis ativos', (p: (typeof PLANS)[number]) => `até ${p.maxProperties}`],
+                    ['Fotos por imóvel', (p: (typeof PLANS)[number]) => `até ${p.maxPhotos}`],
+                  ] as const
+                ).map(([label, value]) => (
+                  <tr key={label} className="border-b border-ipg-navy/6">
+                    <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">{label}</th>
+                    {PLANS.map((p) => (
+                      <td key={p.id} className="py-3 text-center text-[13.5px] font-semibold text-ipg-navy">{value(p)}</td>
+                    ))}
+                  </tr>
+                ))}
                 {COMPARISON.map((c) => (
                   <tr key={c.label} className="border-b border-ipg-navy/6 last:border-0">
                     <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">{c.label}</th>

@@ -26,6 +26,7 @@ export const ImpulsigoCorretor = preloadable(() => import('@/pages/impulsigo/Imp
 // Página profissional do corretor (/corretor/:slug).
 export const BrokerLayout = lazy(() => import('@/pages/broker/BrokerLayout'))
 export const BrokerProfile = lazy(() => import('@/pages/broker/BrokerProfile'))
+export const BusinessCard = lazy(() => import('@/pages/broker/BusinessCard'))
 
 // Área logada (painel): nada disso é baixado por quem só navega no site.
 export const AuthRoot = lazy(() => import('@/pages/auth/AuthRoot'))

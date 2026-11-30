@@ -38,7 +38,7 @@ async function fetchCatalog(id: string, brokerSlug: string | null): Promise<Prop
   const { data: media, error: mediaError } = await supabase
     .rpc(source.media, source.args)
     .select('property_id, kind, url, storage_path, alt, position, is_cover, metadata')
-    .eq('kind', 'photo')
+    .in('kind', ['photo', 'video'])
     .order('position')
   if (mediaError) throw mediaError
   for (const row of list) tourCache.set(row.id, row.virtual_tour)

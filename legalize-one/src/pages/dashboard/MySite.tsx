@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { ACCENT_COLORS } from '@/broker/profile'
 import type { BrokerAccent } from '@/broker/types'
 import { Button } from '@/components/ui/Button'
+import { QrPanel } from '@/components/ui/QrPanel'
 import { isDemoMode } from '@/demo/mode'
 import { getMySite, saveMySite, uploadSiteImage, type MySite as MySiteData } from '@/dashboard/brokerSiteApi'
 import {
@@ -133,6 +134,27 @@ function Editor({ initial }: { initial: MySiteData }) {
           </div>
           <Preview form={form} accentHex={accentHex} />
         </div>
+      </Section>
+
+      <Section
+        title="Cartão de visita digital"
+        description="Uma página compacta com sua foto, CRECI e contatos, para mandar no WhatsApp ou mostrar pelo QR Code. Usa os dados desta tela."
+      >
+        {saved.published && saved.slug ? (
+          <div className="space-y-4">
+            <QrPanel url={`${window.location.origin}/corretor/${saved.slug}/cartao`} title="Meu cartão de visita digital" fileName={`cartao-${saved.slug}.png`} />
+            <a
+              href={`/corretor/${saved.slug}/cartao`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800"
+            >
+              Abrir o cartão <ExternalLink className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        ) : (
+          <p className="rounded-2xl bg-sand p-4 text-[14.5px] text-navy-950">O cartão fica disponível assim que a sua página estiver publicada.</p>
+        )}
       </Section>
 
       <Section title="Apresentação">

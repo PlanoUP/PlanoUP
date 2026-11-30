@@ -4,6 +4,10 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Field, inputClass as input, Section } from '@/dashboard/FormParts'
 import { PhotoManager } from '@/dashboard/PhotoManager'
+import { usePublicLinks } from '@/dashboard/publicLinks'
+import { usePlan } from '@/dashboard/usePlan'
+import { VideoManager } from '@/dashboard/VideoManager'
+import { QrPanel } from '@/components/ui/QrPanel'
 import { StatusBadge } from '@/dashboard/StatusBadge'
 import { listPhotos } from '@/dashboard/mediaApi'
 import {
@@ -117,6 +121,8 @@ function AmenitiesInput({ value, onChange, disabled }: { value: string[]; onChan
 
 function Editor({ record }: { record: PropertyRecord | null }) {
   const ws = useWorkspace()
+  const links = usePublicLinks(ws)
+  const plan = usePlan(ws.tenantId)
   const auth = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -212,9 +218,9 @@ function Editor({ record }: { record: PropertyRecord | null }) {
         </h1>
         {!isNew && <StatusBadge status={savedStatus} />}
       </div>
-      {!isNew && savedStatus === 'published' && (
+      {!isNew && savedStatus === 'published' && links.propertyUrl(record.slug) && (
         <a
-          href={`/imovel/${record.slug}`}
+          href={links.propertyUrl(record.slug) ?? undefined}
           target="_blank"
           rel="noreferrer"
           className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800"
@@ -437,6 +443,18 @@ function Editor({ record }: { record: PropertyRecord | null }) {
         {!isNew && (
           <Section title="Fotos" description="A capa aparece nos cards do site; a ordem é a da galeria do anúncio.">
             <PhotoManager tenantId={ws.tenantId} propertyId={record.id} title={values.title || record.title} editable={editable} />
+          </Section>
+        )}
+
+        {!isNew && (
+          <Section title="Vídeos" description="Do YouTube ou do Vimeo. O vídeo aparece no anúncio e só carrega quando o visitante clicar.">
+            <VideoManager tenantId={ws.tenantId} propertyId={record.id} editable={editable} />
+          </Section>
+        )}
+
+        {!isNew && savedStatus === 'published' && plan?.features.qr_codes && links.propertyUrl(record.slug) && (
+          <Section title="QR Code do imóvel" description="Para placa, panfleto ou vitrine: leva direto à página deste imóvel.">
+            <QrPanel url={links.propertyUrl(record.slug)!} title={record.title} fileName={`qr-${record.slug}.png`} />
           </Section>
         )}
 

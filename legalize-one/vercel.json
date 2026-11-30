@@ -58,6 +58,10 @@
       "destination": "/api/share?slug=:slug&property=:property"
     },
     {
+      "source": "/corretor/:slug/cartao",
+      "destination": "/api/share?slug=:slug"
+    },
+    {
       "source": "/corretor/:slug",
       "destination": "/api/share?slug=:slug"
     },

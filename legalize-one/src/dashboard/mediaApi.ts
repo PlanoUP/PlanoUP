@@ -190,3 +190,43 @@ export async function setCover(tenantId: string, propertyId: string, photo: Pane
     .eq('id', propertyId)
   if (error) fail(error)
 }
+
+// ---------------------------------------------------------------------------
+// Vídeos (Premium): só o link do YouTube/Vimeo. O banco valida plano, quantidade e endereço.
+// ---------------------------------------------------------------------------
+export interface PanelVideo {
+  id: string
+  url: string
+  position: number
+}
+
+export async function listVideos(propertyId: string): Promise<PanelVideo[]> {
+  const supabase = await requireSupabase()
+  const { data, error } = await supabase
+    .from('property_media')
+    .select('id, url, position')
+    .eq('property_id', propertyId)
+    .eq('kind', 'video')
+    .order('position')
+  if (error) fail(error)
+  return (data ?? []).map((m) => ({ id: m.id as string, url: (m.url as string | null) ?? '', position: m.position as number }))
+}
+
+export async function addVideo(tenantId: string, propertyId: string, url: string, position: number): Promise<void> {
+  const supabase = await requireSupabase()
+  const { error } = await supabase.from('property_media').insert({
+    tenant_id: tenantId,
+    property_id: propertyId,
+    kind: 'video',
+    url,
+    position,
+    is_cover: false,
+  })
+  if (error) fail(error)
+}
+
+export async function deleteVideo(video: PanelVideo): Promise<void> {
+  const supabase = await requireSupabase()
+  const { error } = await supabase.from('property_media').delete().eq('id', video.id)
+  if (error) fail(error)
+}

@@ -1,4 +1,5 @@
 import { storagePublicUrl } from '@/lib/images'
+import { parseVideoUrl, type VideoEmbed } from '@/lib/video'
 import type { SceneArtVariant } from '@/types/media'
 import type { Model3DConfig } from '@/types/model3d'
 import type { Property, PropertyImage, PropertyType } from '@/types/property'
@@ -109,6 +110,11 @@ export function mapPublicProperty(row: PublicPropertyRow, media: PublicMediaRow[
     ? coverPhoto ?? { src: row.cover_image_url, alt: gallery[0]?.alt ?? row.title, fallback: gallery[0]?.fallback ?? fallback }
     : (gallery[0] ?? { src: '', alt: row.title, fallback })
   const model = row.model3d?.enabled && row.model3d.url ? row.model3d : null
+  const videos = media
+    .filter((m) => m.property_id === row.id && m.kind === 'video' && m.url)
+    .sort((a, b) => a.position - b.position)
+    .map((m) => parseVideoUrl(m.url ?? ''))
+    .filter((v): v is VideoEmbed => v !== null)
 
   return {
     id: row.id,
@@ -135,5 +141,6 @@ export function mapPublicProperty(row: PublicPropertyRow, media: PublicMediaRow[
     model3DUrl: model?.url,
     model3DPoster: model?.poster,
     model3DConfig: model?.config,
+    ...(videos.length ? { videos } : {}),
   }
 }

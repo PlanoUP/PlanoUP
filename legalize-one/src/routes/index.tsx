@@ -8,6 +8,7 @@ import {
   AuthRoot,
   BrokerLayout,
   BrokerProfile,
+  BusinessCard,
   DashboardHome,
   DashboardLayout,
   LeadDetail,
@@ -55,6 +56,8 @@ export const router = createBrowserRouter([
   // Páginas da Impulsigo: fora do site da imobiliária (layout e marca próprios).
   { path: 'inicio', element: withSuspense(<ImpulsigoHome />), errorElement: <NotFound /> },
   { path: 'corretores', element: withSuspense(<ImpulsigoCorretor />), errorElement: <NotFound /> },
+  // Cartão de visita digital do corretor: página compacta, sem o layout da página profissional.
+  { path: 'corretor/:brokerSlug/cartao', element: withSuspense(<BusinessCard />), errorElement: <NotFound /> },
   {
     // Página profissional do corretor: layout próprio (o corretor é a marca); a página do imóvel é a mesma do site.
     path: 'corretor/:brokerSlug',

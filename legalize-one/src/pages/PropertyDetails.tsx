@@ -6,6 +6,7 @@ import { FavoriteButton } from '@/components/properties/FavoriteButton'
 import { PropertyCard } from '@/components/properties/PropertyCard'
 import { PropertyGallery } from '@/components/properties/PropertyGallery'
 import { PropertySpecs } from '@/components/properties/PropertySpecs'
+import { PropertyVideos } from '@/components/properties/PropertyVideos'
 import { Property3DExperience } from '@/components/three/Property3DExperience'
 import { TourCtaCard } from '@/components/tour/TourCtaCard'
 import { TourEntry } from '@/components/tour/TourEntry'
@@ -235,6 +236,11 @@ export default function PropertyDetails() {
               onShowPhotos={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             />
           )}
+
+          {/* 5c. VÍDEOS — o player só carrega depois do clique */}
+          {property.videos?.length ? (
+            <PropertyVideos videos={property.videos} poster={property.image} title={property.title} className="mt-8" />
+          ) : null}
 
           {/* 6. DESCRIÇÃO E DIFERENCIAIS */}
           <h2 className="mt-8 font-display text-xl font-bold tracking-[-0.02em] text-navy-950">Sobre o imóvel</h2>

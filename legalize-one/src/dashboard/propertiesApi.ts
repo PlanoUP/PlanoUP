@@ -164,6 +164,8 @@ export function friendlyDbError(error: { code?: string; message?: string } | nul
   if (/plan_limit_reached:max_photos_per_property/.test(message))
     return 'Este imóvel já tem o máximo de fotos do seu plano. Exclua uma foto ou fale conosco para ampliar o plano.'
   if (/plan_limit_reached:max_videos_per_property/.test(message)) return 'Este imóvel já tem o máximo de vídeos do seu plano.'
+  if (/invalid_video_url/.test(message)) return 'Use um link do YouTube ou do Vimeo (começando com https://).'
+  if (/plan_feature_unavailable:property_videos/.test(message)) return 'Vídeos nos anúncios fazem parte do plano Premium.'
   if (/plan_feature_unavailable/.test(message)) return 'Este recurso não está incluído no seu plano.'
   if (/brokers cannot change/.test(message) || error?.code === '42501' || /row-level security/.test(message))
     return 'Você não tem permissão para esta alteração. Fale com o gerente da imobiliária.'

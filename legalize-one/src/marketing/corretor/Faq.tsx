@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react'
+import { PLANS } from '../offer'
 import { Kicker, Reveal } from '../primitives'
 
 const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
@@ -14,6 +15,10 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
       {
         q: 'Como cadastro meus imóveis?',
         a: 'Pelo painel, no celular ou no computador: fotos, valor, características e se o endereço aparece ou não. Na implantação cadastramos os primeiros imóveis com você.',
+      },
+      {
+        q: 'Quantos imóveis e fotos posso cadastrar?',
+        a: `No Presença Pro, até ${PLANS[0].maxProperties} imóveis ativos com ${PLANS[0].maxPhotos} fotos cada; no Premium, até ${PLANS[1].maxProperties} imóveis com ${PLANS[1].maxPhotos} fotos. Imóveis arquivados não contam, e as fotos são otimizadas automaticamente para carregar rápido no celular.`,
       },
       {
         q: 'Posso usar um domínio próprio (seunome.com.br)?',
