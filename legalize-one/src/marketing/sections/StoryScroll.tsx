@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BellRing } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BadgeCheck, BellRing } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useIsDesktop } from '@/hooks/useMediaQuery'
 import { cn } from '@/utils/cn'
@@ -11,6 +11,8 @@ interface Moment {
   title: string
   text: string
   points: string[]
+  /** Em quais planos o item está (transparência comercial). */
+  plan: string
   screen: ReactNode
   overlay?: ReactNode
 }
@@ -18,26 +20,29 @@ interface Moment {
 const MOMENTS: Moment[] = [
   {
     id: 'identidade',
-    kicker: 'Sua identidade',
+    kicker: 'Página profissional',
     title: 'Uma página que apresenta você antes da primeira ligação.',
     text: 'Foto, CRECI, especialidades e regiões de atuação em um endereço próprio para o Instagram, o cartão e a placa.',
     points: ['Endereço profissional', 'Editável pelo celular', 'Três estilos de apresentação'],
+    plan: 'Presença Pro e Premium',
     screen: <SiteScreen />,
   },
   {
     id: 'portfolio',
-    kicker: 'Seu portfólio',
+    kicker: 'Catálogo de imóveis',
     title: 'Seus imóveis organizados como numa vitrine.',
     text: 'Busca, filtros e cartões com fotos. O endereço exato só aparece se você quiser.',
-    points: ['Filtros por tipo e finalidade', 'Fotos otimizadas', 'Link individual por imóvel'],
+    points: ['Filtros por tipo e finalidade', 'Fotos otimizadas', 'Cadastro pelo celular'],
+    plan: 'Presença Pro e Premium',
     screen: <CatalogScreen />,
   },
   {
     id: 'clientes',
-    kicker: 'Seus clientes',
-    title: 'Cada interessado chega com nome, imóvel e origem.',
-    text: 'WhatsApp e formulário em cada imóvel. O contato cai no painel na hora, com o imóvel que despertou o interesse.',
-    points: ['Formulário e WhatsApp', 'Origem do contato (Instagram, Google, placa)', 'Aviso de contato novo'],
+    kicker: 'Página de cada imóvel e divulgação',
+    title: 'Cada imóvel com link próprio. Cada interessado chega com nome e origem.',
+    text: 'Mande o link no WhatsApp ou no Instagram. O contato cai no painel com o imóvel que despertou o interesse e de onde a pessoa veio.',
+    points: ['Link para divulgar', 'WhatsApp e formulário', 'Origem do contato', 'Tour 360° (Premium)'],
+    plan: 'Presença Pro e Premium · tour 360° e 3D no Premium',
     screen: <PropertyScreen />,
     overlay: (
       <div className="ipg-pop absolute top-[8%] right-[4%] w-[46%] rounded-2xl bg-white/95 p-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)] ring-1 ring-black/5 backdrop-blur sm:p-4">
@@ -51,18 +56,20 @@ const MOMENTS: Moment[] = [
   },
   {
     id: 'gestao',
-    kicker: 'Sua gestão',
-    title: 'Do primeiro contato à proposta, em um funil que você entende.',
-    text: 'Arraste o cliente de etapa no computador ou mude pelo celular. Cada movimento fica registrado no histórico.',
-    points: ['8 etapas do funil', 'Lembretes de quem espera resposta', 'Histórico automático'],
+    kicker: 'CRM e gestão comercial',
+    title: 'Do primeiro contato ao fechamento, em um funil que você entende.',
+    text: 'Arraste o cliente de etapa no computador ou mude pelo celular. A agenda mostra quem espera resposta, as visitas e as propostas.',
+    points: ['Funil de contatos', 'Agenda de retornos e visitas', 'Exportação em planilha'],
+    plan: 'Presença Pro e Premium · painel avançado no Premium',
     screen: <CrmScreen />,
   },
   {
     id: 'resultados',
-    kicker: 'Seus resultados',
+    kicker: 'Indicadores',
     title: 'Saiba o que está funcionando, sem achismo.',
-    text: 'Visitantes, imóveis mais vistos, origem do tráfego e conversão por imóvel. Clique no WhatsApp não é contado como venda.',
-    points: ['Gráficos por período', 'Origem dos visitantes', 'Potencial de cada imóvel'],
+    text: 'Visitantes, imóveis mais vistos e de onde veio cada contato. Clique no WhatsApp não é contado como venda.',
+    points: ['Gráficos por período', 'Origem dos visitantes', 'Imóveis mais vistos'],
+    plan: 'Essenciais no Presença Pro · painel comercial avançado no Premium',
     screen: <ResultsScreen />,
   },
 ]
@@ -71,12 +78,12 @@ const MOMENTS: Moment[] = [
  * Narrativa por rolagem: o notebook fica fixo (sticky) e a tela muda conforme o texto ativo.
  * A rolagem é a nativa do navegador (nada é bloqueado); a troca usa só opacity/transform.
  */
-export function StoryScroll(props: { dark?: boolean; heading?: ReactNode }) {
+export function StoryScroll(props: { dark?: boolean; heading?: ReactNode; id?: string }) {
   // Celular e tablet: carrossel de deslizar (mais curto e natural ao toque). Computador: narrativa por rolagem.
   return useIsDesktop() ? <StickyStory {...props} /> : <StoryCarousel {...props} />
 }
 
-function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: ReactNode }) {
+function StickyStory({ dark = false, heading, id }: { dark?: boolean; heading?: ReactNode; id?: string }) {
   const [active, setActive] = useState(0)
   // Monta cada tela só quando ela está perto de aparecer (menos trabalho no carregamento).
   const [mounted, setMounted] = useState(() => new Set([0, 1]))
@@ -94,7 +101,7 @@ function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: Reac
   }, [])
 
   return (
-    <section className={cn('relative', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="Como a plataforma funciona">
+    <section id={id} className={cn('relative', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="O que você recebe">
       {heading && <div className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 lg:pt-24">{heading}</div>}
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Dispositivo fixo: no celular, no topo (metade da tela); no computador, à direita */}
@@ -133,7 +140,7 @@ function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: Reac
                 refs.current[i] = el
               }}
               data-index={i}
-              className="flex min-h-[64vh] flex-col justify-center py-10 lg:min-h-[86vh]"
+              className="flex min-h-[64vh] flex-col justify-center py-10 lg:min-h-[68vh]"
             >
               <Kicker index={`0${i + 1}`} dark={dark}>
                 {m.kicker}
@@ -160,6 +167,9 @@ function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: Reac
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 flex items-center gap-2 text-[13px] font-semibold text-ipg-blue">
+                <BadgeCheck className="size-4" aria-hidden="true" /> {m.plan}
+              </p>
             </article>
           ))}
         </div>
@@ -169,7 +179,7 @@ function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: Reac
 }
 
 /** Versão de toque: um cartão por momento, deslizando para o lado (scroll-snap nativo). */
-function StoryCarousel({ dark = false, heading }: { dark?: boolean; heading?: ReactNode }) {
+function StoryCarousel({ dark = false, heading, id }: { dark?: boolean; heading?: ReactNode; id?: string }) {
   const track = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const go = (i: number) => {
@@ -183,7 +193,7 @@ function StoryCarousel({ dark = false, heading }: { dark?: boolean; heading?: Re
     setIndex(Math.max(0, Math.min(MOMENTS.length - 1, Math.round(el.scrollLeft / (w + 12)))))
   }
   return (
-    <section className={cn('relative py-14 sm:py-20', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="Como a plataforma funciona">
+    <section id={id} className={cn('relative py-14 sm:py-20', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="O que você recebe">
       {heading && <div className="mx-auto max-w-[1240px] px-5 sm:px-8">{heading}</div>}
       <div
         ref={track}
@@ -207,6 +217,9 @@ function StoryCarousel({ dark = false, heading }: { dark?: boolean; heading?: Re
               </Kicker>
               <h3 className="mt-3 font-display text-[23px] leading-[1.1] font-bold tracking-[-0.03em]">{m.title}</h3>
               <p className={cn('mt-2.5 text-[15.5px] leading-relaxed', dark ? 'text-white/70' : 'text-ipg-mute')}>{m.text}</p>
+              <p className="mt-3 flex items-start gap-2 text-[13px] font-semibold text-ipg-blue">
+                <BadgeCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {m.plan}
+              </p>
             </div>
           </article>
         ))}

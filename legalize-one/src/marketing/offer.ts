@@ -70,3 +70,31 @@ export function foundersPreviewRequested(search: string): boolean {
 }
 
 export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+
+/** Comparação detalhada (aberta sob demanda). Só itens que constam nos planos acima. */
+export const COMPARISON: { label: string; pro: boolean | 'soon'; premium: boolean | 'soon' }[] = [
+  { label: 'Site profissional com seu endereço', pro: true, premium: true },
+  { label: 'Vitrine de imóveis com filtros e página de cada imóvel', pro: true, premium: true },
+  { label: 'Integração com WhatsApp', pro: true, premium: true },
+  { label: 'Funil de contatos (CRM)', pro: true, premium: true },
+  { label: 'Indicadores essenciais', pro: true, premium: true },
+  { label: 'Painel comercial avançado', pro: false, premium: true },
+  { label: 'Apresentação premium: tour 360° e 3D', pro: false, premium: true },
+  { label: 'Acompanhamento ampliado', pro: false, premium: true },
+  { label: 'Relatório para proprietários', pro: false, premium: 'soon' },
+  { label: 'QR Codes rastreáveis para placas', pro: false, premium: 'soon' },
+]
+
+/** Detalhes comerciais exibidos junto dos planos (somente o que já foi definido). */
+export const PLAN_DETAILS = [
+  { title: 'A implantação inclui', text: 'Configuração da página, cadastro dos primeiros imóveis e treinamento.' },
+  { title: 'Serviços adicionais', text: 'Tour 3D profissional de um imóvel específico é orçado à parte, conforme o tamanho do imóvel.' },
+  { title: 'Condições', text: 'Valores de lançamento. Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato — nada é cobrado automaticamente.' },
+  { title: 'Suporte', text: 'Treinamento na implantação. No Premium, acompanhamento ampliado.' },
+]
+
+/**
+ * WhatsApp comercial da Impulsigo (só números, com DDI). Vazio = o botão não aparece.
+ * Preencha quando houver um número oficial de atendimento.
+ */
+export const COMMERCIAL_WHATSAPP = ''

@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight, Check, ImagePlus, Lock, Monitor, Smartphone, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Eye, ImagePlus, Lock, Monitor, PencilLine, Smartphone, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { BrokerTemplate } from '@/broker/BrokerHeroView'
 import { track } from '@/lib/analytics'
+import { useIsDesktop } from '@/hooks/useMediaQuery'
 import { cn } from '@/utils/cn'
 import { PALETTES, TEMPLATES } from '../demoData'
 import { saveDraft } from '../handoff'
@@ -28,10 +29,11 @@ const START: SiteConfig = {
 }
 
 const STEPS = [
-  { id: 'voce', label: 'Você' },
-  { id: 'atuacao', label: 'Atuação' },
-  { id: 'estilo', label: 'Estilo' },
-  { id: 'mensagem', label: 'Mensagem e contato' },
+  { id: 'identificacao', label: 'Identificação', short: 'Você' },
+  { id: 'foto', label: 'Foto e identidade', short: 'Foto' },
+  { id: 'estilo', label: 'Estilo e cores', short: 'Estilo' },
+  { id: 'previa', label: 'Pré-visualização', short: 'Prévia' },
+  { id: 'solicitar', label: 'Solicitar', short: 'Pedir' },
 ] as const
 type StepId = (typeof STEPS)[number]['id']
 
@@ -54,7 +56,14 @@ export function SiteBuilder() {
   const [cfg, setCfg] = useState<SiteConfig>(START)
   const [palette, setPalette] = useState(PALETTES[0].id)
   const [device, setDevice] = useState<'desktop' | 'mobile'>(() => (window.matchMedia?.('(min-width: 1024px)').matches ? 'desktop' : 'mobile'))
-  const [step, setStep] = useState<StepId>('voce')
+  const [step, setStepRaw] = useState<StepId>('identificacao')
+  const desktop = useIsDesktop()
+  // Celular: alterna entre editar e ver a prévia grande (no computador, as duas ficam lado a lado).
+  const [mode, setMode] = useState<'editar' | 'previa'>('editar')
+  const setStep = (id: StepId) => {
+    setStepRaw(id)
+    if (!desktop) setMode(id === 'previa' ? 'previa' : 'editar')
+  }
   const [imageError, setImageError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const started = useRef(false)
@@ -133,10 +142,18 @@ export function SiteBuilder() {
   const field = (id: string) => `${uid}-${id}`
 
   const panels: Record<StepId, ReactNode> = {
-    voce: (
+    identificacao: (
       <>
+
         <Field id={field('nome')} label="Seu nome profissional">
           <input id={field('nome')} value={cfg.name} onChange={(e) => set('name', e.target.value.slice(0, 60))} autoComplete="name" placeholder="Ex.: Lucas Andrade" className={input} />
+        </Field>
+        <Field id={field('titulo')} label="Como você se apresenta">
+          <select id={field('titulo')} value={cfg.title} onChange={(e) => set('title', e.target.value)} className={input}>
+            {['Corretor de imóveis', 'Corretora de imóveis', 'Consultor imobiliário', 'Consultora imobiliária'].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field id={field('creci')} label="CRECI">
@@ -156,21 +173,11 @@ export function SiteBuilder() {
             />
           </Field>
         </div>
-        <Field id={field('titulo')} label="Como você se apresenta">
-          <select id={field('titulo')} value={cfg.title} onChange={(e) => set('title', e.target.value)} className={input}>
-            {['Corretor de imóveis', 'Corretora de imóveis', 'Consultor imobiliário', 'Consultora imobiliária'].map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </Field>
-        <ImagePick label="Sua foto" hint="Fica só no seu navegador." value={cfg.photo} onPick={(f) => pickImage('photo', f)} onClear={() => set('photo', null)} />
-      </>
-    ),
-    atuacao: (
-      <>
+
         <Field id={field('cidade')} label="Cidade principal">
           <input id={field('cidade')} value={cfg.city} onChange={(e) => set('city', e.target.value.slice(0, 50))} autoComplete="address-level2" placeholder="Ex.: Natal/RN" className={input} />
         </Field>
+        <More label="Regiões e especialidades (opcional)">
         <Field id={field('regioes')} label="Regiões que você atende" hint="Separe por vírgula.">
           <input id={field('regioes')} value={cfg.region} onChange={(e) => set('region', e.target.value.slice(0, 160))} placeholder="Ex.: Ponta Negra, Capim Macio" className={input} />
         </Field>
@@ -183,16 +190,41 @@ export function SiteBuilder() {
               key={s}
               type="button"
               onClick={() => set('specialty', cfg.specialty.includes(s) ? cfg.specialty : [cfg.specialty, s].filter(Boolean).join(', '))}
-              className="rounded-full border border-ipg-navy/12 px-3 py-1.5 text-[13px] font-medium text-ipg-navy hover:border-ipg-blue"
+              className="rounded-full border border-ipg-navy/12 inline-flex min-h-11 items-center px-3.5 text-[13px] font-medium text-ipg-navy hover:border-ipg-blue"
             >
               + {s}
             </button>
           ))}
         </div>
+              </More>
+      </>
+    ),
+    foto: (
+      <>
+        <ImagePick label="Sua foto" hint="Fica só no seu navegador." value={cfg.photo} onPick={(f) => pickImage('photo', f)} onClear={() => set('photo', null)} />
+      
+        <Field id={field('frase')} label="Título principal" hint="A frase que o cliente lê primeiro.">
+          <input id={field('frase')} value={cfg.tagline} onChange={(e) => set('tagline', e.target.value.slice(0, 80))} placeholder="Ex.: Seu próximo endereço começa aqui." className={input} />
+        </Field>
+        <ImagePick label="Logo (opcional)" hint="PNG com fundo transparente fica melhor." value={cfg.logo} onPick={(f) => pickImage('logo', f)} onClear={() => set('logo', null)} />
+              <More label="Subtítulo, WhatsApp e Instagram (opcional)">
+        <Field id={field('sub')} label="Subtítulo (opcional)">
+          <input id={field('sub')} value={cfg.headline} onChange={(e) => set('headline', e.target.value.slice(0, 110))} placeholder="Ex.: Especialista em casas em condomínio em Natal" className={input} />
+        </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field id={field('whats')} label="WhatsApp">
+            <input id={field('whats')} type="tel" inputMode="tel" value={cfg.whatsapp} onChange={(e) => set('whatsapp', maskPhone(e.target.value))} placeholder="(84) 99999-9999" className={input} />
+          </Field>
+          <Field id={field('insta')} label="Instagram">
+            <input id={field('insta')} value={cfg.instagram} onChange={(e) => set('instagram', e.target.value.replace(/\s/g, '').slice(0, 31))} placeholder="@seuperfil" className={input} />
+          </Field>
+        </div>
+              </More>
       </>
     ),
     estilo: (
       <>
+
         <fieldset>
           <legend className={labelCls}>Modelo</legend>
           <div className="mt-2 grid gap-2">
@@ -262,26 +294,47 @@ export function SiteBuilder() {
             </label>
           </div>
         </fieldset>
-        <ImagePick label="Logo (opcional)" hint="PNG com fundo transparente fica melhor." value={cfg.logo} onPick={(f) => pickImage('logo', f)} onClear={() => set('logo', null)} />
       </>
     ),
-    mensagem: (
-      <>
-        <Field id={field('frase')} label="Título principal" hint="A frase que o cliente lê primeiro.">
-          <input id={field('frase')} value={cfg.tagline} onChange={(e) => set('tagline', e.target.value.slice(0, 80))} placeholder="Ex.: Seu próximo endereço começa aqui." className={input} />
-        </Field>
-        <Field id={field('sub')} label="Subtítulo (opcional)">
-          <input id={field('sub')} value={cfg.headline} onChange={(e) => set('headline', e.target.value.slice(0, 110))} placeholder="Ex.: Especialista em casas em condomínio em Natal" className={input} />
-        </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field id={field('whats')} label="WhatsApp">
-            <input id={field('whats')} type="tel" inputMode="tel" value={cfg.whatsapp} onChange={(e) => set('whatsapp', maskPhone(e.target.value))} placeholder="(84) 99999-9999" className={input} />
-          </Field>
-          <Field id={field('insta')} label="Instagram">
-            <input id={field('insta')} value={cfg.instagram} onChange={(e) => set('instagram', e.target.value.replace(/\s/g, '').slice(0, 31))} placeholder="@seuperfil" className={input} />
-          </Field>
+    previa: (
+      <p className="text-[14.5px] leading-relaxed text-ipg-mute">
+        {desktop
+          ? 'A prévia ao lado já mostra tudo o que você preencheu. Troque entre computador e celular e entre os três modelos.'
+          : 'Veja abaixo como a página fica no celular e no computador. Dá para trocar o modelo direto na prévia.'}
+      </p>
+    ),
+    solicitar: (
+      <div className="space-y-4">
+        <ul className="divide-y divide-ipg-navy/8 rounded-2xl bg-ipg-paper px-4 text-[14px]">
+          {[
+            ['Nome', cfg.name || '—'],
+            ['Cidade', cfg.city || '—'],
+            ['Modelo', TEMPLATES.find((t) => t.id === cfg.template)?.name ?? ''],
+            ['Cores', PALETTES.find((p) => p.id === palette)?.label ?? 'Personalizadas'],
+            ['Foto', cfg.photo ? 'Escolhida (fica no seu aparelho)' : 'Ainda não'],
+          ].map(([k, v]) => (
+            <li key={k} className="flex justify-between gap-4 py-2.5">
+              <span className="text-ipg-mute">{k}</span>
+              <span className="truncate font-semibold text-ipg-navy">{v}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="grid gap-2">
+          <button type="button" onClick={() => finish('publicar')} className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-ipg-blue px-6 text-[15.5px] font-semibold text-white transition hover:bg-ipg-navy">
+            Quero publicar meu site <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => finish('solicitar')}
+            className="inline-flex h-12 items-center justify-center rounded-full border border-ipg-navy/15 px-6 text-[14.5px] font-semibold text-ipg-navy hover:border-ipg-navy/40"
+          >
+            Solicitar minha página profissional
+          </button>
+          <p className="text-center text-[12px] leading-relaxed text-ipg-mute">
+            {done ? 'Seus textos foram levados para o formulário de contato.' : 'Você revisa e envia o pedido no formulário. Nada é publicado automaticamente.'}
+          </p>
         </div>
-      </>
+      </div>
     ),
   }
 
@@ -372,9 +425,32 @@ export function SiteBuilder() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[400px_1fr] lg:gap-8">
+        <div className="mt-10 grid items-start gap-6 sm:mt-12 lg:grid-cols-[400px_1fr] lg:gap-8">
+          {/* Celular: alternar entre editar e ver a prévia */}
+          {!desktop && (
+            <div role="radiogroup" aria-label="Modo do personalizador" className="sticky top-[64px] z-20 grid grid-cols-2 gap-1 rounded-full bg-white/90 p-1 shadow-[0_10px_30px_-20px_rgb(11_31_77/0.6)] ring-1 ring-ipg-navy/10 backdrop-blur">
+              {(
+                [
+                  ['editar', 'Editar', PencilLine],
+                  ['previa', 'Ver prévia', Eye],
+                ] as const
+              ).map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === id}
+                  onClick={() => setMode(id)}
+                  className={cn('inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14.5px] font-semibold transition', mode === id ? 'bg-ipg-navy text-white' : 'text-ipg-navy')}
+                >
+                  <Icon className="size-4" aria-hidden="true" /> {label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Controles */}
-          <div className="order-2 rounded-[28px] bg-white p-5 shadow-[0_30px_60px_-40px_rgb(11_31_77/0.35)] ring-1 ring-ipg-navy/8 sm:p-6 lg:sticky lg:top-24 lg:order-1">
+          <div className={cn('rounded-[28px] bg-white p-5 shadow-[0_30px_60px_-40px_rgb(11_31_77/0.35)] ring-1 ring-ipg-navy/8 sm:p-6 lg:sticky lg:top-24', !desktop && mode === 'previa' && 'hidden')}>
             <div className="flex items-center justify-between gap-4">
               <p className="text-[13px] font-semibold text-ipg-navy">Sua página está {progress}% pronta</p>
               <span className="text-[12px] text-ipg-mute tabular-nums">
@@ -385,7 +461,7 @@ export function SiteBuilder() {
               <div className="h-full origin-left rounded-full bg-gradient-to-r from-ipg-blue to-ipg-sky transition-transform duration-500" style={{ transform: `scaleX(${progress / 100})` }} />
             </div>
 
-            <div role="tablist" aria-label="Etapas" className="mt-5 grid grid-cols-4 gap-1 rounded-2xl bg-ipg-paper p-1">
+            <div role="tablist" aria-label="Etapas" className="mt-5 grid grid-cols-5 gap-1 rounded-2xl bg-ipg-paper p-1">
               {STEPS.map((s, i) => (
                 <button
                   key={s.id}
@@ -394,14 +470,29 @@ export function SiteBuilder() {
                   id={field(`step-${s.id}`)}
                   aria-selected={step === s.id}
                   aria-controls={field('step-panel')}
+                  aria-label={`${i + 1}. ${s.label}`}
                   onClick={() => setStep(s.id)}
-                  className={cn('h-11 rounded-xl text-[13px] font-semibold transition', step === s.id ? 'bg-white text-ipg-navy shadow-sm' : 'text-ipg-mute hover:text-ipg-navy')}
+                  className={cn('flex h-12 flex-col items-center justify-center rounded-xl text-[11.5px] leading-tight font-semibold transition', step === s.id ? 'bg-white text-ipg-navy shadow-sm' : 'text-ipg-mute hover:text-ipg-navy')}
                 >
-                  <span className="sm:hidden">{i + 1}</span>
-                  <span className="hidden sm:inline">{s.label.split(' ')[0]}</span>
+                  <span className="font-display text-[13px] tabular-nums">{i + 1}</span>
+                  {s.short}
                 </button>
               ))}
             </div>
+
+            {/* Mini prévia ao vivo (celular, enquanto edita) */}
+            {!desktop && step !== 'solicitar' && (
+              <button type="button" onClick={() => setMode('previa')} className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-ipg-night p-2 pr-4 text-left text-white">
+                <span className="relative block h-[118px] w-[66px] shrink-0 overflow-hidden rounded-xl bg-white">
+                  <ScaledPage width={390}>{near && <SiteScreen cfg={preview} showProperties={0} />}</ScaledPage>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[14px] font-semibold">Prévia ao vivo</span>
+                  <span className="block text-[12.5px] text-white/65">Muda enquanto você preenche. Toque para ver grande.</span>
+                </span>
+                <Eye className="ml-auto size-5 shrink-0 text-ipg-sky" aria-hidden="true" />
+              </button>
+            )}
 
             <div id={field('step-panel')} role="tabpanel" aria-labelledby={field(`step-${step}`)} className="mt-5 space-y-4" key={step}>
               <p className="font-display text-[19px] font-bold tracking-[-0.01em]">{STEPS[stepIndex].label}</p>
@@ -428,37 +519,33 @@ export function SiteBuilder() {
                   onClick={() => setStep(STEPS[stepIndex + 1].id)}
                   className="inline-flex h-11 items-center gap-1.5 rounded-full bg-ipg-navy px-5 text-[14px] font-semibold text-white"
                 >
-                  Próximo <ArrowRight className="size-4" aria-hidden="true" />
+                  {STEPS[stepIndex + 1].id === 'previa' ? 'Ver a prévia' : 'Próximo'} <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-700">
-                  <Sparkles className="size-4" aria-hidden="true" /> Tudo pronto para revisar
-                </span>
+                <span className="text-[13px] font-semibold text-emerald-700">Pronto para enviar</span>
               )}
             </div>
-
-            <div className="mt-5 grid gap-2">
-              <button type="button" onClick={() => finish('publicar')} className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-ipg-blue px-6 text-[15.5px] font-semibold text-white transition hover:bg-ipg-navy">
-                Quero publicar meu site <ArrowRight className="size-4" aria-hidden="true" />
+            {step !== 'solicitar' && (
+              <button type="button" onClick={() => setStep('solicitar')} className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-[14px] font-semibold text-ipg-blue">
+                Já quero solicitar a minha página →
               </button>
-              <button
-                type="button"
-                onClick={() => finish('solicitar')}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-ipg-navy/15 px-6 text-[14.5px] font-semibold text-ipg-navy hover:border-ipg-navy/40"
-              >
-                Solicitar minha página profissional
-              </button>
-              <a href="#criar" className="inline-flex h-11 items-center justify-center text-[14px] font-semibold text-ipg-blue lg:hidden">
-                Ver a prévia ↑
-              </a>
-              <p className="text-center text-[12px] leading-relaxed text-ipg-mute">
-                {done ? 'Seus textos foram levados para o formulário abaixo.' : 'Você revisa e envia o pedido no próximo passo. Nada é publicado automaticamente.'}
-              </p>
-            </div>
+            )}
           </div>
 
           {/* Prévia */}
-          <div className="order-1 lg:sticky lg:top-24 lg:order-2">{previewFrame}</div>
+          <div className={cn('lg:sticky lg:top-24', !desktop && mode === 'editar' && 'hidden')}>
+            {previewFrame}
+            {!desktop && (
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => setMode('editar')} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ipg-navy/15 bg-white text-[14.5px] font-semibold text-ipg-navy">
+                  <PencilLine className="size-4" aria-hidden="true" /> Continuar editando
+                </button>
+                <button type="button" onClick={() => setStep('solicitar')} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ipg-blue text-[14.5px] font-semibold text-white">
+                  Solicitar <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -478,6 +565,19 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint?
       {children}
       {hint && <p className="mt-1 text-[12px] text-ipg-mute">{hint}</p>}
     </div>
+  )
+}
+
+/** Campos opcionais escondidos até a pessoa pedir (formulário curto por padrão). */
+function More({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-2xl ring-1 ring-ipg-navy/10">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[14px] font-semibold text-ipg-navy [&::-webkit-details-marker]:hidden">
+        {label}
+        <ChevronDown className="size-4 text-ipg-blue transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="space-y-4 px-4 pb-4">{children}</div>
+    </details>
   )
 }
 

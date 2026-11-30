@@ -1,6 +1,12 @@
 import { ArrowRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { cn } from '@/utils/cn'
+import { goToSection } from '../sectionNav'
+
+const jump = (id: string) => (e: MouseEvent) => {
+  e.preventDefault()
+  goToSection(id)
+}
 
 /**
  * Barra de conversão do celular: aparece depois do topo da página e some quando a pessoa está no
@@ -31,10 +37,20 @@ export function MobileCta() {
       },
       { rootMargin: '-15% 0px -15% 0px' },
     )
-    for (const id of ['criar', 'contratar']) {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
+    // As seções abaixo do topo montam depois (sob demanda): observa cada uma assim que aparecer.
+    const watched = new Set<Element>()
+    const watch = () => {
+      for (const id of ['criar', 'planos', 'contratar']) {
+        const el = document.getElementById(id)
+        if (el && !watched.has(el)) {
+          watched.add(el)
+          io.observe(el)
+        }
+      }
     }
+    watch()
+    const mo = new MutationObserver(watch)
+    mo.observe(document.getElementById('conteudo') ?? document.body, { childList: true, subtree: true })
 
     const isField = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('input, textarea, select')
     const onFocusIn = (e: FocusEvent) => isField(e.target) && setTyping(true)
@@ -45,6 +61,7 @@ export function MobileCta() {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       io.disconnect()
+      mo.disconnect()
       document.removeEventListener('focusin', onFocusIn)
       document.removeEventListener('focusout', onFocusOut)
     }
@@ -61,10 +78,10 @@ export function MobileCta() {
       inert={!show}
     >
       <div className="mx-auto flex max-w-md gap-2">
-        <a href="#criar" className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-white/20 text-[15px] font-semibold text-white">
-          Ver meu site
+        <a href="#planos" onClick={jump('planos')} className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-white/20 text-[15px] font-semibold text-white">
+          Ver planos
         </a>
-        <a href="#contratar" className="inline-flex h-12 flex-[1.3] items-center justify-center gap-1.5 rounded-full bg-white text-[15px] font-semibold text-ipg-navy">
+        <a href="#contratar" onClick={jump('contratar')} className="inline-flex h-12 flex-[1.3] items-center justify-center gap-1.5 rounded-full bg-white text-[15px] font-semibold text-ipg-navy">
           Quero contratar <ArrowRight className="size-4" aria-hidden="true" />
         </a>
       </div>

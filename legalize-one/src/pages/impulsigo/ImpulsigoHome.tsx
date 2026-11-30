@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, BarChart3, Compass, Fingerprint, Workflow } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { Suspense, lazy, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ImpulsigoLayout } from '@/marketing/ImpulsigoLayout'
 import { imobiliariasHref } from '@/marketing/links'
@@ -8,7 +8,21 @@ import { useDeferredRest } from '@/marketing/useDeferred'
 import { useImpulsigoMeta } from '@/marketing/useImpulsigoMeta'
 import { Kicker, Reveal, Soon } from '@/marketing/primitives'
 import { HeroStage } from '@/marketing/sections/HeroStage'
-import { StoryScroll } from '@/marketing/sections/StoryScroll'
+import type { PageSection } from '@/marketing/sectionNav'
+
+const StoryScroll = lazy(() => import('@/marketing/sections/StoryScroll').then((m) => ({ default: m.StoryScroll })))
+
+const SECTIONS: PageSection[] = [
+  { id: 'inicio', label: 'Início', group: 'Conhecer', menuOnly: true },
+  { id: 'solucoes', label: 'Soluções', group: 'Conhecer' },
+  { id: 'plataforma', label: 'Como funciona', group: 'Experimentar' },
+  { id: 'diferenciais', label: 'Diferenciais', group: 'Conhecer' },
+  { id: 'comecar', label: 'Começar', group: 'Decidir', menuOnly: true },
+]
+const LINKS = [
+  { label: 'Corretores', to: '/corretores' },
+  { label: 'Demonstração', to: '/demonstracao', external: true },
+]
 
 const d = (ms: number) => ({ '--ipg-delay': `${ms}ms` }) as CSSProperties
 
@@ -29,9 +43,9 @@ export default function ImpulsigoHome() {
   useHashScroll()
   const rest = useDeferredRest()
   return (
-    <ImpulsigoLayout tone="dark">
+    <ImpulsigoLayout tone="dark" sections={SECTIONS} links={LINKS} cta={{ label: 'Experimente na prática', to: '/corretores#criar' }}>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-ipg-ink pt-[92px] text-white sm:pt-[140px]">
+      <section id="inicio" className="relative overflow-hidden bg-ipg-ink pt-[92px] text-white sm:pt-[140px]">
         <div aria-hidden="true" className="ipg-grid absolute inset-0" />
         <div aria-hidden="true" className="ipg-beam absolute -top-24 left-1/2 h-[1000px] w-[70%] -translate-x-1/2" />
         <div className="relative mx-auto max-w-[1240px] px-5 text-center sm:px-8">
@@ -68,7 +82,7 @@ export default function ImpulsigoHome() {
       {rest && (
         <>
           {/* SOLUÇÕES: lista editorial, não cartões */}
-          <section id="solucoes" className="scroll-mt-20 bg-white py-16 sm:py-24 lg:py-32">
+          <section id="solucoes" className="bg-white py-16 sm:py-24 lg:py-32">
             <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
               <Reveal>
                 <Kicker index="01">Soluções</Kicker>
@@ -142,7 +156,9 @@ export default function ImpulsigoHome() {
           </section>
 
           {/* NARRATIVA POR ROLAGEM */}
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[1200px] bg-ipg-paper" />}>
           <StoryScroll
+            id="plataforma"
             heading={
               <Reveal>
                 <Kicker index="02">A plataforma em cinco momentos</Kicker>
@@ -152,9 +168,10 @@ export default function ImpulsigoHome() {
               </Reveal>
             }
           />
+          </Suspense>
 
           {/* PILARES */}
-          <section className="bg-white py-16 sm:py-24 lg:py-32">
+          <section id="diferenciais" className="bg-white py-16 sm:py-24 lg:py-32">
             <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
               <Reveal>
                 <Kicker index="03">O que entregamos</Kicker>
@@ -177,7 +194,7 @@ export default function ImpulsigoHome() {
           </section>
 
           {/* CTA FINAL */}
-          <section className="relative overflow-hidden bg-ipg-ink py-24 text-white sm:py-32">
+          <section id="comecar" className="relative overflow-hidden bg-ipg-ink py-16 text-white sm:py-24 lg:py-32">
             <div aria-hidden="true" className="ipg-grid absolute inset-0" />
             <div aria-hidden="true" className="absolute top-1/2 left-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ipg-blue/30 blur-[100px]" />
             <div className="relative mx-auto max-w-[900px] px-5 text-center sm:px-8">

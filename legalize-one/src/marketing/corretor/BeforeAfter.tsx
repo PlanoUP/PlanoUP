@@ -90,7 +90,7 @@ export function BeforeAfter() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <Kicker index="03">Antes e depois</Kicker>
+            <Kicker>Na prática</Kicker>
             <h2 id="antes-depois-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
               A mesma pessoa. Outra percepção.
             </h2>

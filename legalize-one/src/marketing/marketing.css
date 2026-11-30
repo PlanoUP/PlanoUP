@@ -77,7 +77,28 @@
 .ipg-shell .ipg-rise:not([data-stage] .ipg-rise),
 .ipg-shell .ipg-lift { animation: none; }
 
-/* Celular: sem flutuação contínua (bateria e rolagem mais suaves); os cartões continuam entrando. */
+/* Celular: flutuação mais curta (fica parada quando sai da tela — ver .ipg-paused). */
 @media (hover: none) and (max-width: 767px) {
-  .ipg-float { animation: none; }
+  .ipg-float { animation-name: ipg-float-sm; }
 }
+@keyframes ipg-float-sm {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+/* Âncoras: compensa o cabeçalho fixo (60 px no celular, 68 px no computador). */
+#conteudo [id] { scroll-margin-top: 72px; }
+@media (min-width: 640px) { #conteudo [id] { scroll-margin-top: 80px; } }
+/* O título recebe foco só para leitores de tela anunciarem a seção; não é um controle, então sem contorno. */
+#conteudo :is(h1, h2)[tabindex='-1']:focus { outline: none; }
+
+/* Menu do celular: entra deslizando de cima (e some o fundo da página) */
+.ipg-sheet { animation: ipg-sheet 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes ipg-sheet {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Animações contínuas ficam paradas fora da tela (bateria e processador) */
+.ipg-paused, .ipg-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .ipg-sheet { animation: none; } }

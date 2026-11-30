@@ -23,7 +23,7 @@ import { track } from '@/lib/analytics'
 import { cn } from '@/utils/cn'
 import { formatPrice } from '@/utils/format'
 import { DEMO_PERSON, demoDaily, demoLeads, demoProperties } from '../demoData'
-import { Kicker, Reveal, ScaledScreen, Soon } from '../primitives'
+import { ScaledScreen, Soon } from '../primitives'
 import { SiteScreen } from '../screens/screens'
 
 type Tab = 'overview' | 'properties' | 'crm' | 'agenda' | 'marketing' | 'finance' | 'site'
@@ -63,7 +63,8 @@ const shortTitle = (t: string) => (t.length > 34 ? `${t.slice(0, 32)}…` : t)
  * Painel ao vivo: o mesmo funil (LeadBoard) e gráfico (DailyChart) do painel real, com estado só no
  * navegador. Nenhuma ação sai desta página — nada toca o banco de produção.
  */
-export function LivePanel() {
+/** Janela do painel (nível 2 da demonstração). Exportação padrão: carregada sob demanda. */
+export default function LivePanel() {
   const baseId = useId()
   const [tab, setTab] = useState<Tab>('overview')
   const [leads, setLeads] = useState<Lead[]>(() => demoLeads())
@@ -177,24 +178,7 @@ export function LivePanel() {
   }
 
   return (
-    <section id="painel" className="scroll-mt-16 bg-ipg-ink py-24 text-white sm:py-32" aria-labelledby="painel-titulo">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Kicker index="04" dark>
-              Painel ao vivo
-            </Kicker>
-            <h2 id="painel-titulo" className="mt-5 max-w-[17ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-              Mexa no painel. Ele responde.
-            </h2>
-          </div>
-          <p className="max-w-[28rem] text-[16px] leading-relaxed text-white/60">
-            Simule a rotina de um corretor: chega um contato, você agenda a visita, registra a proposta e arrasta o cartão no funil. Dados fictícios —
-            nada é salvo.
-          </p>
-        </Reveal>
-
-        <Reveal className="mt-12">
+    <div id="painel">
           <div className="relative overflow-hidden rounded-[24px] bg-sand text-navy-950 shadow-[0_60px_120px_-50px_rgb(37_99_235/0.55)] ring-1 ring-white/10">
             {/* Barra da janela */}
             <div className="flex items-center gap-3 bg-[#0d1a3a] px-4 py-3 text-white">
@@ -450,9 +434,7 @@ export function LivePanel() {
           <p className="mt-4 text-center text-[12.5px] text-white/60">
             Visão geral, Meus imóveis, CRM, Agenda e Meu site existem no produto. Marketing e Financeiro são prévias do que vem a seguir.
           </p>
-        </Reveal>
-      </div>
-    </section>
+    </div>
   )
 }
 

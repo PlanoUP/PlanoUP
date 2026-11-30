@@ -1,7 +1,7 @@
-import { Check, Sparkles } from 'lucide-react'
+import { Check, ChevronDown, Minus, Sparkles } from 'lucide-react'
 import { useLocation } from 'react-router'
 import { cn } from '@/utils/cn'
-import { FOUNDERS_OFFER, PLANS, brl, foundersPreviewRequested } from '../offer'
+import { COMPARISON, FOUNDERS_OFFER, PLAN_DETAILS, PLANS, brl, foundersPreviewRequested } from '../offer'
 import { Kicker, Reveal, Soon } from '../primitives'
 import { choosePlan } from './actions'
 
@@ -15,13 +15,13 @@ export function Plans() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <Kicker index="08">Planos</Kicker>
+            <Kicker index="07">Quanto custa</Kicker>
             <h2 id="planos-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
               Uma implantação e uma mensalidade.
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            Valores de lançamento. A implantação inclui a configuração da página, o cadastro dos primeiros imóveis e o treinamento.
+            Um investimento de implantação e uma mensalidade. Sem cobrança automática: tudo é combinado na proposta.
           </p>
         </Reveal>
 
@@ -65,7 +65,60 @@ export function Plans() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-center text-[13px] text-ipg-mute">Sem cobrança automática: a contratação é feita com proposta e contrato. Tour 3D profissional de um imóvel específico é orçado à parte.</p>
+        {/* O essencial à vista; a comparação item a item, sob demanda */}
+        <dl className="mt-8 grid gap-x-8 gap-y-5 rounded-[24px] bg-ipg-paper p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+          {PLAN_DETAILS.map((d) => (
+            <div key={d.title}>
+              <dt className="text-[13px] font-bold tracking-[0.08em] text-ipg-navy uppercase">{d.title}</dt>
+              <dd className="mt-1.5 text-[14.5px] leading-relaxed text-ipg-mute">{d.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <details className="group mt-4 rounded-[24px] ring-1 ring-ipg-navy/10">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 text-[15.5px] font-semibold text-ipg-navy [&::-webkit-details-marker]:hidden">
+            Comparar os planos item a item
+            <ChevronDown className="size-5 text-ipg-blue transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="overflow-x-auto px-2 pb-4 sm:px-6">
+            <table className="w-full min-w-[460px] text-left text-[14.5px]">
+              <caption className="sr-only">Comparação entre os planos Presença Pro e Premium</caption>
+              <thead>
+                <tr className="border-b border-ipg-navy/10 text-[13px] text-ipg-mute">
+                  <th scope="col" className="py-3 pr-4 font-semibold">Recurso</th>
+                  <th scope="col" className="w-28 py-3 text-center font-semibold">Presença Pro</th>
+                  <th scope="col" className="w-28 py-3 text-center font-semibold">Premium</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON.map((c) => (
+                  <tr key={c.label} className="border-b border-ipg-navy/6 last:border-0">
+                    <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">{c.label}</th>
+                    {[c.pro, c.premium].map((v, i) => (
+                      <td key={i} className="py-3 text-center">
+                        {v === 'soon' ? (
+                          <Soon />
+                        ) : v ? (
+                          <Check className="mx-auto size-5 text-ipg-blue" aria-label="Incluído" />
+                        ) : (
+                          <Minus className="mx-auto size-5 text-ipg-navy/30" aria-label="Não incluído" />
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">Mensalidade + implantação</th>
+                  {PLANS.map((p) => (
+                    <td key={p.id} className="py-3 text-center text-[13.5px] font-semibold text-ipg-navy">
+                      {brl(p.monthly)}/mês
+                      <span className="block font-normal text-ipg-mute">+ {brl(p.setup)}</span>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
 
         {showFounders && (
           <Reveal className="mt-12">

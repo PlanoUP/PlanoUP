@@ -78,12 +78,12 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
   const id = (k: string) => `${uid}-${k}`
 
   return (
-    <section id="contratar" className="relative scroll-mt-16 overflow-hidden bg-ipg-ink py-24 text-white sm:py-32" aria-labelledby="contratar-titulo">
+    <section id="contratar" className="relative overflow-hidden bg-ipg-ink py-16 text-white sm:py-24 lg:py-32" aria-labelledby="contratar-titulo">
       <div aria-hidden="true" className="ipg-grid absolute inset-0" />
       <div aria-hidden="true" className="ipg-beam absolute -top-[20%] left-1/2 h-[80%] w-[60%] -translate-x-1/2 opacity-60" />
       <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <Reveal>
-          <Kicker index="11" dark>
+          <Kicker index="10" dark>
             Comece agora
           </Kicker>
           <h2 id="contratar-titulo" className="mt-5 font-display text-[40px] leading-[1] font-bold tracking-[-0.045em] sm:text-[64px]">

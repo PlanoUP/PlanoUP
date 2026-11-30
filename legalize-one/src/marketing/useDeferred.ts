@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useState } from 'react'
+import { NEED_ALL_SECTIONS } from './sectionNav'
 
 /**
  * Libera o resto da página (abaixo do topo) quando o navegador fica livre, em uma transição
@@ -14,9 +15,11 @@ export function useDeferredRest(): boolean {
     const now = () => setReady(true)
     window.addEventListener('hashchange', now)
     window.addEventListener('popstate', now)
+    window.addEventListener(NEED_ALL_SECTIONS, now)
     const off = () => {
       window.removeEventListener('hashchange', now)
       window.removeEventListener('popstate', now)
+      window.removeEventListener(NEED_ALL_SECTIONS, now)
     }
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(go, { timeout: 1200 })

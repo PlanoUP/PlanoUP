@@ -424,3 +424,11 @@ chamadas `unsplash(...)` por `storageImage(...)` nos dados, sem alterar componen
 - Painel: barra inferior Início · Imóveis · CRM · Agenda · Mais; nova tela `/dashboard/agenda` (compromissos com data usam `crm_tasks`, migration 0014).
 - PWA do painel: `public/manifest.webmanifest`, `public/pwa/*`, `public/sw.js` (escopo `/dashboard`; só arquivos públicos do build vão para o cache). Ligado em `src/pwa/install.ts`, só nas telas do painel.
 - Auditoria: `auditoria-impulsigo/mobile/RELATORIO.md` (gravações e relatórios HTML do Lighthouse ficam no ZIP entregue).
+
+## Refinamento de UX, navegação e performance (branch `claude/impulsigo-refinamento-ux`)
+
+- `/inicio` e `/corretores` agora têm um pacote próprio e menor: `impulsigo.html` → `src/impulsigo-app/main.tsx` (config `vite.impulsigo.config.ts`). `npm run build` roda os dois builds no mesmo `dist` e `scripts/impulsigo-html.mjs` gera `dist/impulsigo.html` e `dist/impulsigo-corretores.html` (fontes pré-carregadas + primeiro quadro). O resto do app continua no `index.html`.
+- Navegação por seções: `src/marketing/sectionNav.ts` (`goToSection`: monta o resto da página, rola compensando o cabeçalho, grava `#âncora`, leva o foco ao título e realinha se algo acima carregar depois), `useScrollSpy.ts` (item ativo no cabeçalho e "Você está aqui" no menu do celular) e `usePauseOffscreen.ts` (animações contínuas param fora da tela).
+- `/corretores` segue a ordem: início, por que ter, soluções, como funciona (demonstração em 3 níveis; no celular o painel só carrega quando pedido), personalizar (5 etapas, Editar/Ver prévia no celular), diferenciais, planos (o que inclui + comparação sob demanda), como contratar, dúvidas, formulário.
+- Condições comerciais ficam em `src/marketing/offer.ts`. `COMMERCIAL_WHATSAPP` está vazio de propósito: o botão de WhatsApp comercial só aparece quando o número oficial for definido.
+- Auditoria: `auditoria-impulsigo/refinamento/RELATORIO.md`.

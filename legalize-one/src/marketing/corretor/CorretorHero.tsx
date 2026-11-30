@@ -1,9 +1,21 @@
 import { ArrowRight, BadgeCheck, BellRing, CalendarCheck2, Globe } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
 import { DEMO_PERSON } from '../demoData'
 import { Kicker } from '../primitives'
+import { goToSection } from '../sectionNav'
 
 const d = (ms: number) => ({ '--ipg-delay': `${ms}ms` }) as CSSProperties
+
+const SHORTCUTS = [
+  { id: 'solucoes', title: 'Soluções', text: 'o que você recebe' },
+  { id: 'demonstracao', title: 'Painel', text: 'veja funcionando' },
+  { id: 'duvidas', title: 'Dúvidas', text: 'respostas rápidas' },
+]
+
+const jump = (id: string) => (e: MouseEvent) => {
+  e.preventDefault()
+  goToSection(id)
+}
 
 /**
  * Hero do Impulsigo Corretor: o personagem demonstrativo num arco de luz, linhas de arquitetura
@@ -11,7 +23,7 @@ const d = (ms: number) => ({ '--ipg-delay': `${ms}ms` }) as CSSProperties
  */
 export function CorretorHero() {
   return (
-    <section className="relative overflow-hidden bg-ipg-ink pt-[84px] text-white sm:pt-[132px]">
+    <section id="inicio" className="relative overflow-hidden bg-ipg-ink pt-[84px] text-white sm:pt-[132px]">
       <div aria-hidden="true" className="ipg-grid absolute inset-0" />
       <div aria-hidden="true" className="absolute -top-40 -right-40 size-[640px] rounded-full bg-ipg-blue/25 blur-[120px]" />
 
@@ -28,28 +40,26 @@ export function CorretorHero() {
             Sua marca, seus imóveis, seus clientes e sua gestão comercial. Tudo em uma única plataforma profissional.
           </p>
           <div className="ipg-rise mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row" style={d(240)}>
-            <a href="#criar" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-5 text-[16px] whitespace-nowrap sm:px-7 font-semibold text-ipg-navy transition hover:bg-ipg-ice">
+            <a href="#criar" onClick={jump('criar')} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-5 text-[16px] font-semibold whitespace-nowrap text-ipg-navy transition hover:bg-ipg-ice sm:px-7">
               Veja como seria o seu site
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
-            <a href="#painel" className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-[16px] font-semibold text-white transition hover:bg-white/10">
-              Ver o painel funcionando
+            <a href="#planos" onClick={jump('planos')} className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-[16px] font-semibold text-white transition hover:bg-white/10">
+              Ver planos e preços
             </a>
           </div>
-          <ul className="ipg-rise mt-8 grid max-w-[34rem] grid-cols-3 gap-3 border-t border-white/10 pt-5 text-[13px] text-white/65 sm:mt-10 sm:gap-4 sm:pt-6 sm:text-[13.5px]" style={d(320)}>
-            <li>
-              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Página</span>
-              com a sua marca
-            </li>
-            <li>
-              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Funil</span>
-              de clientes
-            </li>
-            <li>
-              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Indicadores</span>
-              do que funciona
-            </li>
-          </ul>
+          {/* Atalhos para quem quer ir direto ao ponto */}
+          <nav aria-label="Atalhos" className="ipg-rise mt-8 grid max-w-[34rem] grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:mt-10 sm:gap-4 sm:pt-6" style={d(320)}>
+            {SHORTCUTS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} onClick={jump(s.id)} className="group flex min-h-11 flex-col justify-center rounded-xl py-1 text-[13px] text-white/65 sm:text-[13.5px]">
+                <span className="flex items-center gap-1 font-display text-[16px] font-bold text-white sm:text-[19px]">
+                  {s.title}
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+                {s.text}
+              </a>
+            ))}
+          </nav>
         </div>
 
         {/* Retrato editorial */}

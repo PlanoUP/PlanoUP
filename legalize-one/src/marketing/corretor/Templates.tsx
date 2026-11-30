@@ -1,4 +1,4 @@
-import { Play, Rotate3d } from 'lucide-react'
+import { Building2, FileSpreadsheet, Play, Receipt, Rotate3d, ShieldCheck, Smartphone } from 'lucide-react'
 import { useTourLauncher } from '@/components/tour/useTourLauncher'
 import { prefetchImmersiveTour } from '@/components/tour/prefetch'
 import { SmartImage } from '@/components/ui/SmartImage'
@@ -9,22 +9,46 @@ import { Kicker, Laptop, LazyMount, Phone, Reveal, ScaledScreen } from '../primi
 import { SiteScreen } from '../screens/screens'
 import { DEMO_SITE } from '../siteConfig'
 
-/** Os três modelos lado a lado + a experiência premium (tour 360° real do produto). */
-export function Templates() {
+const DIFERENCIAIS = [
+  { icon: Building2, title: 'Feita para o mercado imobiliário', text: 'CRECI, regiões, vitrine, página de imóvel e funil já no formato do corretor. Não é um construtor de sites genérico.' },
+  { icon: ShieldCheck, title: 'Você aprova antes de ir ao ar', text: 'Montamos a página com você. Nada é publicado sem a sua aprovação.' },
+  { icon: FileSpreadsheet, title: 'Seus dados são seus', text: 'Contatos e imóveis podem ser exportados em planilha quando você quiser.' },
+  { icon: Smartphone, title: 'O painel no seu bolso', text: 'Tudo funciona pelo celular, e o painel pode ficar na tela inicial como um app.' },
+  { icon: Rotate3d, title: 'Apresentação premium', text: 'Tour 360° e modelo 3D para os imóveis que pedem mais impacto (plano Premium).' },
+  { icon: Receipt, title: 'Sem surpresa na cobrança', text: 'Implantação e mensalidade definidas na proposta. Nada é cobrado automaticamente.' },
+]
+
+/** Diferenciais + os três modelos + a experiência premium (tour 360° real do produto). Carregado sob demanda. */
+export default function Templates() {
   const tour = tours[0]
   const launcher = useTourLauncher(tour, { placement: 'impulsigo_corretor' })
   const cover = tour?.scenes[0]
 
   return (
-    <section className="bg-ipg-paper py-16 sm:py-24 lg:py-32" aria-labelledby="modelos-titulo">
+    <section id="diferenciais" className="bg-ipg-paper py-16 sm:py-24 lg:py-32" aria-labelledby="diferenciais-titulo">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal>
-          <Kicker index="07">Modelos</Kicker>
-          <h2 id="modelos-titulo" className="mt-5 max-w-[20ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-            Três estilos. A sua identidade em qualquer um.
+          <Kicker index="06">Por que a Impulsigo</Kicker>
+          <h2 id="diferenciais-titulo" className="mt-5 max-w-[20ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
+            Feita para corretor. Pensada para vender.
           </h2>
         </Reveal>
-        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul className="mt-10 grid gap-x-8 gap-y-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
+          {DIFERENCIAIS.map((d, i) => (
+            <Reveal as="li" key={d.title} delay={(i % 3) * 70} className="flex gap-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white text-ipg-blue shadow-[0_10px_30px_-18px_rgb(11_31_77/0.5)] ring-1 ring-ipg-navy/8">
+                <d.icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-display text-[18px] font-bold tracking-[-0.01em]">{d.title}</span>
+                <span className="mt-1 block text-[14.5px] leading-relaxed text-ipg-mute">{d.text}</span>
+              </span>
+            </Reveal>
+          ))}
+        </ul>
+        <h3 className="mt-16 font-display text-[26px] font-bold tracking-[-0.03em] sm:mt-20 sm:text-[32px]">Três estilos. A sua identidade em qualquer um.</h3>
+        <p className="mt-2 text-[15px] text-ipg-mute">Você escolhe o modelo e aplica suas cores e sua logo. Deslize para ver os três.</p>
+        <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {TEMPLATES.map((t, i) => (
             <Reveal key={t.id} delay={i * 90} className="w-[84%] shrink-0 snap-start md:w-auto">
               <div className="relative pb-10">
