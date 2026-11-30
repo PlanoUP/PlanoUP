@@ -1,5 +1,5 @@
 /**
- * Planos e oferta do Impulsigo Corretor (valores públicos de lançamento, iguais aos da página anterior).
+ * Planos e oferta do Impulsigo Corretor (valores públicos definidos em 30/11/2026; implantação gratuita).
  * Nada aqui cobra: a contratação é feita por contato e proposta. Cobrança automática só depois de
  * definir o provedor de pagamento e validar o fluxo.
  */
@@ -17,8 +17,8 @@ export const PLANS: Plan[] = [
   {
     id: 'presenca_pro',
     name: 'Presença Pro',
-    monthly: 99,
-    setup: 990,
+    monthly: 69.9,
+    setup: 0,
     pitch: 'Para começar com uma presença profissional e organizar os contatos.',
     items: [
       { text: 'Site profissional com seu endereço' },
@@ -31,8 +31,8 @@ export const PLANS: Plan[] = [
   {
     id: 'corretor_premium',
     name: 'Premium',
-    monthly: 249,
-    setup: 2490,
+    monthly: 119.9,
+    setup: 0,
     pitch: 'Para quem quer apresentação premium e acompanhamento mais próximo.',
     featured: true,
     items: [
@@ -69,7 +69,8 @@ export function foundersPreviewRequested(search: string): boolean {
   return new URLSearchParams(search).get('previa') === 'fundadores'
 }
 
-export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+export const brl = (n: number) =>
+  n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
 
 /** Comparação detalhada (aberta sob demanda). Só itens que constam nos planos acima. */
 export const COMPARISON: { label: string; pro: boolean | 'soon'; premium: boolean | 'soon' }[] = [
@@ -87,9 +88,9 @@ export const COMPARISON: { label: string; pro: boolean | 'soon'; premium: boolea
 
 /** Detalhes comerciais exibidos junto dos planos (somente o que já foi definido). */
 export const PLAN_DETAILS = [
-  { title: 'A implantação inclui', text: 'Configuração da página, cadastro dos primeiros imóveis e treinamento.' },
+  { title: 'A implantação gratuita inclui', text: 'Configuração da página, cadastro dos primeiros imóveis e treinamento.' },
   { title: 'Serviços adicionais', text: 'Tour 3D profissional de um imóvel específico é orçado à parte, conforme o tamanho do imóvel.' },
-  { title: 'Condições', text: 'Valores de lançamento. Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato, sem cobrança automática.' },
+  { title: 'Condições', text: 'Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato, sem cobrança automática.' },
   { title: 'Suporte', text: 'Treinamento na implantação. No Premium, acompanhamento ampliado.' },
 ]
 

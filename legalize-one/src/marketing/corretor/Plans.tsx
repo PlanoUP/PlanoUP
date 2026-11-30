@@ -17,11 +17,11 @@ export function Plans() {
           <div>
             <Kicker index="07">Quanto custa</Kicker>
             <h2 id="planos-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-              Uma implantação e uma mensalidade.
+              Planos a partir de R$ 69,90/mês.
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            Você paga a implantação uma vez e, depois, a mensalidade. Os detalhes são combinados na proposta.
+            A implantação é gratuita nos dois planos: você paga só a mensalidade. Os detalhes são combinados na proposta.
           </p>
         </Reveal>
 
@@ -39,7 +39,7 @@ export function Plans() {
                   <span className="font-display text-[52px] leading-none font-bold tracking-[-0.04em] tabular-nums">{brl(p.monthly)}</span>
                   <span className={p.featured ? 'text-white/60' : 'text-ipg-mute'}>/mês</span>
                 </p>
-                <p className={cn('mt-2 text-[14.5px]', p.featured ? 'text-white/60' : 'text-ipg-mute')}>+ {brl(p.setup)} de implantação</p>
+                <p className={cn('mt-2 text-[14.5px]', p.featured ? 'text-white/60' : 'text-ipg-mute')}>Implantação gratuita</p>
                 <p className={cn('mt-5 text-[15.5px] leading-relaxed', p.featured ? 'text-white/80' : 'text-ipg-navy/80')}>{p.pitch}</p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.items.map((it) => (
@@ -107,11 +107,11 @@ export function Plans() {
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">Mensalidade + implantação</th>
+                  <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">Mensalidade e implantação</th>
                   {PLANS.map((p) => (
                     <td key={p.id} className="py-3 text-center text-[13.5px] font-semibold text-ipg-navy">
                       {brl(p.monthly)}/mês
-                      <span className="block font-normal text-ipg-mute">+ {brl(p.setup)}</span>
+                      <span className="block font-normal text-ipg-mute">Implantação gratuita</span>
                     </td>
                   ))}
                 </tr>

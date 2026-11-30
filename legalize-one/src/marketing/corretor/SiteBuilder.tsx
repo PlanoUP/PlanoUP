@@ -420,7 +420,7 @@ export function SiteBuilder() {
             </h2>
           </div>
           <p className="max-w-[27rem] text-[16px] leading-relaxed text-ipg-mute">
-            Preencha os campos e veja a página mudar na hora, com os mesmos componentes do site publicado. Sem cadastro: nada é publicado e sua foto não sai do seu
+            Preencha os campos e veja a página mudar na hora, com os mesmos componentes do site publicado. Sem cadastro e sem compromisso: nada é publicado e sua foto não sai do seu
             navegador.
           </p>
         </Reveal>

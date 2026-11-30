@@ -27,7 +27,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: 'Como funcionam a implantação e a mensalidade?',
-        a: 'A implantação é paga uma vez e inclui a configuração da página, o cadastro dos primeiros imóveis e o treinamento. A mensalidade mantém tudo funcionando. Os valores estão na seção de planos; a forma de pagamento fica na proposta.',
+        a: 'A implantação é gratuita e inclui a configuração da página, o cadastro dos primeiros imóveis e o treinamento. A mensalidade mantém tudo funcionando. Os valores estão na seção de planos; a forma de pagamento fica na proposta.',
       },
       {
         q: 'Posso cancelar?',

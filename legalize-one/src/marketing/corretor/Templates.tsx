@@ -15,7 +15,7 @@ const DIFERENCIAIS = [
   { icon: FileSpreadsheet, title: 'Seus dados são seus', text: 'Contatos e imóveis podem ser exportados em planilha quando você quiser.' },
   { icon: Smartphone, title: 'O painel no seu bolso', text: 'Tudo funciona pelo celular, e o painel pode ficar na tela inicial como um app.' },
   { icon: Rotate3d, title: 'Apresentação premium', text: 'Tour 360° e modelo 3D para os imóveis que pedem mais impacto (plano Premium).' },
-  { icon: Receipt, title: 'Sem surpresa na cobrança', text: 'Implantação e mensalidade definidas na proposta. Nada é cobrado automaticamente.' },
+  { icon: Receipt, title: 'Sem surpresa na cobrança', text: 'Implantação gratuita e mensalidade definida na proposta. Nada é cobrado automaticamente.' },
 ]
 
 /** Diferenciais + os três modelos + a experiência premium (tour 360° real do produto). Carregado sob demanda. */
