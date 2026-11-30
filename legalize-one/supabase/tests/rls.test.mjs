@@ -891,12 +891,12 @@ describe('cadastro aberto do corretor (aguardando aprovação)', () => {
   })
 })
 
-describe('planos comerciais (preços de teste)', () => {
+describe('planos comerciais', () => {
   test('anônimo lê nome comercial e preços dos planos à venda', async () => {
-    const rows = await as('anon', () => q(`select code, public_name, setup_fee::float, monthly_fee::float from public.plans where audience = 'solo' order by position`))
+    const rows = await as('anon', () => q(`select code, public_name, setup_fee::float, monthly_fee::float from public.plans where audience = 'solo' and active order by position`))
     assert.deepEqual(rows, [
-      { code: 'presenca_pro', public_name: 'PRESENÇA PRO', setup_fee: 990, monthly_fee: 99 },
-      { code: 'corretor_premium', public_name: 'PREMIUM', setup_fee: 2490, monthly_fee: 249 },
+      { code: 'presenca_pro', public_name: 'PRESENÇA PRO', setup_fee: 0, monthly_fee: 69.9 },
+      { code: 'corretor_premium', public_name: 'PREMIUM', setup_fee: 0, monthly_fee: 119.9 },
     ])
   })
 
@@ -907,6 +907,86 @@ describe('planos comerciais (preços de teste)', () => {
     await as('platform', () => q(`update public.plans set monthly_fee = 119 where code = 'presenca_pro'`))
     assert.equal((await q(`select monthly_fee::float as v from public.plans where code = 'presenca_pro'`))[0].v, 119)
     await as('platform', () => rejects(q(`update public.plans set limits = '{}' where code = 'presenca_pro'`), /permission denied/))
-    await as('platform', () => q(`update public.plans set monthly_fee = 99 where code = 'presenca_pro'`))
+    await as('platform', () => q(`update public.plans set monthly_fee = 69.90 where code = 'presenca_pro'`))
+  })
+})
+
+describe('limites dos planos do corretor (validados no banco)', () => {
+  let solo
+  let prop
+  const photo = (n) => q(`insert into public.property_media (tenant_id, property_id, storage_path, position) values ($1, $2, $3, $4) returning id`,
+    [solo, prop, `${solo}/${prop}/f${n}.webp`, n])
+
+  before(async () => {
+    solo = (await q(`select id from public.tenants where slug = 'bia-lima'`))[0].id
+    prop = (await as('newbie', () => q(`insert into public.properties (tenant_id, title, type, neighborhood, city) values ($1, 'Apartamento com vista', 'apartamento', 'Ponta Negra', 'Natal') returning id`, [solo])))[0].id
+  })
+
+  test('Presença Pro: limites e recursos lidos pelo próprio corretor', async () => {
+    const [{ e }] = await as('newbie', () => q(`select public.tenant_entitlements($1) as e`, [solo]))
+    assert.equal(e.plan, 'presenca_pro')
+    assert.equal(e.limits.max_properties, 50)
+    assert.equal(e.limits.max_photos_per_property, 20)
+    assert.equal(e.features.business_card, true)
+    assert.equal(e.features.qr_codes, false)
+    await as('ownerA', () => rejects(q(`select public.tenant_entitlements($1)`, [solo]), /not a member/))
+  })
+
+  test('outra conta não envia fotos para o imóvel do corretor', async () => {
+    await as('ownerA', () => rejects(q(`insert into public.property_media (tenant_id, property_id, storage_path) values ($1, $2, 'x')`, [solo, prop]), /row-level security/))
+  })
+
+  test('Presença Pro: até 20 fotos por imóvel; reordenar não conta como foto nova', async () => {
+    for (let n = 1; n <= 20; n++) await as('newbie', () => photo(n))
+    await as('newbie', () => rejects(photo(21), /plan_limit_reached:max_photos_per_property/))
+    await as('newbie', () => q(`update public.property_media set position = position + 100 where property_id = $1`, [prop]))
+    const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1`, [prop])
+    assert.equal(n, 20)
+  })
+
+  test('upgrade para Premium libera 30 fotos; downgrade não apaga nada, só bloqueia novas', async () => {
+    await as('newbie', () => rejects(q(`select public.platform_update_tenant($1, 'corretor_premium')`, [solo]), /not_allowed/))
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'corretor_premium')`, [solo]))
+    const [s1] = await q(`select plan_code from public.subscriptions where tenant_id = $1`, [solo])
+    assert.equal(s1.plan_code, 'corretor_premium')
+    for (let n = 21; n <= 30; n++) await as('newbie', () => photo(n))
+    await as('newbie', () => rejects(photo(31), /max_photos_per_property/))
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+    const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1`, [prop])
+    assert.equal(n, 30)
+    await as('newbie', () => rejects(photo(32), /max_photos_per_property/))
+  })
+
+  test('Presença Pro: até 50 imóveis ativos (arquivados não contam)', async () => {
+    await as('newbie', () => q(`insert into public.properties (tenant_id, title, type, neighborhood, city)
+      select $1, 'Casa ' || g, 'casa', 'Centro', 'Natal' from generate_series(1, 49) g`, [solo]))
+    await as('newbie', () => rejects(
+      q(`insert into public.properties (tenant_id, title, type, neighborhood, city) values ($1, 'Casa extra', 'casa', 'Centro', 'Natal')`, [solo]),
+      /plan_limit_reached:max_properties/))
+    await as('newbie', () => q(`update public.properties set status = 'archived' where tenant_id = $1 and title = 'Casa 1'`, [solo]))
+    await as('newbie', () => q(`insert into public.properties (tenant_id, title, type, neighborhood, city) values ($1, 'Casa extra', 'casa', 'Centro', 'Natal')`, [solo]))
+  })
+
+  test('plano legado "corretor" não é mais oferecido', async () => {
+    await as('platform', () => rejects(q(`select public.platform_update_tenant($1, 'corretor')`, [solo]), /invalid_plan/))
+  })
+
+  test('buckets públicos: só imagens de até 5 MB', async () => {
+    const rows = await q(`select id, file_size_limit::int as max, allowed_mime_types as mime from storage.buckets where id in ('property-media', 'tenant-assets') order by id`)
+    assert.deepEqual(rows.map((r) => [r.id, r.max, r.mime]), [
+      ['property-media', 5242880, ['image/webp', 'image/jpeg', 'image/png']],
+      ['tenant-assets', 5242880, ['image/webp', 'image/jpeg', 'image/png']],
+    ])
+  })
+
+  test('a migration 0015 pode ser aplicada de novo sem efeito colateral', async () => {
+    await db.exec(sql('migrations/0015_planos_comerciais.sql'))
+    const rows = await q(`select code, monthly_fee::float as fee, limits ->> 'max_photos_per_property' as photos from public.plans where code in ('presenca_pro', 'corretor_premium') order by position`)
+    assert.deepEqual(rows, [
+      { code: 'presenca_pro', fee: 69.9, photos: '20' },
+      { code: 'corretor_premium', fee: 119.9, photos: '30' },
+    ])
+    const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1`, [prop])
+    assert.equal(n, 30)
   })
 })

@@ -14,6 +14,8 @@ export interface PropertyLocation {
 
 export interface PropertyImage {
   src: string
+  /** Versões em outras larguras (ex.: miniatura dos cards), quando existem. */
+  srcSet?: string
   alt: string
   /** Ilustração exibida caso a foto não carregue. */
   fallback: SceneArtVariant

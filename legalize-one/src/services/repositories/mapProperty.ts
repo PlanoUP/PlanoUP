@@ -46,7 +46,7 @@ export interface PublicMediaRow {
   position: number
   is_cover: boolean
   /** Ex.: { fallback: 'living' } — ilustração exibida se a foto não carregar. */
-  metadata?: { fallback?: string } | null
+  metadata?: { fallback?: string; thumb?: string; width?: number } | null
 }
 
 const KNOWN_TYPES: PropertyType[] = ['casa', 'casa-condominio', 'apartamento', 'cobertura', 'terreno']
@@ -72,6 +72,14 @@ function mediaUrl(m: Pick<PublicMediaRow, 'url' | 'storage_path'>): string {
   return m.url || (m.storage_path ? storagePublicUrl(m.storage_path) : '')
 }
 
+/** Miniatura (640 px) + foto inteira: o navegador baixa só o tamanho necessário. */
+function mediaSrcSet(m: PublicMediaRow, src: string): string | undefined {
+  const raw = m.metadata?.thumb ?? ''
+  const thumb = /^https?:\/\//.test(raw) ? raw : raw ? storagePublicUrl(raw, 'property-media') : ''
+  if (!thumb || !src) return undefined
+  return `${thumb} 640w, ${src} ${m.metadata?.width || 1920}w`
+}
+
 /**
  * Converte o imóvel do banco no tipo `Property` que as páginas já usam — o site público
  * não precisa saber de onde vieram os dados.
@@ -85,14 +93,20 @@ export function mapPublicProperty(row: PublicPropertyRow, media: PublicMediaRow[
     .filter((m) => m.property_id === row.id && m.kind === 'photo')
     .sort((a, b) => Number(b.is_cover) - Number(a.is_cover) || a.position - b.position)
   const gallery: PropertyImage[] = photos
-    .map((m, i) => ({
-      src: mediaUrl(m),
-      alt: m.alt || `${row.title} — foto ${i + 1}`,
-      fallback: variantOf(m.metadata?.fallback) ?? fallback,
-    }))
+    .map((m, i) => {
+      const src = mediaUrl(m)
+      const srcSet = mediaSrcSet(m, src)
+      return {
+        src,
+        ...(srcSet ? { srcSet } : {}),
+        alt: m.alt || `${row.title} — foto ${i + 1}`,
+        fallback: variantOf(m.metadata?.fallback) ?? fallback,
+      }
+    })
     .filter((img) => img.src)
+  const coverPhoto = row.cover_image_url ? gallery.find((g) => g.src === row.cover_image_url) : undefined
   const cover: PropertyImage = row.cover_image_url
-    ? { src: row.cover_image_url, alt: gallery[0]?.alt ?? row.title, fallback: gallery[0]?.fallback ?? fallback }
+    ? coverPhoto ?? { src: row.cover_image_url, alt: gallery[0]?.alt ?? row.title, fallback: gallery[0]?.fallback ?? fallback }
     : (gallery[0] ?? { src: '', alt: row.title, fallback })
   const model = row.model3d?.enabled && row.model3d.url ? row.model3d : null
 

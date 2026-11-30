@@ -1,4 +1,5 @@
 import { properties as catalog } from '@/data/properties'
+import { PLANS } from '@/lib/entitlements'
 import { tours } from '@/data/tours'
 import { DEMO_BROKER_SLUG } from './mode'
 
@@ -278,8 +279,8 @@ export function buildTables(): Tables {
       testimonial_date: iso((60 + i * 40) * DAY).slice(0, 10),
     })),
     plans: [
-      { code: 'presenca_pro', name: 'Presença Pro', limits: { max_properties: 50, max_users: 1, max_brokers: 1 }, active: true, position: 10 },
-      { code: 'corretor_premium', name: 'Premium Corretor', limits: { max_properties: 150, max_users: 2, max_brokers: 1 }, active: true, position: 11 },
+      { code: 'presenca_pro', name: 'Presença Pro', limits: PLANS.presenca_pro.limits, active: true, position: 10 },
+      { code: 'corretor_premium', name: 'Premium Corretor', limits: PLANS.corretor_premium.limits, active: true, position: 11 },
     ],
   }
 }

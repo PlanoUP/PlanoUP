@@ -161,6 +161,9 @@ export function friendlyDbError(error: { code?: string; message?: string } | nul
   const message = error?.message ?? ''
   if (/plan_limit_reached:max_properties/.test(message))
     return 'Seu plano atingiu o limite de imóveis ativos. Arquive um imóvel ou fale conosco para ampliar o plano.'
+  if (/plan_limit_reached:max_photos_per_property/.test(message))
+    return 'Este imóvel já tem o máximo de fotos do seu plano. Exclua uma foto ou fale conosco para ampliar o plano.'
+  if (/plan_limit_reached:max_videos_per_property/.test(message)) return 'Este imóvel já tem o máximo de vídeos do seu plano.'
   if (/plan_feature_unavailable/.test(message)) return 'Este recurso não está incluído no seu plano.'
   if (/brokers cannot change/.test(message) || error?.code === '42501' || /row-level security/.test(message))
     return 'Você não tem permissão para esta alteração. Fale com o gerente da imobiliária.'

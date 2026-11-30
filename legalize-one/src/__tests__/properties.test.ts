@@ -62,6 +62,17 @@ describe('imóveis', () => {
     expect(p.location).toEqual({ neighborhood: 'Capim Macio', city: 'Natal', state: 'RN' })
   })
 
+  it('foto com miniatura: o card baixa a versão de 640 px; foto antiga segue sem srcSet', () => {
+    const media: PublicMediaRow[] = [
+      { property_id: base.id, kind: 'photo', url: 'https://cdn/a.webp', storage_path: null, alt: null, position: 0, is_cover: true,
+        metadata: { thumb: 'https://cdn/a-640.webp', width: 1920 } },
+      { property_id: base.id, kind: 'photo', url: 'https://cdn/b.webp', storage_path: null, alt: null, position: 1, is_cover: false },
+    ]
+    const p = mapPublicProperty({ ...base, cover_image_url: 'https://cdn/a.webp' }, media)
+    expect(p.image.srcSet).toBe('https://cdn/a-640.webp 640w, https://cdn/a.webp 1920w')
+    expect(p.gallery[1].srcSet).toBeUndefined()
+  })
+
   it('sem fotos usa ilustração; 3D desativado não aparece; temporada vira aluguel', () => {
     const p = mapPublicProperty({ ...base, model3d: { enabled: false, url: '/x.glb' }, purpose: 'temporada', type: 'galpao' })
     expect(p.image.src).toBe('')

@@ -14,8 +14,10 @@ export type Feature =
   | 'premium_listings'
   | 'custom_domain'
   | 'qr_codes'
+  | 'property_videos'
+  | 'business_card'
 
-export type LimitKey = 'max_properties' | 'max_users' | 'max_brokers'
+export type LimitKey = 'max_properties' | 'max_users' | 'max_brokers' | 'max_photos_per_property' | 'max_videos_per_property'
 
 export interface Entitlements {
   plan: PlanCode
@@ -28,7 +30,7 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
   start: {
     plan: 'start',
     name: 'Start',
-    limits: { max_properties: 30, max_users: 2, max_brokers: 3 },
+    limits: { max_properties: 30, max_users: 2, max_brokers: 3 , max_photos_per_property: null, max_videos_per_property: 0},
     features: {
       model3d: false,
       virtual_tour: true,
@@ -37,13 +39,15 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       premium_listings: false,
       custom_domain: false,
       qr_codes: false,
+      property_videos: false,
+      business_card: false,
       support: 'email',
     },
   },
   pro: {
     plan: 'pro',
     name: 'Pro',
-    limits: { max_properties: 150, max_users: 5, max_brokers: 15 },
+    limits: { max_properties: 150, max_users: 5, max_brokers: 15 , max_photos_per_property: null, max_videos_per_property: 0},
     features: {
       model3d: true,
       virtual_tour: true,
@@ -52,13 +56,15 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       premium_listings: false,
       custom_domain: true,
       qr_codes: false,
+      property_videos: false,
+      business_card: false,
       support: 'whatsapp',
     },
   },
   premium: {
     plan: 'premium',
     name: 'Premium',
-    limits: { max_properties: null, max_users: 15, max_brokers: null },
+    limits: { max_properties: null, max_users: 15, max_brokers: null , max_photos_per_property: null, max_videos_per_property: 0},
     features: {
       model3d: true,
       virtual_tour: true,
@@ -67,6 +73,8 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       premium_listings: true,
       custom_domain: true,
       qr_codes: false,
+      property_videos: false,
+      business_card: false,
       support: 'priority',
     },
   },
@@ -74,7 +82,7 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
   corretor: {
     plan: 'corretor',
     name: 'Corretor',
-    limits: { max_properties: 30, max_users: 1, max_brokers: 1 },
+    limits: { max_properties: 30, max_users: 1, max_brokers: 1 , max_photos_per_property: null, max_videos_per_property: 0},
     features: {
       model3d: false,
       virtual_tour: true,
@@ -83,13 +91,17 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       premium_listings: false,
       custom_domain: false,
       qr_codes: false,
+      property_videos: false,
+      business_card: false,
       support: 'whatsapp',
     },
   },
+  // Impulsigo Corretor — planos comerciais definidos em 30/11/2026 (migration 0015). O teste
+  // `plans.test.ts` confere que estes valores são os mesmos da migration e da página de planos.
   presenca_pro: {
     plan: 'presenca_pro',
     name: 'Presença Pro',
-    limits: { max_properties: 50, max_users: 1, max_brokers: 1 },
+    limits: { max_properties: 50, max_users: 1, max_brokers: 1, max_photos_per_property: 20, max_videos_per_property: 0 },
     features: {
       model3d: false,
       virtual_tour: false,
@@ -98,21 +110,25 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       premium_listings: false,
       custom_domain: false,
       qr_codes: false,
+      property_videos: false,
+      business_card: true,
       support: 'whatsapp',
     },
   },
   corretor_premium: {
     plan: 'corretor_premium',
     name: 'Premium Corretor',
-    limits: { max_properties: 150, max_users: 2, max_brokers: 1 },
+    limits: { max_properties: 150, max_users: 2, max_brokers: 1, max_photos_per_property: 30, max_videos_per_property: 3 },
     features: {
       model3d: true,
       virtual_tour: true,
       analytics_advanced: true,
       reports: true,
       premium_listings: true,
-      custom_domain: false,
+      custom_domain: true,
       qr_codes: true,
+      property_videos: true,
+      business_card: true,
       support: 'priority',
     },
   },

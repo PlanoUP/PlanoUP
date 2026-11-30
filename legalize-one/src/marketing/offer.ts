@@ -1,13 +1,20 @@
+import { PLANS as ENTITLEMENTS } from '@/lib/entitlements'
+
 /**
  * Planos e oferta do Impulsigo Corretor (valores públicos definidos em 30/11/2026; implantação gratuita).
  * Nada aqui cobra: a contratação é feita por contato e proposta. Cobrança automática só depois de
  * definir o provedor de pagamento e validar o fluxo.
+ * Limites vêm de `lib/entitlements` (o mesmo que o painel usa); preços e limites são conferidos
+ * contra a migration 0015 pelo teste `plans.test.ts`.
  */
 export interface Plan {
   id: 'presenca_pro' | 'corretor_premium'
   name: string
   monthly: number
   setup: number
+  /** Imóveis ativos e fotos por imóvel (validados no banco). */
+  maxProperties: number
+  maxPhotos: number
   pitch: string
   items: { text: string; soon?: boolean }[]
   featured?: boolean
@@ -21,6 +28,8 @@ export const PLANS: Plan[] = [
     name: 'Presença Pro',
     monthly: 69.9,
     setup: 0,
+    maxProperties: ENTITLEMENTS.presenca_pro.limits.max_properties ?? 0,
+    maxPhotos: ENTITLEMENTS.presenca_pro.limits.max_photos_per_property ?? 0,
     pitch: 'Para começar com uma presença profissional e organizar os contatos.',
     items: [
       { text: 'Site profissional personalizado, com seu endereço e sua identidade visual' },
@@ -36,6 +45,8 @@ export const PLANS: Plan[] = [
     name: 'Premium',
     monthly: 119.9,
     setup: 0,
+    maxProperties: ENTITLEMENTS.corretor_premium.limits.max_properties ?? 0,
+    maxPhotos: ENTITLEMENTS.corretor_premium.limits.max_photos_per_property ?? 0,
     pitch: 'Para quem quer apresentação premium e acompanhamento mais próximo.',
     featured: true,
     badge: 'Melhor custo-benefício',

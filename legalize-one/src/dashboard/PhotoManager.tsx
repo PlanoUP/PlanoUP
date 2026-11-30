@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, ImagePlus, Loader2, Star, Trash2 } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useAsyncData } from '@/hooks/useAsyncData'
+import { limitOf } from '@/lib/entitlements'
 import { cn } from '@/utils/cn'
+import { usePlan } from './usePlan'
 import { deletePhoto, listPhotos, reorderPhotos, setCover, uploadPhoto, type PanelPhoto } from './mediaApi'
 
 interface PhotoManagerProps {
@@ -20,6 +22,10 @@ export function PhotoManager({ tenantId, propertyId, title, editable }: PhotoMan
   const input = useRef<HTMLInputElement>(null)
   const list = photos ?? []
   const refresh = () => setVersion((v) => v + 1)
+  const plan = usePlan(tenantId)
+  const maxPhotos = plan ? limitOf(plan, 'max_photos_per_property') : null
+  const room = maxPhotos === null ? Infinity : Math.max(0, maxPhotos - list.length)
+  const full = room === 0
 
   async function run(label: string, task: () => Promise<void>) {
     setBusy(label)
@@ -35,8 +41,16 @@ export function PhotoManager({ tenantId, propertyId, title, editable }: PhotoMan
   }
 
   function upload(files: FileList | null) {
-    const selected = [...(files ?? [])]
-    if (!selected.length) return
+    const picked = [...(files ?? [])]
+    if (!picked.length) return
+    // O banco também recusa acima do limite; aqui só evitamos enviar o que não vai caber.
+    const selected = picked.slice(0, room === Infinity ? picked.length : room)
+    const skipped = picked.length - selected.length
+    if (!selected.length) {
+      setError(`Este imóvel já tem ${maxPhotos} fotos, o máximo do seu plano. Exclua uma foto para enviar outra.`)
+      if (input.current) input.current.value = ''
+      return
+    }
     void run('upload', async () => {
       const failures: string[] = []
       let position = list.length
@@ -55,6 +69,7 @@ export function PhotoManager({ tenantId, propertyId, title, editable }: PhotoMan
         const fresh = await listPhotos(propertyId)
         if (fresh[0]) await setCover(tenantId, propertyId, fresh[0])
       }
+      if (skipped > 0) failures.push(`${skipped} foto(s) não foram enviadas: o limite do seu plano é de ${maxPhotos} fotos por imóvel.`)
       if (failures.length) throw new Error(failures.join(' '))
     })
     if (input.current) input.current.value = ''
@@ -92,19 +107,27 @@ export function PhotoManager({ tenantId, propertyId, title, editable }: PhotoMan
             className="sr-only"
             id="photo-upload"
             onChange={(e) => upload(e.target.files)}
-            disabled={Boolean(busy)}
+            disabled={Boolean(busy) || full}
           />
           <label
             htmlFor="photo-upload"
             className={cn(
               'inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-navy-800 px-5 text-sm font-semibold text-white hover:bg-navy-700',
-              busy && 'pointer-events-none opacity-60',
+              (busy || full) && 'pointer-events-none opacity-60',
             )}
+            aria-disabled={full || undefined}
           >
             {uploading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <ImagePlus className="size-4" aria-hidden="true" />}
             {uploading ? `Enviando ${busy?.split(':')[1] ?? ''}…` : 'Adicionar fotos'}
           </label>
-          <p className="text-[13px] text-slate">JPG, PNG ou WebP. As fotos são otimizadas automaticamente.</p>
+          <p className="text-[13px] text-slate">
+            {maxPhotos !== null && (
+              <strong className={cn('font-semibold', full ? 'text-amber-800' : 'text-navy-950')}>
+                {list.length} de {maxPhotos} fotos.{' '}
+              </strong>
+            )}
+            JPG, PNG ou WebP. As fotos são otimizadas automaticamente.
+          </p>
         </div>
       )}
 

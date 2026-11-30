@@ -24,7 +24,7 @@ type Status = 'loading' | 'loaded' | 'error'
  * arquitetônica — nunca uma imagem quebrada. A experiência não depende do
  * provedor externo estar disponível. URLs são montadas em `lib/images.ts`.
  */
-export function SmartImage({ src, alt, fallback, className, imgClassName, sizes, loading = 'lazy', ...rest }: SmartImageProps) {
+export function SmartImage({ src, alt, fallback, className, imgClassName, sizes, srcSet, loading = 'lazy', ...rest }: SmartImageProps) {
   const [state, setState] = useState<{ src: string; status: Status }>({ src, status: 'loading' })
   const status: Status = !src ? 'error' : state.src === src ? state.status : 'loading'
 
@@ -44,7 +44,7 @@ export function SmartImage({ src, alt, fallback, className, imgClassName, sizes,
         <img
           ref={handleRef}
           src={src}
-          srcSet={sizes ? buildSrcSet(src) : undefined}
+          srcSet={srcSet ?? (sizes ? buildSrcSet(src) : undefined)}
           sizes={sizes}
           alt={alt}
           loading={loading}

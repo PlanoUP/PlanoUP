@@ -27,6 +27,7 @@ export function PropertyCard({ property, className, showFeaturedBadge = true }: 
       <div className="relative">
         <SmartImage
           src={property.image.src}
+          srcSet={property.image.srcSet}
           alt={property.image.alt}
           fallback={property.image.fallback}
           sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 90vw"

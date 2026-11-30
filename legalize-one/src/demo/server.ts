@@ -1,4 +1,5 @@
 import { buildTables, demoMetrics, DEMO, type Row, type Tables } from './fixtures'
+import { PLANS } from '@/lib/entitlements'
 import { exitDemo } from './mode'
 
 /**
@@ -193,8 +194,8 @@ function rpc(name: string, args: Row): unknown {
     case 'tenant_entitlements':
       return {
         plan: 'corretor_premium',
-        limits: { max_properties: 150, max_users: 2, max_brokers: 1 },
-        features: { model3d: true, virtual_tour: true, analytics_advanced: true, reports: true, premium_listings: true, custom_domain: false, qr_codes: true, support: 'priority' },
+        limits: PLANS.corretor_premium.limits,
+        features: PLANS.corretor_premium.features,
         usage: { properties: t.properties.filter((p) => p.status !== 'archived').length, users: 1, brokers: 1 },
       }
     case 'tenant_metrics':
