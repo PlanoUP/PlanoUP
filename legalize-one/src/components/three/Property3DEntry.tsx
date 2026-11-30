@@ -105,7 +105,7 @@ export function Property3DEntry({ poster, posterAlt, sizeBytes, onStart, classNa
         {sizeLabel && (
           <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-white/60">
             <Wifi className="size-3.5" aria-hidden="true" />
-            Modelo em alta qualidade ({sizeLabel}) — recomendamos Wi-Fi.
+            Modelo em alta qualidade ({sizeLabel}). Recomendamos usar Wi-Fi.
           </p>
         )}
       </div>

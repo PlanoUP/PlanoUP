@@ -91,7 +91,7 @@ export default function Sell() {
               <span className="block text-gold-400">com segurança jurídica.</span>
             </h1>
             <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-white/80 sm:mt-5">
-              Cuidamos da documentação, da divulgação estratégica e da negociação — do documento à chave.
+              Cuidamos da documentação, da divulgação estratégica e da negociação, do documento à chave.
             </p>
           </div>
 

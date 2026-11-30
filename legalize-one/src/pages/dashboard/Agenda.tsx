@@ -60,7 +60,7 @@ export default function Agenda() {
     <div className="space-y-5">
       <header>
         <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Agenda</h1>
-        <p className="text-[14.5px] text-slate">Quem espera resposta, visitas e propostas — em ordem de prioridade.</p>
+        <p className="text-[14.5px] text-slate">Quem espera resposta, visitas e propostas, em ordem de prioridade.</p>
       </header>
 
       {error && <p className="rounded-2xl bg-red-50 p-4 text-[14px] text-red-800">{error.message}</p>}

@@ -240,7 +240,7 @@ export function ImpulsigoLayout({
           <div>
             <Wordmark dark />
             <p className="mt-4 max-w-sm text-[14.5px] leading-relaxed">
-              Tecnologia para a profissionalização digital de profissionais autônomos e empresas. Presença, gestão comercial e inteligência de
+              Tecnologia para profissionais autônomos e empresas que querem crescer no digital. Presença, gestão comercial e inteligência de
               negócio em uma única estrutura.
             </p>
           </div>

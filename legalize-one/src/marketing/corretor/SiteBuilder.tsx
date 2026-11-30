@@ -134,7 +134,7 @@ export function SiteBuilder() {
     city: cfg.city.trim() || 'Sua cidade',
     region: cfg.region || 'Bairros que você atende',
     specialty: cfg.specialty || 'Suas especialidades',
-    tagline: cfg.tagline.trim() || 'Me chama que eu te ajudo a encontrar o imóvel ideal!',
+    tagline: cfg.tagline.trim() || 'Me chama e eu te ajudo a encontrar o imóvel ideal!',
     headline: cfg.headline.trim() || (cfg.specialty ? `Especialista em ${cfg.specialty.split(',')[0].trim().toLowerCase()}` : ''),
     whatsapp: cfg.whatsapp || '(00) 00000-0000',
   }
@@ -420,7 +420,7 @@ export function SiteBuilder() {
             </h2>
           </div>
           <p className="max-w-[27rem] text-[16px] leading-relaxed text-ipg-mute">
-            Preencha e acompanhe a página mudar na hora — com os mesmos componentes do site publicado. Sem cadastro: nada é publicado e sua foto não sai do seu
+            Preencha os campos e veja a página mudar na hora, com os mesmos componentes do site publicado. Sem cadastro: nada é publicado e sua foto não sai do seu
             navegador.
           </p>
         </Reveal>

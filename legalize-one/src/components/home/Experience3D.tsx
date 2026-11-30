@@ -87,7 +87,7 @@ export function Experience3D() {
             de visitar.
           </h2>
           <p className="mt-5 max-w-[420px] text-[15.5px] leading-relaxed text-white/80">
-            Gire, aproxime e explore a casa por todos os ângulos — fachada, planta e ambientes — em um modelo 3D
+            Gire, aproxime e explore a casa por todos os ângulos (fachada, planta e ambientes) em um modelo 3D
             interativo, como se você já estivesse lá.
           </p>
           {/* Destaque: modelo 3D interativo. No mobile a vitrine logo abaixo já oferece o mesmo convite. */}

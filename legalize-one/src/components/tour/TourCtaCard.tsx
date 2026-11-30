@@ -44,7 +44,7 @@ export function TourCtaCard({ tour, onEnter, className }: TourCtaCardProps) {
             Faça uma visita agora
           </p>
           <p className="mt-1 text-[13px] leading-snug text-white/70">
-            {tour.scenes.length} ambientes, planta e destaques — sem sair de casa.
+            {tour.scenes.length} ambientes, planta e destaques, sem sair de casa.
           </p>
         </div>
       </div>

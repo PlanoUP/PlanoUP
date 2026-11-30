@@ -13,7 +13,7 @@ export default function Materials() {
     <div className="pb-24">
       <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Materiais para o cliente</h1>
       <p className="mt-1 max-w-2xl text-[14.5px] text-slate">
-        Listas e orientações prontas. Toque em “Enviar no WhatsApp”, escolha o contato e mande — ou copie o texto.
+        Listas e orientações prontas. Toque em “Enviar no WhatsApp”, escolha o contato e envie. Se preferir, copie o texto.
       </p>
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
         {MATERIALS.map((m) => (

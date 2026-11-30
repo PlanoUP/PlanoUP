@@ -112,7 +112,7 @@ export default function LivePanel() {
 
   const scheduleVisit = () => {
     const target = leads.find((l) => l.status === 'new' || l.status === 'contacted' || l.status === 'qualified')
-    if (!target) return log('visit_none', 'Nenhum contato aguardando visita — simule um novo contato', CalendarPlus, 'Agenda')
+    if (!target) return log('visit_none', 'Nenhum contato aguardando visita. Simule um novo contato', CalendarPlus, 'Agenda')
     const when = SLOTS[visits.length % SLOTS.length]
     setLeads((ls) => ls.map((l) => (l.id === target.id ? { ...l, status: 'visit_scheduled' } : l)))
     setVisits((v) => [...v, { id: `v${seq.current}`, lead: target.name ?? 'Contato', property: titleOf(target.property_id), when }])

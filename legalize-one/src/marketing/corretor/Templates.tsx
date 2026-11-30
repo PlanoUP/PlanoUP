@@ -10,7 +10,7 @@ import { SiteScreen } from '../screens/screens'
 import { DEMO_SITE } from '../siteConfig'
 
 const DIFERENCIAIS = [
-  { icon: Building2, title: 'Feita para o mercado imobiliário', text: 'CRECI, regiões, vitrine, página de imóvel e funil já no formato do corretor. Não é um construtor de sites genérico.' },
+  { icon: Building2, title: 'Feita para o mercado imobiliário', text: 'CRECI, regiões, vitrine, página de imóvel e funil já no formato que o corretor usa, diferente de um construtor de sites genérico.' },
   { icon: ShieldCheck, title: 'Você aprova antes de ir ao ar', text: 'Montamos a página com você. Nada é publicado sem a sua aprovação.' },
   { icon: FileSpreadsheet, title: 'Seus dados são seus', text: 'Contatos e imóveis podem ser exportados em planilha quando você quiser.' },
   { icon: Smartphone, title: 'O painel no seu bolso', text: 'Tudo funciona pelo celular, e o painel pode ficar na tela inicial como um app.' },
@@ -30,7 +30,7 @@ export default function Templates() {
         <Reveal>
           <Kicker index="06">Por que a Impulsigo</Kicker>
           <h2 id="diferenciais-titulo" className="mt-5 max-w-[20ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-            Feita para corretor. Pensada para vender.
+            Feita para o dia a dia de quem vende imóveis.
           </h2>
         </Reveal>
         <ul className="mt-10 grid gap-x-8 gap-y-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +46,7 @@ export default function Templates() {
             </Reveal>
           ))}
         </ul>
-        <h3 className="mt-16 font-display text-[26px] font-bold tracking-[-0.03em] sm:mt-20 sm:text-[32px]">Três estilos. A sua identidade em qualquer um.</h3>
+        <h3 className="mt-16 font-display text-[26px] font-bold tracking-[-0.03em] sm:mt-20 sm:text-[32px]">Três estilos para aplicar a sua identidade.</h3>
         <p className="mt-2 text-[15px] text-ipg-mute">Você escolhe o modelo e aplica suas cores e sua logo. Deslize para ver os três.</p>
         <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {TEMPLATES.map((t, i) => (
@@ -87,7 +87,7 @@ export default function Templates() {
                 </p>
                 <h3 className="mt-4 font-display text-[32px] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[44px]">Leve o cliente para dentro do imóvel.</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-white/70">
-                  No plano Premium, seus imóveis podem ter tour 360° e modelo 3D — o cliente percorre os ambientes antes de marcar a visita. Abra o tour de
+                  No plano Premium, seus imóveis podem ter tour 360° e modelo 3D, para o cliente percorrer os ambientes antes de marcar a visita. Abra o tour de
                   exemplo:
                 </p>
                 <button

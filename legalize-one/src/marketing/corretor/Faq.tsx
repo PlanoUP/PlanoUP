@@ -19,7 +19,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
         q: 'Posso usar um domínio próprio (seunome.com.br)?',
         a: 'A plataforma aceita domínio próprio. Se ele entra no seu plano e como fica o registro do domínio, definimos na proposta.',
       },
-      { q: 'Preciso contratar hospedagem?', a: 'Não. A página e o painel ficam na infraestrutura da Impulsigo — você não precisa contratar servidor nem hospedagem.' },
+      { q: 'Preciso contratar hospedagem?', a: 'Não. A página e o painel ficam na infraestrutura da Impulsigo, então você não precisa contratar servidor nem hospedagem.' },
     ],
   },
   {

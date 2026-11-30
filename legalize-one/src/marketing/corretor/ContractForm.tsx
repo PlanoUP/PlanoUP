@@ -99,7 +99,7 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
               </p>
               <p className="mt-2 text-[14px] text-white/70">
                 Modelo {draft.template.toUpperCase()}, paleta {draft.palette}
-                {draft.name ? `, página de ${draft.name}` : ''}. As imagens não são enviadas — você manda os arquivos depois.
+                {draft.name ? `, página de ${draft.name}` : ''}. As imagens não vão junto; você envia os arquivos depois.
               </p>
             </div>
           )}

@@ -209,7 +209,7 @@ function Detail({
         <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-navy-950 p-4 text-white">
           <span className="flex size-7 items-center justify-center rounded-full bg-gold-500 text-[13px] font-bold text-navy-950">2</span>
           <p className="min-w-0 flex-1 text-[14.5px]">
-            <strong>Cliente cadastrado.</strong> Agora anexe os documentos — a lista abaixo já está ajustada à renda e à família dele.
+            <strong>Cliente cadastrado.</strong> Agora anexe os documentos. A lista abaixo já está ajustada à renda e à família dele.
           </p>
           <button type="button" onClick={onDoneNew} className="rounded-full px-3 py-1 text-[13px] font-semibold text-white/80 hover:bg-white/10" aria-label="Fechar aviso">
             <X className="size-4" aria-hidden="true" />

@@ -9,7 +9,7 @@ const LivePanel = lazy(() => import('./LivePanel'))
 
 const FLOW = [
   { icon: Smartphone, title: 'O cliente encontra o imóvel', text: 'Pela sua página, pelo link no Instagram ou pelo WhatsApp.' },
-  { icon: UserPlus, title: 'O contato cai no seu painel', text: 'Com nome, imóvel de interesse e de onde veio — na hora.' },
+  { icon: UserPlus, title: 'O contato cai no seu painel', text: 'Na hora, com nome, imóvel de interesse e de onde veio.' },
   { icon: CalendarCheck2, title: 'Você conduz até a proposta', text: 'Funil, agenda de visitas e retornos, tudo pelo celular.' },
   { icon: BarChart3, title: 'Você vê o que funciona', text: 'Visitantes, imóveis mais vistos e origem dos contatos.' },
 ]
@@ -35,11 +35,11 @@ export function DemoSection() {
               Como funciona
             </Kicker>
             <h2 id="demonstracao-titulo" className="mt-5 max-w-[17ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-              Do primeiro clique ao fechamento.
+              Como o cliente chega até a proposta.
             </h2>
           </div>
           <p className="max-w-[28rem] text-[16px] leading-relaxed text-white/65">
-            Entenda em 20 segundos — ou mexa no painel de verdade. Os dados da demonstração são fictícios e nada é salvo.
+            Entenda o fluxo em 20 segundos ou teste o painel aqui mesmo. Os dados da demonstração são fictícios e nada é salvo.
           </p>
         </Reveal>
 
@@ -72,7 +72,7 @@ export function DemoSection() {
                   <MousePointerClick className="size-5 text-ipg-sky" aria-hidden="true" /> Quer testar?
                 </p>
                 <p className="mt-1 max-w-md text-[15px] leading-relaxed text-white/70">
-                  Simule um contato novo, agende uma visita, registre uma proposta e mova o cliente no funil — aqui mesmo.
+                  Simule um contato novo, agende uma visita, registre uma proposta e mova o cliente no funil sem sair da página.
                 </p>
               </div>
               <button

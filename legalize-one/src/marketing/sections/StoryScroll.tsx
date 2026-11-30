@@ -39,7 +39,7 @@ const MOMENTS: Moment[] = [
   {
     id: 'clientes',
     kicker: 'Página de cada imóvel e divulgação',
-    title: 'Cada imóvel com link próprio. Cada interessado chega com nome e origem.',
+    title: 'Cada imóvel com link próprio, e cada interessado chega com nome e origem.',
     text: 'Mande o link no WhatsApp ou no Instagram. O contato cai no painel com o imóvel que despertou o interesse e de onde a pessoa veio.',
     points: ['Link para divulgar', 'WhatsApp e formulário', 'Origem do contato', 'Tour 360° (Premium)'],
     plan: 'Presença Pro e Premium · tour 360° e 3D no Premium',
@@ -67,7 +67,7 @@ const MOMENTS: Moment[] = [
     id: 'resultados',
     kicker: 'Indicadores',
     title: 'Saiba o que está funcionando, sem achismo.',
-    text: 'Visitantes, imóveis mais vistos e de onde veio cada contato. Clique no WhatsApp não é contado como venda.',
+    text: 'Visitantes, imóveis mais vistos e de onde veio cada contato. Um clique no WhatsApp não conta como venda.',
     points: ['Gráficos por período', 'Origem dos visitantes', 'Imóveis mais vistos'],
     plan: 'Essenciais no Presença Pro · painel comercial avançado no Premium',
     screen: <ResultsScreen />,

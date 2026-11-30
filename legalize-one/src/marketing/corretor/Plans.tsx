@@ -21,7 +21,7 @@ export function Plans() {
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            Um investimento de implantação e uma mensalidade. Sem cobrança automática: tudo é combinado na proposta.
+            Você paga a implantação uma vez e, depois, a mensalidade. Os detalhes são combinados na proposta.
           </p>
         </Reveal>
 

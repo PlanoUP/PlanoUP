@@ -168,7 +168,7 @@ function Editor({ record }: { record: PropertyRecord | null }) {
       setSavedStatus(result.input.status)
       setMessage({
         tone: 'ok',
-        text: nextStatus === 'published' ? 'Imóvel publicado — já aparece no site.' : 'Alterações salvas.',
+        text: nextStatus === 'published' ? 'Imóvel publicado. Ele já aparece no site.' : 'Alterações salvas.',
       })
     } catch (e) {
       setMessage({ tone: 'error', text: e instanceof Error ? e.message : 'Não foi possível salvar.' })
@@ -281,7 +281,7 @@ function Editor({ record }: { record: PropertyRecord | null }) {
             <Field label="IPTU (R$/ano)" error={errors.iptu}>
               <input {...text('iptu')} inputMode="decimal" className={input} />
             </Field>
-            <Field label="Valor de avaliação — laudo (R$)" error={errors.appraisal_value} hint="Uso interno da equipe; não aparece no site.">
+            <Field label="Valor de avaliação do laudo (R$)" error={errors.appraisal_value} hint="Uso interno da equipe; não aparece no site.">
               <input {...text('appraisal_value')} inputMode="decimal" className={input} />
             </Field>
           </div>

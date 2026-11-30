@@ -384,7 +384,7 @@ export default function Property3DViewer({
         open={roomsOpen}
         onClose={() => setRoomsOpen(false)}
         title="Explore os ambientes"
-        description="Escolha um ambiente — a câmera leva você até ele."
+        description="Escolha um ambiente e a câmera leva você até ele."
       >
         <ul className="grid gap-2 pb-1">
           {[

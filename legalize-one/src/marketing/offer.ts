@@ -89,7 +89,7 @@ export const COMPARISON: { label: string; pro: boolean | 'soon'; premium: boolea
 export const PLAN_DETAILS = [
   { title: 'A implantação inclui', text: 'Configuração da página, cadastro dos primeiros imóveis e treinamento.' },
   { title: 'Serviços adicionais', text: 'Tour 3D profissional de um imóvel específico é orçado à parte, conforme o tamanho do imóvel.' },
-  { title: 'Condições', text: 'Valores de lançamento. Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato — nada é cobrado automaticamente.' },
+  { title: 'Condições', text: 'Valores de lançamento. Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato, sem cobrança automática.' },
   { title: 'Suporte', text: 'Treinamento na implantação. No Premium, acompanhamento ampliado.' },
 ]
 

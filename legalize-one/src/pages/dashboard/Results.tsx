@@ -219,7 +219,7 @@ export default function Results() {
             </Section>
           </div>
 
-          <Section title="Potencial de Conversão por imóvel" description="Quais imóveis transformam visita em interesse.">
+          <Section title="Potencial de conversão por imóvel" description="Quais imóveis transformam visita em interesse.">
             <button
               type="button"
               onClick={() => setShowRule((v) => !v)}

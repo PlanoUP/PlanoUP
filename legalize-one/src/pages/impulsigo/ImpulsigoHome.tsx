@@ -28,7 +28,7 @@ const d = (ms: number) => ({ '--ipg-delay': `${ms}ms` }) as CSSProperties
 
 const PILLARS = [
   { icon: Fingerprint, title: 'Presença', text: 'Página própria, com a sua marca, que transmite confiança antes do primeiro contato.' },
-  { icon: Compass, title: 'Posicionamento', text: 'Você apresentado como especialista: região, nicho e diferenciais claros.' },
+  { icon: Compass, title: 'Posicionamento', text: 'Você aparece como especialista, com região, nicho e diferenciais bem definidos.' },
   { icon: Workflow, title: 'Gestão comercial', text: 'Contatos, visitas e propostas organizados num funil simples de usar.' },
   { icon: BarChart3, title: 'Inteligência', text: 'Indicadores que mostram de onde vêm os clientes e o que funciona.' },
 ]
@@ -57,7 +57,7 @@ export default function ImpulsigoHome() {
             Seu talento merece uma presença <span className="text-ipg-sky">à altura.</span>
           </h1>
           <p className="ipg-lift mx-auto mt-5 max-w-[38rem] text-[17px] leading-relaxed text-white/70 sm:mt-6 sm:text-[19px]" style={d(160)}>
-            Transforme sua presença digital em autoridade, oportunidades e negócios.
+            Sua presença digital trabalhando para gerar confiança, contatos e negócios.
             <span className="hidden sm:inline"> A Impulsigo entrega a estrutura completa: página profissional, gestão de clientes e indicadores.</span>
           </p>
           <div className="ipg-rise mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:items-center" style={d(240)}>
@@ -87,7 +87,7 @@ export default function ImpulsigoHome() {
               <Reveal>
                 <Kicker index="01">Soluções</Kicker>
                 <h2 className="mt-5 max-w-[18ch] font-display text-[38px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[56px]">
-                  Não fazemos sites. Montamos a sua estrutura digital.
+                  Montamos a sua estrutura digital, não apenas um site.
                 </h2>
               </Reveal>
               <div className="mt-10 sm:mt-14 border-t border-ipg-navy/10">
@@ -146,7 +146,7 @@ export default function ImpulsigoHome() {
                       <Soon />
                     </span>
                     <span className="text-[15.5px] leading-relaxed text-ipg-mute">
-                      A mesma estrutura para profissões que vivem de confiança e indicação. Novos segmentos depois da validação no mercado imobiliário.
+                      A mesma estrutura para profissões que vivem de confiança e indicação. Outros segmentos virão depois da validação no mercado imobiliário.
                     </span>
                     <span />
                   </div>

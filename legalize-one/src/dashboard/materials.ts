@@ -14,19 +14,19 @@ export interface Material {
   footer?: string
 }
 
-const docList = (keys: string[]) => keys.map((k) => `${DOC_KINDS[k].label} — ${DOC_KINDS[k].hint}`)
+const docList = (keys: string[]) => keys.map((k) => `${DOC_KINDS[k].label}: ${DOC_KINDS[k].hint}`)
 
 export const MATERIALS: Material[] = [
   {
     id: 'renda-formal',
-    title: 'Documentos — renda formal',
+    title: 'Documentos para renda formal',
     summary: 'Para quem trabalha com carteira assinada.',
     items: docList(requiredDocs({ income_type: 'formal', marital_status: null, dependents: 0 }).map((d) => d.key)),
     footer: 'Casado(a) ou em união estável? Envie também os documentos do cônjuge.',
   },
   {
     id: 'renda-informal',
-    title: 'Documentos — renda informal',
+    title: 'Documentos para renda informal',
     summary: 'Para autônomos e quem não tem carteira assinada.',
     items: docList(requiredDocs({ income_type: 'informal', marital_status: null, dependents: 0 }).map((d) => d.key)),
     footer: 'Quanto mais a movimentação no banco mostrar a sua renda, melhor para a análise.',
@@ -39,7 +39,7 @@ export const MATERIALS: Material[] = [
       'Casado(a) ou união estável: RG/CNH, CPF e comprovante de renda do cônjuge',
       'Certidão de casamento ou declaração de união estável',
       'Dependentes: certidão de nascimento ou RG de cada um',
-      'Quem pode entrar como dependente varia conforme o banco e o programa — confirme comigo antes de enviar',
+      'Quem pode entrar como dependente varia conforme o banco e o programa. Confirme comigo antes de enviar',
     ],
   },
   {

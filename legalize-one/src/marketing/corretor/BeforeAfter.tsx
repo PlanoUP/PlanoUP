@@ -92,11 +92,11 @@ export function BeforeAfter() {
           <div>
             <Kicker>Na prática</Kicker>
             <h2 id="antes-depois-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-              A mesma pessoa. Outra percepção.
+              A mesma pessoa, com outra apresentação.
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            Arraste a divisória para comparar. A diferença está em como você é apresentado — o resultado depende do seu trabalho e do seu mercado.
+            Arraste a divisória para comparar. A forma como você se apresenta faz a diferença, mas os resultados dependem do seu trabalho e do mercado em que atua.
           </p>
         </Reveal>
 

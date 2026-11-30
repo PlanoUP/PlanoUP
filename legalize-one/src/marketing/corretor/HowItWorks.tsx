@@ -1,7 +1,7 @@
 import { Kicker, Reveal } from '../primitives'
 
 const STEPS = [
-  { title: 'Você pede a página', text: 'Pelo formulário — se quiser, com a prévia que montou no personalizador.' },
+  { title: 'Você pede a página', text: 'Pelo formulário. Se quiser, envie junto a prévia que montou no personalizador.' },
   { title: 'Conversa e proposta', text: 'Entendemos sua região e seu nicho e enviamos a proposta por escrito.' },
   { title: 'Contrato e materiais', text: 'Você assina e envia foto, logo e os primeiros imóveis. Nada é cobrado antes do aceite.' },
   { title: 'Montagem e sua aprovação', text: 'Configuramos modelo, cores e vitrine. A página só vai ao ar quando você aprovar.' },
@@ -18,7 +18,7 @@ export function HowItWorks() {
             Como contratar
           </Kicker>
           <h2 id="como-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-            Cinco passos, com você aprovando cada um.
+            Cinco passos, com a sua aprovação em cada um.
           </h2>
         </Reveal>
         <ol className="relative mt-10 grid gap-x-8 gap-y-7 sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-5">

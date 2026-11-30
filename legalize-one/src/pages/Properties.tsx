@@ -125,7 +125,7 @@ export default function Properties() {
                 Nenhum imóvel com esses filtros
               </h2>
               <p className="mt-2 max-w-md text-[14px] text-slate">
-                Ajuste a busca ou fale com um especialista — encontramos o imóvel certo para você, inclusive fora do
+                Ajuste a busca ou fale com um especialista. Encontramos o imóvel certo para você, inclusive fora do
                 catálogo.
               </p>
               <Button variant="outline" className="mt-6" onClick={() => apply({ ...filters, region: '', type: '', priceRange: '', bedrooms: 0 })}>
