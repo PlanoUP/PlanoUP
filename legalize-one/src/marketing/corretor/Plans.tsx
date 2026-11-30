@@ -34,7 +34,14 @@ export function Plans() {
                   p.featured ? 'bg-ipg-ink text-white shadow-[0_50px_100px_-50px_rgb(37_99_235/0.7)]' : 'bg-ipg-paper text-ipg-navy ring-1 ring-ipg-navy/8',
                 )}
               >
-                <p className={cn('text-[13px] font-bold tracking-[0.18em] uppercase', p.featured ? 'text-ipg-sky' : 'text-ipg-blue')}>{p.name}</p>
+                <p className={cn('text-[13px] font-bold tracking-[0.18em] uppercase', p.featured ? 'text-ipg-sky' : 'text-ipg-blue')}>
+                  {p.name}
+                  {p.badge && (
+                    <span className="ml-2 inline-flex rounded-full bg-ipg-sky/15 px-2.5 py-0.5 align-middle text-[10.5px] tracking-[0.08em] text-ipg-sky ring-1 ring-ipg-sky/30">
+                      {p.badge}
+                    </span>
+                  )}
+                </p>
                 <p className="mt-5 flex items-baseline gap-2">
                   <span className="font-display text-[52px] leading-none font-bold tracking-[-0.04em] tabular-nums">{brl(p.monthly)}</span>
                   <span className={p.featured ? 'text-white/60' : 'text-ipg-mute'}>/mês</span>

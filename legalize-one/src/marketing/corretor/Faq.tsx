@@ -17,7 +17,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: 'Posso usar um domínio próprio (seunome.com.br)?',
-        a: 'A plataforma aceita domínio próprio. Se ele entra no seu plano e como fica o registro do domínio, definimos na proposta.',
+        a: 'Sim. No Premium, a conexão com o seu domínio próprio está incluída. O registro do domínio é feito em seu nome e cobrado à parte.',
       },
       { q: 'Preciso contratar hospedagem?', a: 'Não. A página e o painel ficam na infraestrutura da Impulsigo, então você não precisa contratar servidor nem hospedagem.' },
     ],
@@ -37,7 +37,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
         q: 'Quanto tempo leva a implantação?',
         a: 'O prazo é combinado na proposta e depende do envio dos seus materiais (foto, logo e imóveis). A página só vai ao ar depois da sua aprovação.',
       },
-      { q: 'Que suporte eu tenho?', a: 'Treinamento na implantação. No plano Premium, acompanhamento ampliado. O canal de atendimento é combinado na proposta.' },
+      { q: 'Que suporte eu tenho?', a: 'Suporte técnico e treinamento na implantação nos dois planos. No Premium, atendimento prioritário e acompanhamento ampliado. O canal de atendimento é combinado na proposta.' },
       {
         q: 'A plataforma recebe atualizações?',
         a: 'Sim, melhorias e correções entram sem você precisar reinstalar nada. Itens marcados como “em breve” ainda não fazem parte dos planos; avisamos os clientes quando estiverem prontos.',
