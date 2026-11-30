@@ -5,7 +5,7 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { tours } from '@/data/tours'
 import { resizeImage } from '@/lib/images'
 import { TEMPLATES } from '../demoData'
-import { Kicker, Laptop, Phone, Reveal, ScaledScreen } from '../primitives'
+import { Kicker, Laptop, LazyMount, Phone, Reveal, ScaledScreen } from '../primitives'
 import { SiteScreen } from '../screens/screens'
 import { DEMO_SITE } from '../siteConfig'
 
@@ -16,7 +16,7 @@ export function Templates() {
   const cover = tour?.scenes[0]
 
   return (
-    <section className="bg-ipg-paper py-24 sm:py-32" aria-labelledby="modelos-titulo">
+    <section className="bg-ipg-paper py-16 sm:py-24 lg:py-32" aria-labelledby="modelos-titulo">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal>
           <Kicker index="07">Modelos</Kicker>
@@ -24,20 +24,24 @@ export function Templates() {
             Três estilos. A sua identidade em qualquer um.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {TEMPLATES.map((t, i) => (
-            <Reveal key={t.id} delay={i * 90}>
+            <Reveal key={t.id} delay={i * 90} className="w-[84%] shrink-0 snap-start md:w-auto">
               <div className="relative pb-10">
                 <Laptop label={`Modelo ${t.name} no computador`}>
-                  <ScaledScreen width={1280}>
-                    <SiteScreen cfg={{ ...DEMO_SITE, template: t.id }} />
-                  </ScaledScreen>
+                  <LazyMount>
+                    <ScaledScreen width={1280}>
+                      <SiteScreen cfg={{ ...DEMO_SITE, template: t.id }} />
+                    </ScaledScreen>
+                  </LazyMount>
                 </Laptop>
                 <div className="absolute right-[4%] bottom-0 w-[26%]">
                   <Phone label={`Modelo ${t.name} no celular`}>
-                    <ScaledScreen width={390}>
-                      <SiteScreen cfg={{ ...DEMO_SITE, template: t.id }} showProperties={1} />
-                    </ScaledScreen>
+                    <LazyMount>
+                      <ScaledScreen width={390}>
+                        <SiteScreen cfg={{ ...DEMO_SITE, template: t.id }} showProperties={1} />
+                      </ScaledScreen>
+                    </LazyMount>
                   </Phone>
                 </div>
               </div>

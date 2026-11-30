@@ -100,7 +100,7 @@ export function PlatformOverview() {
                       select(t.id)
                       navigate('/dashboard/imoveis')
                     }}
-                    className="inline-flex h-9 items-center gap-1 rounded-full bg-white/10 px-3.5 text-[13px] font-semibold hover:bg-white/15"
+                    className="inline-flex h-11 sm:h-9 items-center gap-1 rounded-full bg-white/10 px-3.5 text-[13px] font-semibold hover:bg-white/15"
                   >
                     Gerenciar
                     <ArrowRight className="size-3.5" aria-hidden="true" />

@@ -152,7 +152,7 @@ export default function LeadList() {
                 aria-selected={view === v}
                 onClick={() => set({ ver: v === 'board' ? 'funil' : null })}
                 className={cn(
-                  'inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold',
+                  'inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold',
                   view === v ? 'bg-navy-950 text-white' : 'text-navy-950 hover:bg-sand',
                 )}
               >
@@ -172,7 +172,7 @@ export default function LeadList() {
                 aria-selected={filter === f}
                 onClick={() => set({ status: f === 'open' ? null : f })}
                 className={cn(
-                  'h-9 shrink-0 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
+                  'h-11 sm:h-9 shrink-0 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
                   filter === f ? 'bg-navy-950 text-white' : 'bg-white text-navy-950 hover:bg-sand-200',
                 )}
               >

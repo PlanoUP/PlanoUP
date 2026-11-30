@@ -58,7 +58,7 @@ function lead(id: number, name: string, status: LeadStatus, hoursAgo: number, pr
     property_id: prop === null ? null : (demoProperties[prop]?.id ?? null),
     broker_id: 'demo',
     name,
-    phone: '84999990000',
+    phone: '84900000000',
     email: null,
     message: null,
     channel,

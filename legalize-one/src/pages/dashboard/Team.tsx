@@ -161,7 +161,7 @@ export default function Team() {
                           value={m.role}
                           disabled={busy !== null}
                           onChange={(e) => void run(`role:${m.userId}`, () => setTeamRole(ws.tenantId, m.userId, e.target.value as 'admin' | 'broker').then(() => undefined))}
-                          className="h-9 rounded-full border border-navy-950/15 bg-white pr-8 pl-3 text-[13px] font-semibold text-navy-950"
+                          className="h-11 rounded-full border border-navy-950/15 bg-white pr-8 pl-3 text-[16px] sm:h-9 sm:text-[13px] font-semibold text-navy-950"
                         >
                           <option value="broker">Corretor</option>
                           <option value="admin">Gerente</option>

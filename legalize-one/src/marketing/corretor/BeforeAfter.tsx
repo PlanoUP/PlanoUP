@@ -2,7 +2,7 @@ import { ChevronsLeftRight, FileSpreadsheet, Image as ImageIcon, MessageCircle, 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { track } from '@/lib/analytics'
 import { useElementWidth } from '../hooks'
-import { Kicker, Reveal, ScaledScreen } from '../primitives'
+import { Kicker, LazyMount, Reveal, ScaledScreen } from '../primitives'
 import { SiteScreen } from '../screens/screens'
 
 /** "Antes": a presença improvisada de muitos corretores (genérica, sem marca, tudo solto). */
@@ -86,7 +86,7 @@ export function BeforeAfter() {
   }
 
   return (
-    <section className="bg-ipg-paper py-24 sm:py-32" aria-labelledby="antes-depois-titulo">
+    <section className="bg-ipg-paper py-16 sm:py-24 lg:py-32" aria-labelledby="antes-depois-titulo">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -114,16 +114,18 @@ export function BeforeAfter() {
             onPointerUp={() => (dragging.current = false)}
             onPointerCancel={() => (dragging.current = false)}
           >
-            <div className="absolute inset-0">
-              <ScaledScreen width={virtual}>
-                <SiteScreen showProperties={mobile ? 2 : 3} />
-              </ScaledScreen>
-            </div>
-            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-              <ScaledScreen width={virtual}>
-                <BeforeScreen />
-              </ScaledScreen>
-            </div>
+            <LazyMount className="absolute inset-0">
+              <div className="absolute inset-0">
+                <ScaledScreen width={virtual}>
+                  <SiteScreen showProperties={mobile ? 2 : 3} />
+                </ScaledScreen>
+              </div>
+              <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+                <ScaledScreen width={virtual}>
+                  <BeforeScreen />
+                </ScaledScreen>
+              </div>
+            </LazyMount>
             <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-black/60 px-3 py-1 text-[12px] font-semibold text-white">Antes</span>
             <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-ipg-blue px-3 py-1 text-[12px] font-semibold text-white">Com a Impulsigo</span>
             <div className="pointer-events-none absolute inset-y-0 w-px bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" style={{ left: `${pos}%` }} />

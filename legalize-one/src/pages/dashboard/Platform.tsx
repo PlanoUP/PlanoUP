@@ -264,7 +264,7 @@ function TenantCard({
             href={siteUrl(tenant)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/15 px-4 text-[13px] font-semibold text-navy-950 hover:bg-sand"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-navy-950/15 px-4 text-[13px] font-semibold text-navy-950 hover:bg-sand"
           >
             Ver site
             <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -314,7 +314,7 @@ function TenantCard({
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder="www.imobiliaria.com.br"
                 inputMode="url"
-                className="h-9 w-full rounded-full border border-navy-950/15 bg-white px-4 text-[13.5px]"
+                className="h-11 sm:h-9 w-full rounded-full border border-navy-950/15 bg-white px-4 text-[13.5px]"
               />
             </label>
             <Button type="submit" variant="outline" size="sm" disabled={busy !== null}>
@@ -330,7 +330,7 @@ function TenantCard({
               value={tenant.plan}
               disabled={busy !== null}
               onChange={(e) => void run('plan', () => updateTenant(tenant.id, { plan: e.target.value }).then(() => 'Plano atualizado.'))}
-              className="h-9 rounded-full border border-navy-950/15 bg-white pr-8 pl-3 text-[13px] font-semibold"
+              className="h-11 rounded-full border border-navy-950/15 bg-white pr-8 pl-3 text-[16px] sm:h-9 sm:text-[13px] font-semibold"
             >
               {plans.map((p) => (
                 <option key={p.code} value={p.code}>

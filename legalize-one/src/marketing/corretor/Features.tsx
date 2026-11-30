@@ -26,7 +26,7 @@ const SOON: { icon: LucideIcon; title: string }[] = [
 /** Recursos: o que já existe e o que está planejado (separados, sem apresentar futuro como pronto). */
 export function Features() {
   return (
-    <section className="bg-white py-24 sm:py-32" aria-labelledby="recursos-titulo">
+    <section className="bg-white py-16 sm:py-24 lg:py-32" aria-labelledby="recursos-titulo">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal>
           <Kicker index="06">Recursos</Kicker>
@@ -34,15 +34,13 @@ export function Features() {
             O que já vem na plataforma.
           </h2>
         </Reveal>
-        <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-14 sm:gap-x-10 sm:gap-y-9 lg:grid-cols-4">
           {AVAILABLE.map((f, i) => (
-            <Reveal key={f.title} delay={(i % 4) * 60}>
-              <li className="border-t border-ipg-navy/10 pt-5">
+            <Reveal as="li" key={f.title} delay={(i % 4) * 60} className="border-t border-ipg-navy/10 pt-5">
                 <f.icon className="size-5 text-ipg-blue" strokeWidth={1.8} aria-hidden="true" />
-                <p className="mt-3 font-display text-[18px] font-bold tracking-[-0.01em]">{f.title}</p>
-                <p className="mt-1 text-[14.5px] leading-relaxed text-ipg-mute">{f.text}</p>
-              </li>
-            </Reveal>
+                <p className="mt-3 font-display text-[16px] leading-tight font-bold tracking-[-0.01em] sm:text-[18px]">{f.title}</p>
+                <p className="mt-1 text-[14px] leading-snug text-ipg-mute sm:text-[14.5px] sm:leading-relaxed">{f.text}</p>
+              </Reveal>
           ))}
         </ul>
         <Reveal className="mt-16 rounded-[24px] bg-ipg-paper p-6 sm:p-8">

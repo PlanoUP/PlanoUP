@@ -95,14 +95,14 @@ function AmenitiesInput({ value, onChange, disabled }: { value: string[]; onChan
       {value.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {value.map((a) => (
-            <li key={a} className="inline-flex h-9 items-center gap-1 rounded-full bg-sand pr-1 pl-3.5 text-[14px] font-medium text-navy-950">
+            <li key={a} className="inline-flex h-11 items-center gap-1 rounded-full bg-sand pr-1 pl-3.5 sm:h-9 text-[14px] font-medium text-navy-950">
               {a}
               {!disabled && (
                 <button
                   type="button"
                   aria-label={`Remover ${a}`}
                   onClick={() => onChange(value.filter((x) => x !== a))}
-                  className="flex size-7 items-center justify-center rounded-full hover:bg-sand-300"
+                  className="flex size-9 items-center justify-center rounded-full hover:bg-sand-300 sm:size-7"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -202,7 +202,7 @@ function Editor({ record }: { record: PropertyRecord | null }) {
 
   return (
     <form onSubmit={submit} noValidate className="pb-28">
-      <Link to="/dashboard/imoveis" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+      <Link to="/dashboard/imoveis" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Imóveis
       </Link>

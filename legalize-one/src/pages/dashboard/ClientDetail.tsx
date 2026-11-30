@@ -172,7 +172,7 @@ function Detail({
   return (
     <div className="space-y-5 pb-24">
       <div>
-        <Link to="/dashboard/clientes" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+        <Link to="/dashboard/clientes" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Clientes
         </Link>
@@ -416,7 +416,7 @@ function DocRow({
         </div>
         <label
           className={cn(
-            'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-navy-950/15 bg-white px-3 text-[13px] font-semibold text-navy-800 hover:bg-sand',
+            'inline-flex h-11 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-navy-950/15 bg-white px-3 text-[13px] font-semibold text-navy-800 hover:bg-sand',
             busy && 'pointer-events-none opacity-60',
           )}
         >

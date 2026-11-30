@@ -100,7 +100,7 @@ export default function PropertyList() {
               aria-selected={status === f}
               onClick={() => setParams(f === 'all' ? {} : { status: f }, { replace: true })}
               className={cn(
-                'h-9 shrink-0 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
+                'h-11 sm:h-9 shrink-0 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
                 status === f ? 'bg-navy-950 text-white' : 'bg-white text-navy-950 hover:bg-sand-200',
               )}
             >

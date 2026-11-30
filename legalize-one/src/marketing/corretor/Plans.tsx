@@ -11,7 +11,7 @@ export function Plans() {
   const internalPreview = !FOUNDERS_OFFER.enabled && showFounders
 
   return (
-    <section id="planos" className="scroll-mt-16 bg-white py-24 sm:py-32" aria-labelledby="planos-titulo">
+    <section id="planos" className="scroll-mt-16 bg-white py-16 sm:py-24 lg:py-32" aria-labelledby="planos-titulo">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -25,7 +25,7 @@ export function Plans() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 sm:mt-14 grid gap-5 lg:grid-cols-2">
           {PLANS.map((p, i) => (
             <Reveal key={p.id} delay={i * 90}>
               <article

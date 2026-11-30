@@ -28,7 +28,7 @@ export function Logo({ tone = 'dark', className }: LogoProps) {
   }
   if (!isDefaultBrand(tenant)) {
     return (
-      <Link to="/" aria-label={`${tenant.name} — início`} className={cn('inline-flex flex-col leading-none', className)}>
+      <Link to="/" className={cn('inline-flex min-h-11 flex-col justify-center leading-none', className)}>
         <span className="font-display text-[22px] font-extrabold tracking-[0.02em] uppercase" style={{ color: main }}>
           {tenant.name}
         </span>

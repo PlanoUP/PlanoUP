@@ -35,6 +35,12 @@
   from { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.98); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+/* Texto principal: só desloca (sem esconder), para não atrasar a primeira pintura nem o LCP. */
+.ipg-lift { animation: ipg-lift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--ipg-delay, 0ms); }
+@keyframes ipg-lift {
+  from { transform: translate3d(0, 18px, 0); }
+  to { transform: none; }
+}
 .ipg-float { animation: ipg-float 7s ease-in-out infinite; animation-delay: var(--ipg-delay, 0ms); }
 @keyframes ipg-float {
   0%, 100% { transform: translate3d(0, 0, 0); }
@@ -62,7 +68,16 @@
 .ipg-screen-layer[data-active='false'] { opacity: 0; transform: scale(1.04) translate3d(0, 12px, 0); pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ipg-beam, .ipg-float, .ipg-pulse, .ipg-rise, .ipg-pop { animation: none !important; }
+  .ipg-beam, .ipg-float, .ipg-pulse, .ipg-rise, .ipg-lift, .ipg-pop { animation: none !important; }
   .ipg-reveal, .ipg-bar, .ipg-screen-layer { transition: opacity 0.2s linear !important; transform: none !important; }
   .ipg-draw { transition: none; stroke-dashoffset: 0; }
+}
+
+/* Página que chegou com o topo desenhado no HTML: o topo não "entra" de novo (o palco de aparelhos entra). */
+.ipg-shell .ipg-rise:not([data-stage] .ipg-rise),
+.ipg-shell .ipg-lift { animation: none; }
+
+/* Celular: sem flutuação contínua (bateria e rolagem mais suaves); os cartões continuam entrando. */
+@media (hover: none) and (max-width: 767px) {
+  .ipg-float { animation: none; }
 }

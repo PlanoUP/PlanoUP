@@ -5,6 +5,7 @@ import { track } from '@/lib/analytics'
 import { cn } from '@/utils/cn'
 import { PALETTES, TEMPLATES } from '../demoData'
 import { saveDraft } from '../handoff'
+import { useInView } from '../hooks'
 import { Kicker, Reveal, ScaledPage } from '../primitives'
 import { SiteScreen } from '../screens/screens'
 import { DEMO_SITE, type SiteConfig } from '../siteConfig'
@@ -57,6 +58,7 @@ export function SiteBuilder() {
   const [imageError, setImageError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const started = useRef(false)
+  const [sectionRef, near] = useInView<HTMLElement>({ rootMargin: '800px 0px', threshold: 0 })
   const urls = useRef<string[]>([])
 
   // Libera as imagens locais ao sair da página.
@@ -215,12 +217,12 @@ export function SiteBuilder() {
         </fieldset>
         <fieldset>
           <legend className={labelCls}>Cores</legend>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2">
             {PALETTES.map((p) => (
               <label
                 key={p.id}
                 className={cn(
-                  'flex cursor-pointer items-center gap-2 rounded-xl border p-2 text-[12.5px] font-medium',
+                  'flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-2 text-[13px] font-medium',
                   palette === p.id ? 'border-ipg-blue ring-2 ring-ipg-blue/20' : 'border-ipg-navy/12',
                 )}
               >
@@ -300,7 +302,7 @@ export function SiteBuilder() {
               role="radio"
               aria-checked={device === id}
               onClick={() => setDevice(id)}
-              className={cn('inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition', device === id ? 'bg-white text-ipg-navy' : 'text-white/70 hover:text-white')}
+              className={cn('inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition', device === id ? 'bg-white text-ipg-navy' : 'text-white/70 hover:text-white')}
             >
               <Icon className="size-4" aria-hidden="true" />
               {label}
@@ -316,7 +318,7 @@ export function SiteBuilder() {
               aria-checked={cfg.template === t.id}
               onClick={() => chooseTemplate(t.id)}
               className={cn(
-                'h-9 rounded-full px-2.5 text-[11.5px] font-bold tracking-[0.1em] transition sm:px-3',
+                'h-11 rounded-full px-2.5 text-[11.5px] font-bold tracking-[0.1em] transition sm:px-3',
                 cfg.template === t.id ? 'bg-ipg-sky text-ipg-ink' : 'text-white/70 hover:text-white',
               )}
             >
@@ -337,20 +339,16 @@ export function SiteBuilder() {
                 <span className="size-2 rounded-full bg-black/15" />
                 <span className="size-2 rounded-full bg-black/15" />
               </span>
-              <span className="mx-auto truncate rounded-full bg-white px-4 py-0.5 text-[11px] text-black/45">seunome.com.br</span>
+              <span className="mx-auto truncate rounded-full bg-white px-4 py-0.5 text-[11px] text-black/65">seunome.com.br</span>
             </div>
-            <div className="h-[clamp(320px,52vw,600px)] overflow-y-auto overscroll-contain [scrollbar-width:thin]" tabIndex={0} aria-label="Prévia da página no computador (role para ver mais)">
-              <ScaledPage width={1280}>
-                <SiteScreen cfg={preview} />
-              </ScaledPage>
+            <div className="h-[clamp(320px,52vw,600px)] overflow-y-auto overscroll-contain [scrollbar-width:thin]" tabIndex={0} role="region" aria-label="Prévia da página no computador (role para ver mais)">
+              <ScaledPage width={1280}>{near && <SiteScreen cfg={preview} />}</ScaledPage>
             </div>
           </div>
         ) : (
           <div className="mx-auto w-[min(100%,300px)] rounded-[2.4rem] bg-gradient-to-b from-[#2b3240] to-[#0e121a] p-[10px]">
-            <div className="relative h-[520px] overflow-y-auto overscroll-contain rounded-[2rem] bg-white [scrollbar-width:none]" tabIndex={0} aria-label="Prévia da página no celular (role para ver mais)">
-              <ScaledPage width={390}>
-                <SiteScreen cfg={preview} showProperties={2} />
-              </ScaledPage>
+            <div className="relative h-[520px] overflow-y-auto overscroll-contain rounded-[2rem] bg-white [scrollbar-width:none]" tabIndex={0} role="region" aria-label="Prévia da página no celular (role para ver mais)">
+              <ScaledPage width={390}>{near && <SiteScreen cfg={preview} showProperties={2} />}</ScaledPage>
             </div>
           </div>
         )}
@@ -359,7 +357,7 @@ export function SiteBuilder() {
   )
 
   return (
-    <section id="criar" className="scroll-mt-16 bg-ipg-paper py-24 sm:py-32" aria-labelledby="criar-titulo">
+    <section ref={sectionRef} id="criar" className="scroll-mt-16 bg-ipg-paper py-16 sm:py-24 lg:py-32" aria-labelledby="criar-titulo">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -397,7 +395,7 @@ export function SiteBuilder() {
                   aria-selected={step === s.id}
                   aria-controls={field('step-panel')}
                   onClick={() => setStep(s.id)}
-                  className={cn('h-10 rounded-xl text-[12.5px] font-semibold transition', step === s.id ? 'bg-white text-ipg-navy shadow-sm' : 'text-ipg-mute hover:text-ipg-navy')}
+                  className={cn('h-11 rounded-xl text-[13px] font-semibold transition', step === s.id ? 'bg-white text-ipg-navy shadow-sm' : 'text-ipg-mute hover:text-ipg-navy')}
                 >
                   <span className="sm:hidden">{i + 1}</span>
                   <span className="hidden sm:inline">{s.label.split(' ')[0]}</span>
@@ -450,7 +448,7 @@ export function SiteBuilder() {
               >
                 Solicitar minha página profissional
               </button>
-              <a href="#criar" className="text-center text-[13px] font-semibold text-ipg-blue lg:hidden">
+              <a href="#criar" className="inline-flex h-11 items-center justify-center text-[14px] font-semibold text-ipg-blue lg:hidden">
                 Ver a prévia ↑
               </a>
               <p className="text-center text-[12px] leading-relaxed text-ipg-mute">
@@ -468,7 +466,7 @@ export function SiteBuilder() {
 }
 
 const input =
-  'mt-1.5 h-12 w-full rounded-xl border border-ipg-navy/15 bg-white px-3.5 text-[15px] text-ipg-navy outline-none transition placeholder:text-ipg-mute/60 focus:border-ipg-blue focus:ring-4 focus:ring-ipg-blue/10'
+  'mt-1.5 h-12 w-full rounded-xl border border-ipg-navy/15 bg-white px-3.5 text-[16px] text-ipg-navy outline-none transition placeholder:text-ipg-mute/60 focus:border-ipg-blue focus:ring-4 focus:ring-ipg-blue/10'
 const labelCls = 'text-[13px] font-semibold text-ipg-navy'
 
 function Field({ id, label, hint, children }: { id: string; label: string; hint?: string; children: ReactNode }) {

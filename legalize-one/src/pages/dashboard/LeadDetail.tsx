@@ -100,7 +100,7 @@ function NewLead() {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
-      <Link to="/dashboard/contatos" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+      <Link to="/dashboard/contatos" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Contatos
       </Link>
@@ -286,7 +286,7 @@ function LeadView({ initial }: { initial: Lead }) {
 
   return (
     <div className="space-y-5">
-      <Link to="/dashboard/contatos" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+      <Link to="/dashboard/contatos" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Contatos
       </Link>

@@ -74,7 +74,7 @@ export default function ApprovedReport() {
 
   return (
     <div className="pb-24">
-      <Link to="/dashboard/clientes" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+      <Link to="/dashboard/clientes" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Clientes
       </Link>
@@ -97,7 +97,7 @@ export default function ApprovedReport() {
             role="tab"
             aria-selected={period === p.key}
             onClick={() => setPeriod(p.key)}
-            className={cn('h-9 rounded-full px-4 text-[13.5px] font-semibold', period === p.key ? 'bg-navy-950 text-white' : 'bg-white text-navy-950 hover:bg-sand-200')}
+            className={cn('h-11 sm:h-9 rounded-full px-4 text-[13.5px] font-semibold', period === p.key ? 'bg-navy-950 text-white' : 'bg-white text-navy-950 hover:bg-sand-200')}
           >
             {p.label}
           </button>

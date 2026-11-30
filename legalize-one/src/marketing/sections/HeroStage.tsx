@@ -17,7 +17,7 @@ export function HeroStage({ className }: { className?: string }) {
   const max = Math.max(...bars.map((b) => b.visitors))
   const [barsRef, barsShown] = useInView<HTMLDivElement>({ threshold: 0.1, rootMargin: '0px' })
   return (
-    <div className={cn('relative mx-auto w-full max-w-[1100px] [perspective:2200px]', className)}>
+    <div data-stage className={cn('relative mx-auto w-full max-w-[1100px] [perspective:2200px]', className)}>
       {/* Luz de fundo: uma fonte só, atrás dos aparelhos */}
       <div aria-hidden="true" className="absolute inset-x-[8%] -top-[10%] bottom-[10%] rounded-[50%] bg-ipg-blue/35 blur-[90px]" />
 
@@ -73,7 +73,7 @@ export function HeroStage({ className }: { className?: string }) {
               />
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-white/40">Dados ilustrativos</p>
+          <p className="mt-2 text-[10px] text-white/60">Dados ilustrativos</p>
         </div>
       </div>
     </div>

@@ -148,7 +148,7 @@ function Listings({ broker, properties }: { broker: Profile; properties: Propert
         aria-pressed={purpose === value}
         onClick={() => setPurpose(value)}
         className={cn(
-          'inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold transition-colors',
+          'inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold transition-colors',
           purpose === value ? 'bg-navy-950 text-white' : 'bg-sand text-navy-950 hover:bg-sand-200',
         )}
       >
@@ -156,7 +156,7 @@ function Listings({ broker, properties }: { broker: Profile; properties: Propert
         <span className={cn('text-[12.5px] tabular-nums', purpose === value ? 'text-white/70' : 'text-slate')}>{counts[value]}</span>
       </button>
     ) : null
-  const select = 'h-10 rounded-full border border-navy-950/12 bg-white pr-8 pl-4 text-[13.5px] font-semibold text-navy-950'
+  const select = 'h-11 rounded-full border border-navy-950/12 bg-white pr-8 pl-4 text-[16px] sm:text-[13.5px] font-semibold text-navy-950'
 
   return (
     <section id="imoveis" aria-labelledby="imoveis-titulo" className="scroll-mt-20 py-12 sm:py-16">

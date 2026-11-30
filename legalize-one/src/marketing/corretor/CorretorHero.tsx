@@ -11,24 +11,24 @@ const d = (ms: number) => ({ '--ipg-delay': `${ms}ms` }) as CSSProperties
  */
 export function CorretorHero() {
   return (
-    <section className="relative overflow-hidden bg-ipg-ink pt-[112px] text-white sm:pt-[132px]">
+    <section className="relative overflow-hidden bg-ipg-ink pt-[84px] text-white sm:pt-[132px]">
       <div aria-hidden="true" className="ipg-grid absolute inset-0" />
-      <div aria-hidden="true" className="absolute -right-[10%] -top-[20%] size-[70vw] max-w-[900px] rounded-full bg-ipg-blue/25 blur-[120px]" />
+      <div aria-hidden="true" className="absolute -top-40 -right-40 size-[640px] rounded-full bg-ipg-blue/25 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-28">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-14 sm:gap-12 sm:px-8 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-28">
         <div className="relative z-10">
           <div className="ipg-rise" style={d(0)}>
             <Kicker dark>Impulsigo Corretor</Kicker>
           </div>
-          <h1 className="ipg-rise mt-6 font-display text-[46px] leading-[0.96] font-bold tracking-[-0.045em] sm:text-[72px] lg:text-[80px]" style={d(80)}>
+          <h1 className="ipg-lift mt-4 font-display text-[38px] leading-[0.98] font-bold tracking-[-0.045em] min-[380px]:text-[44px] sm:mt-6 sm:text-[72px] lg:text-[80px]" style={d(80)}>
             Você vende imóveis.
             <span className="block text-ipg-sky">Nós elevamos a sua imagem.</span>
           </h1>
-          <p className="ipg-rise mt-7 max-w-[34rem] text-[18px] leading-relaxed text-white/68 sm:text-[19.5px]" style={d(160)}>
+          <p className="ipg-lift mt-5 max-w-[34rem] text-[17px] leading-relaxed text-white/70 sm:mt-7 sm:text-[19.5px]" style={d(160)}>
             Sua marca, seus imóveis, seus clientes e sua gestão comercial. Tudo em uma única plataforma profissional.
           </p>
-          <div className="ipg-rise mt-9 flex flex-col gap-3 sm:flex-row" style={d(240)}>
-            <a href="#criar" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-ipg-navy transition hover:bg-ipg-ice">
+          <div className="ipg-rise mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row" style={d(240)}>
+            <a href="#criar" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-5 text-[16px] whitespace-nowrap sm:px-7 font-semibold text-ipg-navy transition hover:bg-ipg-ice">
               Veja como seria o seu site
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
@@ -36,40 +36,42 @@ export function CorretorHero() {
               Ver o painel funcionando
             </a>
           </div>
-          <ul className="ipg-rise mt-10 grid max-w-[34rem] grid-cols-3 gap-4 border-t border-white/10 pt-6 text-[13.5px] text-white/60" style={d(320)}>
+          <ul className="ipg-rise mt-8 grid max-w-[34rem] grid-cols-3 gap-3 border-t border-white/10 pt-5 text-[13px] text-white/65 sm:mt-10 sm:gap-4 sm:pt-6 sm:text-[13.5px]" style={d(320)}>
             <li>
-              <span className="block font-display text-[20px] font-bold text-white">Página</span>
+              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Página</span>
               com a sua marca
             </li>
             <li>
-              <span className="block font-display text-[20px] font-bold text-white">Funil</span>
+              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Funil</span>
               de clientes
             </li>
             <li>
-              <span className="block font-display text-[20px] font-bold text-white">Indicadores</span>
+              <span className="block font-display text-[17px] font-bold text-white sm:text-[20px]">Indicadores</span>
               do que funciona
             </li>
           </ul>
         </div>
 
         {/* Retrato editorial */}
-        <div className="relative mx-auto w-full max-w-[520px]">
+        <div className="relative mx-auto w-full max-w-[400px] sm:max-w-[520px]">
           {/* Linhas de arquitetura */}
           <svg aria-hidden="true" viewBox="0 0 520 620" className="absolute inset-0 size-full text-white/12" fill="none" stroke="currentColor" strokeWidth="1">
             <path d="M40 600V250a220 220 0 0 1 440 0v350" />
             <path d="M0 600h520M80 600V270a180 180 0 0 1 360 0v330" strokeDasharray="4 8" />
             <path d="M260 20v40M20 250h40M460 250h40" />
           </svg>
-          <div className="ipg-rise relative mx-auto aspect-[4/5] w-[78%]" style={d(200)}>
+          <div className="ipg-lift relative mx-auto aspect-[4/5] w-[78%]" style={d(200)}>
             <div aria-hidden="true" className="absolute inset-x-[6%] top-[6%] bottom-0 rounded-t-full bg-gradient-to-b from-ipg-sky/45 via-ipg-blue/25 to-transparent blur-2xl" />
             <div className="absolute inset-0 overflow-hidden rounded-t-full bg-gradient-to-b from-[#16305f] to-ipg-night ring-1 ring-white/15">
               <img
                 src={DEMO_PERSON.photo}
+                srcSet="/demo/corretor-demo-foto-480.webp 480w, /demo/corretor-demo-foto-640.webp 640w, /demo/corretor-demo-foto.webp 860w"
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 405px, 78vw"
                 alt="Lucas Andrade, personagem demonstrativo da Impulsigo (foto criada com IA)"
                 className="size-full object-cover object-top"
                 fetchPriority="high"
-                width={640}
-                height={800}
+                width={860}
+                height={953}
               />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ipg-ink/90 to-transparent" />
             </div>

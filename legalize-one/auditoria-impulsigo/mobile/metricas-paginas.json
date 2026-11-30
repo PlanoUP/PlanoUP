@@ -1,0 +1,566 @@
+[
+ {
+  "W": 320,
+  "H": 568,
+  "scrollW": 320,
+  "docH": 5645,
+  "overflow": [],
+  "controls": 15,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Conheça nossas soluções",
+   "y": 372,
+   "b": 428
+  },
+  "ctaInFold": true,
+  "heroH": 764,
+  "h1": 38,
+  "page": "inicio",
+  "size": "320x568",
+  "errors": []
+ },
+ {
+  "W": 320,
+  "H": 568,
+  "scrollW": 320,
+  "docH": 17403,
+  "overflow": [],
+  "controls": 60,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 425,
+   "b": 481
+  },
+  "ctaInFold": true,
+  "heroH": 1036,
+  "h1": 38,
+  "page": "corretores",
+  "size": "320x568",
+  "errors": []
+ },
+ {
+  "W": 320,
+  "H": 568,
+  "scrollW": 320,
+  "docH": 1118,
+  "overflow": [],
+  "controls": 18,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 44→101 h57",
+   "NAV 503→568 h65"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "320x568",
+  "errors": []
+ },
+ {
+  "W": 360,
+  "H": 800,
+  "scrollW": 360,
+  "docH": 5342,
+  "overflow": [],
+  "controls": 15,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Conheça nossas soluções",
+   "y": 307,
+   "b": 363
+  },
+  "ctaInFold": true,
+  "heroH": 721,
+  "h1": 38,
+  "page": "inicio",
+  "size": "360x800",
+  "errors": []
+ },
+ {
+  "W": 360,
+  "H": 800,
+  "scrollW": 360,
+  "docH": 16823,
+  "overflow": [],
+  "controls": 60,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 398,
+   "b": 454
+  },
+  "ctaInFold": true,
+  "heroH": 1047,
+  "h1": 38,
+  "page": "corretores",
+  "size": "360x800",
+  "errors": []
+ },
+ {
+  "W": 360,
+  "H": 800,
+  "scrollW": 360,
+  "docH": 1088,
+  "overflow": [],
+  "controls": 18,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 44→101 h57",
+   "NAV 735→800 h65"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "360x800",
+  "errors": []
+ },
+ {
+  "W": 390,
+  "H": 844,
+  "scrollW": 390,
+  "docH": 5261,
+  "overflow": [],
+  "controls": 15,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Conheça nossas soluções",
+   "y": 325,
+   "b": 381
+  },
+  "ctaInFold": true,
+  "heroH": 755,
+  "h1": 44,
+  "page": "inicio",
+  "size": "390x844",
+  "errors": []
+ },
+ {
+  "W": 390,
+  "H": 844,
+  "scrollW": 390,
+  "docH": 16569,
+  "overflow": [],
+  "controls": 60,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 421,
+   "b": 477
+  },
+  "ctaInFold": true,
+  "heroH": 1081,
+  "h1": 44,
+  "page": "corretores",
+  "size": "390x844",
+  "errors": []
+ },
+ {
+  "W": 390,
+  "H": 844,
+  "scrollW": 390,
+  "docH": 1007,
+  "overflow": [],
+  "controls": 18,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 44→101 h57",
+   "NAV 779→844 h65"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "390x844",
+  "errors": []
+ },
+ {
+  "W": 430,
+  "H": 932,
+  "scrollW": 430,
+  "docH": 5138,
+  "overflow": [],
+  "controls": 15,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Conheça nossas soluções",
+   "y": 325,
+   "b": 381
+  },
+  "ctaInFold": true,
+  "heroH": 777,
+  "h1": 44,
+  "page": "inicio",
+  "size": "430x932",
+  "errors": []
+ },
+ {
+  "W": 430,
+  "H": 932,
+  "scrollW": 430,
+  "docH": 16169,
+  "overflow": [],
+  "controls": 60,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→60 h60"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 378,
+   "b": 434
+  },
+  "ctaInFold": true,
+  "heroH": 1076,
+  "h1": 44,
+  "page": "corretores",
+  "size": "430x932",
+  "errors": []
+ },
+ {
+  "W": 430,
+  "H": 932,
+  "scrollW": 430,
+  "docH": 983,
+  "overflow": [],
+  "controls": 18,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 44→101 h57",
+   "NAV 867→932 h65"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "430x932",
+  "errors": []
+ },
+ {
+  "W": 768,
+  "H": 1024,
+  "scrollW": 768,
+  "docH": 5006,
+  "overflow": [],
+  "controls": 16,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Experimente na prática",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 1114,
+  "h1": 68,
+  "page": "inicio",
+  "size": "768x1024",
+  "errors": []
+ },
+ {
+  "W": 768,
+  "H": 1024,
+  "scrollW": 768,
+  "docH": 16018,
+  "overflow": [],
+  "controls": 64,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 1319,
+  "h1": 72,
+  "page": "corretores",
+  "size": "768x1024",
+  "errors": []
+ },
+ {
+  "W": 768,
+  "H": 1024,
+  "scrollW": 768,
+  "docH": 1068,
+  "overflow": [],
+  "controls": 18,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "DIV 0→44 h44",
+   "HEADER 44→109 h65",
+   "NAV 959→1024 h65"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "768x1024",
+  "errors": []
+ },
+ {
+  "W": 1366,
+  "H": 768,
+  "scrollW": 1366,
+  "docH": 7434,
+  "overflow": [],
+  "controls": 17,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68",
+   "DIV 2561→3114 h553"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Experimente na prática",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 1311,
+  "h1": 84,
+  "page": "inicio",
+  "size": "1366x768",
+  "errors": []
+ },
+ {
+  "W": 1366,
+  "H": 768,
+  "scrollW": 1366,
+  "docH": 15545,
+  "overflow": [],
+  "controls": 64,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68",
+   "DIV 1142→1695 h553",
+   "DIV 8074→8920 h846",
+   "DIV 8074→8808 h734"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 898,
+  "h1": 80,
+  "page": "corretores",
+  "size": "1366x768",
+  "errors": []
+ },
+ {
+  "W": 1366,
+  "H": 768,
+  "scrollW": 1366,
+  "docH": 812,
+  "overflow": [],
+  "controls": 20,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "DIV 0→44 h44",
+   "HEADER 44→109 h65",
+   "NAV 109→577 h468"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "1366x768",
+  "errors": []
+ },
+ {
+  "W": 1920,
+  "H": 1080,
+  "scrollW": 1920,
+  "docH": 8776,
+  "overflow": [],
+  "controls": 17,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68",
+   "DIV 2561→3338 h778"
+  ],
+  "tinyText": 4,
+  "firstCta": {
+   "t": "Experimente na prática",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 1311,
+  "h1": 84,
+  "page": "inicio",
+  "size": "1920x1080",
+  "errors": []
+ },
+ {
+  "W": 1920,
+  "H": 1080,
+  "scrollW": 1920,
+  "docH": 16887,
+  "overflow": [],
+  "controls": 64,
+  "smallCount": 1,
+  "smallTxt": [
+   "Pular para o conteúdo 1x1"
+  ],
+  "inputsUnder16": 0,
+  "fixed": [
+   "HEADER 0→68 h68",
+   "DIV 1142→1920 h778",
+   "DIV 9416→10261 h846",
+   "DIV 9416→10149 h734"
+  ],
+  "tinyText": 14,
+  "firstCta": {
+   "t": "Veja como seria o seu site",
+   "y": 12,
+   "b": 56
+  },
+  "ctaInFold": true,
+  "heroH": 898,
+  "h1": 80,
+  "page": "corretores",
+  "size": "1920x1080",
+  "errors": []
+ },
+ {
+  "W": 1920,
+  "H": 1080,
+  "scrollW": 1920,
+  "docH": 1124,
+  "overflow": [],
+  "controls": 20,
+  "smallCount": 0,
+  "smallTxt": [],
+  "inputsUnder16": 0,
+  "fixed": [
+   "DIV 0→44 h44",
+   "HEADER 44→109 h65",
+   "NAV 109→577 h468"
+  ],
+  "tinyText": 3,
+  "firstCta": null,
+  "ctaInFold": false,
+  "heroH": null,
+  "h1": 28,
+  "page": "demonstracao",
+  "size": "1920x1080",
+  "errors": []
+ }
+]

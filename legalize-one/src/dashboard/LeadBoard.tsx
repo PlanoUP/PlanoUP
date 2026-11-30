@@ -103,7 +103,7 @@ export function LeadBoard({ stages, leads, propertyOf, onMove, linkTo = (l) => `
                         value={l.status}
                         onChange={(e) => onMove(l, e.target.value as LeadStatus)}
                         aria-label={`Mover ${l.name || 'contato'} para outra etapa`}
-                        className="h-9 min-w-0 flex-1 rounded-full border border-navy-950/12 bg-white px-3 text-[13px] font-medium text-navy-950 outline-none focus:border-navy-800"
+                        className="h-11 min-w-0 flex-1 rounded-full border border-navy-950/12 bg-white px-3 text-[16px] sm:h-9 sm:text-[13px] font-medium text-navy-950 outline-none focus:border-navy-800"
                       >
                         {stages.map((o) => (
                           <option key={o} value={o}>

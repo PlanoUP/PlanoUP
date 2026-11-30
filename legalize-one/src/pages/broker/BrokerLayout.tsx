@@ -83,7 +83,7 @@ export default function BrokerLayout() {
           <button
             type="button"
             onClick={() => void shareProfile()}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-navy-950/12 px-4 text-[13.5px] font-semibold text-navy-950 hover:bg-sand"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-navy-950/12 px-4 text-[13.5px] font-semibold text-navy-950 hover:bg-sand"
           >
             <Share2 className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Compartilhar</span>

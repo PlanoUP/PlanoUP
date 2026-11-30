@@ -132,7 +132,8 @@ function buildLeads(propertyIds: string[]): { leads: Row[]; notes: Row[] } {
     property_id: prop === null ? null : propertyIds[prop],
     broker_id: DEMO.brokerId,
     name,
-    phone: `8499${String(1000000 + i * 37731).slice(0, 7)}`,
+    // Números claramente fictícios (9 0000-00xx), para o WhatsApp da demonstração não abrir conversa com alguém real.
+    phone: `849000000${String(i + 10).slice(-2)}`,
     email: null,
     message: prop === null ? 'Procuro apartamento de 2 quartos perto da praia, até R$ 450 mil.' : 'Tenho interesse neste imóvel. Ainda está disponível?',
     channel,
@@ -161,6 +162,34 @@ function buildLeads(propertyIds: string[]): { leads: Row[]; notes: Row[] } {
   return { leads, notes }
 }
 
+/** Lembretes com data (agenda): alguns hoje, um atrasado e visitas nos próximos dias. */
+function buildTasks(leads: { id: string; name: string; property_id: string | null }[]) {
+  const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString()
+  const plan: [string, string, string, number][] = [
+    ['Patrícia Rocha', 'visit', 'Visita com Patrícia Rocha', 20],
+    ['André Batista', 'visit', 'Visita com André Batista', 46],
+    ['Fernanda Dias', 'follow_up', 'Retorno do proprietário sobre a proposta', 4],
+    ['Juliana Costa', 'call', 'Ligar para a Juliana Costa', -3],
+  ]
+  return plan.map(([name, kind, title, hours], i) => {
+    const lead = leads.find((l) => l.name === name)
+    return {
+      id: `00000000-0000-4000-8000-0000000d04${String(i + 10)}`,
+      tenant_id: DEMO.tenantId,
+      lead_id: lead?.id ?? null,
+      property_id: lead?.property_id ?? null,
+      broker_id: DEMO.brokerId,
+      kind,
+      title,
+      notes: null,
+      due_at: at(hours),
+      done_at: null,
+      created_at: at(-30),
+      updated_at: at(-30),
+    }
+  })
+}
+
 export function buildTables(): Tables {
   const { rows, media } = buildProperties()
   const { leads, notes } = buildLeads(rows.map((r) => r.id as string))
@@ -169,7 +198,7 @@ export function buildTables(): Tables {
     property_media: media,
     leads,
     lead_notes: notes,
-    crm_tasks: [],
+    crm_tasks: buildTasks(leads as { id: string; name: string; property_id: string | null }[]),
     proposals: [],
     clients: [],
     client_documents: [],

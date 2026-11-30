@@ -5,6 +5,7 @@ import { PlatformMark } from '@/components/ui/PlatformMark'
 import { visibleNav } from '@/dashboard/nav'
 import { useWorkspace } from '@/dashboard/workspace'
 import { usePageTitle } from '@/hooks/usePageTitle'
+import { InstallCard } from '@/pwa/InstallCard'
 
 /** "Mais" (celular): itens do painel que não cabem na barra inferior. */
 export default function More() {
@@ -18,6 +19,7 @@ export default function More() {
   return (
     <div className="space-y-4">
       <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Mais</h1>
+      <InstallCard />
       <ul className="divide-y divide-navy-950/6 overflow-hidden rounded-2xl bg-white shadow-card">
         {items.map((item) => (
           <li key={item.to}>

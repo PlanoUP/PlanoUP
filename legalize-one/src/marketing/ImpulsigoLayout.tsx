@@ -20,7 +20,18 @@ const NAV = [
  * Moldura das páginas da Impulsigo (empresa e produtos): cabeçalho que ganha fundo ao rolar,
  * menu de tela cheia no celular e rodapé. `tone="dark"` = página que começa sobre fundo escuro.
  */
-export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: ReactNode; tone?: 'dark' | 'light'; cta?: { label: string; to: string } }) {
+export function ImpulsigoLayout({
+  children,
+  tone = 'dark',
+  cta,
+  bottomBar,
+}: {
+  children: ReactNode
+  tone?: 'dark' | 'light'
+  cta?: { label: string; to: string }
+  /** Barra fixa inferior do celular (a página reserva espaço no rodapé para ela). */
+  bottomBar?: ReactNode
+}) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   useEffect(() => {
@@ -36,6 +47,12 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
       window.removeEventListener('scroll', on)
     }
   }, [])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : ''
     return () => {
@@ -72,20 +89,20 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
           scrolled ? 'bg-white/85 shadow-[0_1px_0_rgb(11_31_77/0.08)] backdrop-blur-xl' : 'bg-transparent',
         )}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/inicio" aria-label="Impulsigo — início">
+        <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:h-[68px] sm:px-8">
+          <Link to="/inicio" aria-label="Impulsigo — início" className="flex min-h-11 items-center">
             <Wordmark dark={dark} />
           </Link>
           <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
             {NAV.map((n) =>
-              link(n, cn('text-[14.5px] font-medium transition-colors', dark ? 'text-white/70 hover:text-white' : 'text-ipg-mute hover:text-ipg-navy')),
+              link(n, cn('inline-flex min-h-11 items-center text-[14.5px] font-medium transition-colors', dark ? 'text-white/70 hover:text-white' : 'text-ipg-mute hover:text-ipg-navy')),
             )}
           </nav>
           <div className="flex items-center gap-2">
             <Link
               to={action.to}
               className={cn(
-                'hidden h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-colors sm:inline-flex',
+                'hidden h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-colors sm:inline-flex',
                 dark ? 'bg-white text-ipg-navy hover:bg-ipg-ice' : 'bg-ipg-navy text-white hover:bg-ipg-blue',
               )}
             >
@@ -107,9 +124,9 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
 
       {open && (
         <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[70] flex flex-col bg-ipg-ink text-white">
-          <div className="flex h-[68px] items-center justify-between px-5">
+          <div className="flex h-[60px] items-center justify-between px-4">
             <Wordmark dark />
-            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" className="flex size-11 items-center justify-center rounded-full">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" autoFocus className="flex size-11 items-center justify-center rounded-full">
               <X className="size-6" aria-hidden="true" />
             </button>
           </div>
@@ -130,8 +147,9 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
       )}
 
       <main id="conteudo">{children}</main>
+      {bottomBar}
 
-      <footer className="bg-ipg-ink text-white/60">
+      <footer className={cn('bg-ipg-ink text-white/65', bottomBar ? 'pb-24 lg:pb-0' : undefined)}>
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Wordmark dark />
@@ -141,27 +159,27 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
             </p>
           </div>
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.2em] text-white/40 uppercase">Produtos</p>
-            <ul className="mt-4 space-y-2.5 text-[14.5px]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] text-white/60 uppercase">Produtos</p>
+            <ul className="mt-3 text-[15px]">
               <li>
-                <Link to="/corretores" className="hover:text-white">
+                <Link to="/corretores" className="inline-flex min-h-11 items-center hover:text-white">
                   Impulsigo Corretor
                 </Link>
               </li>
               <li>
-                <a href={imobiliariasHref()} className="hover:text-white">
+                <a href={imobiliariasHref()} className="inline-flex min-h-11 items-center hover:text-white">
                   Impulsigo Imobiliária
                 </a>
               </li>
               <li>
-                <a href="/demonstracao" className="hover:text-white">
+                <a href="/demonstracao" className="inline-flex min-h-11 items-center hover:text-white">
                   Demonstração ao vivo
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.2em] text-white/40 uppercase">Transparência</p>
+            <p className="text-[12px] font-semibold tracking-[0.2em] text-white/60 uppercase">Transparência</p>
             <p className="mt-4 text-[13.5px] leading-relaxed">
               Pessoas, imóveis e números exibidos nas demonstrações são ilustrativos. O personagem "Lucas Andrade" é demonstrativo, com foto criada
               por IA.
@@ -171,7 +189,7 @@ export function ImpulsigoLayout({ children, tone = 'dark', cta }: { children: Re
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-5 py-6 text-[13px] sm:px-8">
             <span>© {YEAR} Impulsigo</span>
-            <a href="/privacidade" className="hover:text-white">
+            <a href="/privacidade" className="inline-flex min-h-11 items-center hover:text-white">
               Privacidade
             </a>
           </div>

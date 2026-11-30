@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { cn } from '@/utils/cn'
 import { useElementWidth, useInView } from './hooks'
 
@@ -7,15 +7,36 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  as = 'div',
 }: {
   children: ReactNode
   delay?: number
   className?: string
+  /** `li` quando o item faz parte de uma lista (mantém a semântica de lista). */
+  as?: 'div' | 'li'
 }) {
-  const [ref, shown] = useInView<HTMLDivElement>()
-  return (
-    <div ref={ref} data-shown={shown} className={cn('ipg-reveal', className)} style={{ '--ipg-delay': `${delay}ms` } as CSSProperties}>
+  const [ref, shown] = useInView<HTMLElement>()
+  const props = { 'data-shown': shown, className: cn('ipg-reveal', className), style: { '--ipg-delay': `${delay}ms` } as CSSProperties }
+  return as === 'li' ? (
+    <li ref={ref as RefObject<HTMLLIElement>} {...props}>
       {children}
+    </li>
+  ) : (
+    <div ref={ref as RefObject<HTMLDivElement>} {...props}>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Só monta o conteúdo quando ele chega perto da tela (as "telas" dos aparelhos têm centenas de
+ * elementos; montar tudo no carregamento pesa no celular). Depois de montado, fica montado.
+ */
+export function LazyMount({ children, className, margin = '600px' }: { children: ReactNode; className?: string; margin?: string }) {
+  const [ref, inView] = useInView<HTMLDivElement>({ rootMargin: `${margin} 0px`, threshold: 0 })
+  return (
+    <div ref={ref} className={cn('size-full', className)}>
+      {inView ? children : null}
     </div>
   )
 }
@@ -144,7 +165,7 @@ export function Wordmark({ className, dark = false }: { className?: string; dark
 export function Kicker({ children, index, dark = false, className }: { children: ReactNode; index?: string; dark?: boolean; className?: string }) {
   return (
     <p className={cn('flex items-center gap-3 text-[12px] font-semibold tracking-[0.22em] uppercase', dark ? 'text-ipg-sky' : 'text-ipg-blue', className)}>
-      {index && <span className={cn('font-display tabular-nums', dark ? 'text-white/40' : 'text-ipg-navy/35')}>{index}</span>}
+      {index && <span className={cn('font-display tabular-nums', dark ? 'text-white/60' : 'text-ipg-navy/70')}>{index}</span>}
       {index && <span aria-hidden="true" className={cn('h-px w-8', dark ? 'bg-white/25' : 'bg-ipg-navy/20')} />}
       {children}
     </p>

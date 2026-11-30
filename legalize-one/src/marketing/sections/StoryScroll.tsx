@@ -1,5 +1,6 @@
-import { BellRing } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BellRing } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useIsDesktop } from '@/hooks/useMediaQuery'
 import { cn } from '@/utils/cn'
 import { Kicker, Laptop, ScaledScreen } from '../primitives'
 import { CatalogScreen, CrmScreen, PropertyScreen, ResultsScreen, SiteScreen } from '../screens/screens'
@@ -70,8 +71,16 @@ const MOMENTS: Moment[] = [
  * Narrativa por rolagem: o notebook fica fixo (sticky) e a tela muda conforme o texto ativo.
  * A rolagem é a nativa do navegador (nada é bloqueado); a troca usa só opacity/transform.
  */
-export function StoryScroll({ dark = false, heading }: { dark?: boolean; heading?: ReactNode }) {
+export function StoryScroll(props: { dark?: boolean; heading?: ReactNode }) {
+  // Celular e tablet: carrossel de deslizar (mais curto e natural ao toque). Computador: narrativa por rolagem.
+  return useIsDesktop() ? <StickyStory {...props} /> : <StoryCarousel {...props} />
+}
+
+function StickyStory({ dark = false, heading }: { dark?: boolean; heading?: ReactNode }) {
   const [active, setActive] = useState(0)
+  // Monta cada tela só quando ela está perto de aparecer (menos trabalho no carregamento).
+  const [mounted, setMounted] = useState(() => new Set([0, 1]))
+  if (!mounted.has(active) || !mounted.has(active + 1)) setMounted(new Set([...mounted, active, active + 1]))
   const refs = useRef<(HTMLElement | null)[]>([])
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -86,7 +95,7 @@ export function StoryScroll({ dark = false, heading }: { dark?: boolean; heading
 
   return (
     <section className={cn('relative', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="Como a plataforma funciona">
-      {heading && <div className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">{heading}</div>}
+      {heading && <div className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 lg:pt-24">{heading}</div>}
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Dispositivo fixo: no celular, no topo (metade da tela); no computador, à direita */}
         <div className="sticky top-[76px] z-10 order-1 -mx-5 px-5 pt-4 pb-6 lg:order-2 lg:top-[14vh] lg:mx-0 lg:h-[72vh] lg:px-0 lg:pt-0">
@@ -100,7 +109,7 @@ export function StoryScroll({ dark = false, heading }: { dark?: boolean; heading
                 <Laptop label="Notebook mostrando a plataforma">
                   {MOMENTS.map((m, i) => (
                     <div key={m.id} data-active={i === active} className="ipg-screen-layer absolute inset-0">
-                      <ScaledScreen width={1280}>{m.screen}</ScaledScreen>
+                      {mounted.has(i) && <ScaledScreen width={1280}>{m.screen}</ScaledScreen>}
                       {i === active && m.overlay}
                     </div>
                   ))}
@@ -132,7 +141,7 @@ export function StoryScroll({ dark = false, heading }: { dark?: boolean; heading
               <h3
                 className={cn(
                   'mt-5 font-display text-[32px] leading-[1.04] font-bold tracking-[-0.035em] transition-opacity duration-500 sm:text-[44px]',
-                  i === active ? 'opacity-100' : 'opacity-35',
+                  i === active ? 'opacity-100' : 'opacity-60',
                 )}
               >
                 {m.title}
@@ -153,6 +162,80 @@ export function StoryScroll({ dark = false, heading }: { dark?: boolean; heading
               </ul>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Versão de toque: um cartão por momento, deslizando para o lado (scroll-snap nativo). */
+function StoryCarousel({ dark = false, heading }: { dark?: boolean; heading?: ReactNode }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+  const go = (i: number) => {
+    const el = track.current?.children[i] as HTMLElement | undefined
+    el?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+  }
+  const onScroll = () => {
+    const el = track.current
+    if (!el) return
+    const w = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1
+    setIndex(Math.max(0, Math.min(MOMENTS.length - 1, Math.round(el.scrollLeft / (w + 12)))))
+  }
+  return (
+    <section className={cn('relative py-14 sm:py-20', dark ? 'bg-ipg-ink text-white' : 'bg-ipg-paper text-ipg-navy')} aria-label="Como a plataforma funciona">
+      {heading && <div className="mx-auto max-w-[1240px] px-5 sm:px-8">{heading}</div>}
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-2 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
+        aria-roledescription="carrossel"
+      >
+        {MOMENTS.map((m, i) => (
+          <article
+            key={m.id}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} de ${MOMENTS.length}: ${m.kicker}`}
+            className={cn('w-[86%] max-w-[460px] shrink-0 snap-start overflow-hidden rounded-[22px] ring-1', dark ? 'bg-white/5 ring-white/10' : 'bg-white ring-ipg-navy/8')}
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-ipg-ink">
+              {Math.abs(i - index) <= 1 && <ScaledScreen width={1280}>{m.screen}</ScaledScreen>}
+            </div>
+            <div className="p-5">
+              <Kicker index={`0${i + 1}`} dark={dark}>
+                {m.kicker}
+              </Kicker>
+              <h3 className="mt-3 font-display text-[23px] leading-[1.1] font-bold tracking-[-0.03em]">{m.title}</h3>
+              <p className={cn('mt-2.5 text-[15.5px] leading-relaxed', dark ? 'text-white/70' : 'text-ipg-mute')}>{m.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="mx-auto mt-4 flex max-w-[1240px] items-center justify-between px-5 sm:px-8">
+        <ol className="flex gap-1.5" aria-hidden="true">
+          {MOMENTS.map((m, i) => (
+            <li key={m.id} className={cn('h-1.5 rounded-full transition-all duration-300', i === index ? 'w-7 bg-ipg-blue' : cn('w-2.5', dark ? 'bg-white/25' : 'bg-ipg-navy/20'))} />
+          ))}
+        </ol>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => go(Math.max(0, index - 1))}
+            disabled={index === 0}
+            aria-label="Momento anterior"
+            className={cn('flex size-11 items-center justify-center rounded-full ring-1 transition disabled:opacity-30', dark ? 'ring-white/20' : 'bg-white ring-ipg-navy/12')}
+          >
+            <ArrowLeft className="size-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(Math.min(MOMENTS.length - 1, index + 1))}
+            disabled={index === MOMENTS.length - 1}
+            aria-label="Próximo momento"
+            className={cn('flex size-11 items-center justify-center rounded-full ring-1 transition disabled:opacity-30', dark ? 'ring-white/20' : 'bg-white ring-ipg-navy/12')}
+          >
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

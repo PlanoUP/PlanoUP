@@ -170,7 +170,7 @@ export default function Results() {
               aria-selected={days === d}
               onClick={() => setParams(d === 30 ? {} : { dias: String(d) }, { replace: true })}
               className={cn(
-                'h-9 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
+                'h-11 sm:h-9 rounded-full px-4 text-[13.5px] font-semibold transition-colors',
                 days === d ? 'bg-navy-950 text-white' : 'bg-white text-navy-950 hover:bg-sand-200',
               )}
             >

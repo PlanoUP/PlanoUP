@@ -1,0 +1,342 @@
+[
+ [
+  "[celular] /inicio carrega com título da Impulsigo",
+  true,
+  "Impulsigo · Seu talento merece uma presença à altura"
+ ],
+ [
+  "[celular] menu abre",
+  true,
+  ""
+ ],
+ [
+  "[celular] menu fecha com Esc",
+  true,
+  ""
+ ],
+ [
+  "[celular] CTA \"Conheça nossas soluções\" rola até Soluções",
+  true,
+  "top=80"
+ ],
+ [
+  "[celular] \"Experimente na prática\" abre o personalizador",
+  true,
+  "http://localhost:4174/corretores#criar"
+ ],
+ [
+  "[celular] CTA do hero leva ao painel ao vivo",
+  true,
+  ""
+ ],
+ [
+  "[celular] painel: simular novo contato mostra aviso",
+  true,
+  ""
+ ],
+ [
+  "[celular] painel: mover cartão pela etapa (sem arrastar)",
+  true,
+  ""
+ ],
+ [
+  "[celular] painel: proposta aparece no Financeiro (prévia)",
+  true,
+  ""
+ ],
+ [
+  "[celular] antes/depois funciona pelo teclado",
+  true,
+  ""
+ ],
+ [
+  "[celular] carrossel avança ao toque",
+  true,
+  ""
+ ],
+ [
+  "[celular] personalizador atualiza a prévia em tempo real",
+  true,
+  ""
+ ],
+ [
+  "[celular] CTA do personalizador preenche o formulário",
+  true,
+  "['Mariana Costa', '(81) 98888-7777', '', 'Recife/PE']"
+ ],
+ [
+  "[celular] escolher plano seleciona no formulário",
+  true,
+  "Premium"
+ ],
+ [
+  "[celular] formulário exige consentimento",
+  true,
+  ""
+ ],
+ [
+  "[celular] tour 360° abre",
+  true,
+  "http://localhost:4174/corretores?tour=sala"
+ ],
+ [
+  "[celular] tour fecha com \"voltar\"",
+  true,
+  ""
+ ],
+ [
+  "[celular] módulo 3D não é baixado na página comercial",
+  true,
+  ""
+ ],
+ [
+  "[celular] barra inferior de conversão aparece",
+  true,
+  ""
+ ],
+ [
+  "[celular] demonstração abre o painel",
+  true,
+  "http://localhost:4174/dashboard"
+ ],
+ [
+  "[celular] barra inferior mostra \"Imóveis\"",
+  true,
+  "Imóveis"
+ ],
+ [
+  "[celular] navegação do painel: Imóveis",
+  true,
+  "http://localhost:4174/dashboard/imoveis"
+ ],
+ [
+  "[celular] barra inferior mostra \"CRM\"",
+  true,
+  "3 CRM"
+ ],
+ [
+  "[celular] navegação do painel: CRM",
+  true,
+  "http://localhost:4174/dashboard/contatos"
+ ],
+ [
+  "[celular] barra inferior mostra \"Agenda\"",
+  true,
+  "Agenda"
+ ],
+ [
+  "[celular] navegação do painel: Agenda",
+  true,
+  "http://localhost:4174/dashboard/agenda"
+ ],
+ [
+  "[celular] agenda: criar compromisso",
+  true,
+  ""
+ ],
+ [
+  "[celular] agenda: concluir compromisso",
+  true,
+  ""
+ ],
+ [
+  "[celular] link de WhatsApp com DDI 55",
+  true,
+  "https://wa.me/5584900000012"
+ ],
+ [
+  "[celular] CRM: mudança de etapa persiste ao recarregar (dados da demo no navegador)",
+  true,
+  "Mover Carla Mendes para outra etapa → qualified"
+ ],
+ [
+  "[celular] PWA: manifesto no painel",
+  true,
+  "http://localhost:4174/manifest.webmanifest"
+ ],
+ [
+  "[celular] PWA: service worker registrado só no painel",
+  true,
+  "http://localhost:4174/dashboard"
+ ],
+ [
+  "[celular] PWA: cache só guarda arquivos públicos (sem dados)",
+  true,
+  "42 itens"
+ ],
+ [
+  "[celular] \"Mais\": convite para instalar o app (iPhone)",
+  true,
+  ""
+ ],
+ [
+  "[celular] catálogo do corretor abre",
+  true,
+  ""
+ ],
+ [
+  "[celular] imóvel: 3D não carrega antes do clique",
+  true,
+  ""
+ ],
+ [
+  "[celular] imóvel: 3D carrega ao tocar",
+  true,
+  ""
+ ],
+ [
+  "[celular] sem erros de JavaScript",
+  true,
+  ""
+ ],
+ [
+  "[desktop] /inicio carrega com título da Impulsigo",
+  true,
+  "Impulsigo · Seu talento merece uma presença à altura"
+ ],
+ [
+  "[desktop] CTA \"Conheça nossas soluções\" rola até Soluções",
+  true,
+  "top=80"
+ ],
+ [
+  "[desktop] \"Experimente na prática\" abre o personalizador",
+  true,
+  "http://localhost:4174/corretores#criar"
+ ],
+ [
+  "[desktop] CTA do hero leva ao painel ao vivo",
+  true,
+  ""
+ ],
+ [
+  "[desktop] painel: simular novo contato mostra aviso",
+  true,
+  ""
+ ],
+ [
+  "[desktop] painel: mover cartão pela etapa (sem arrastar)",
+  true,
+  ""
+ ],
+ [
+  "[desktop] painel: proposta aparece no Financeiro (prévia)",
+  true,
+  ""
+ ],
+ [
+  "[desktop] antes/depois funciona pelo teclado",
+  true,
+  ""
+ ],
+ [
+  "[desktop] personalizador atualiza a prévia em tempo real",
+  true,
+  ""
+ ],
+ [
+  "[desktop] CTA do personalizador preenche o formulário",
+  true,
+  "['Mariana Costa', '(81) 98888-7777', '', 'Recife/PE']"
+ ],
+ [
+  "[desktop] escolher plano seleciona no formulário",
+  true,
+  "Premium"
+ ],
+ [
+  "[desktop] formulário exige consentimento",
+  true,
+  ""
+ ],
+ [
+  "[desktop] tour 360° abre",
+  true,
+  "http://localhost:4174/corretores?tour=sala"
+ ],
+ [
+  "[desktop] tour fecha com \"voltar\"",
+  true,
+  ""
+ ],
+ [
+  "[desktop] módulo 3D não é baixado na página comercial",
+  true,
+  ""
+ ],
+ [
+  "[desktop] demonstração abre o painel",
+  true,
+  "http://localhost:4174/dashboard"
+ ],
+ [
+  "[desktop] navegação do painel: Imóveis",
+  true,
+  "http://localhost:4174/dashboard/imoveis"
+ ],
+ [
+  "[desktop] navegação do painel: CRM",
+  true,
+  "http://localhost:4174/dashboard/contatos"
+ ],
+ [
+  "[desktop] navegação do painel: Agenda",
+  true,
+  "http://localhost:4174/dashboard/agenda"
+ ],
+ [
+  "[desktop] agenda: criar compromisso",
+  true,
+  ""
+ ],
+ [
+  "[desktop] agenda: concluir compromisso",
+  true,
+  ""
+ ],
+ [
+  "[desktop] link de WhatsApp com DDI 55",
+  true,
+  "https://wa.me/5584900000012"
+ ],
+ [
+  "[desktop] CRM: mudança de etapa persiste ao recarregar (dados da demo no navegador)",
+  true,
+  "Mover Carla Mendes para outra etapa → qualified"
+ ],
+ [
+  "[desktop] PWA: manifesto no painel",
+  true,
+  "http://localhost:4174/manifest.webmanifest"
+ ],
+ [
+  "[desktop] PWA: service worker registrado só no painel",
+  true,
+  "http://localhost:4174/dashboard"
+ ],
+ [
+  "[desktop] PWA: cache só guarda arquivos públicos (sem dados)",
+  true,
+  "42 itens"
+ ],
+ [
+  "[desktop] catálogo do corretor abre",
+  true,
+  ""
+ ],
+ [
+  "[desktop] imóvel: 3D não carrega antes do clique",
+  true,
+  ""
+ ],
+ [
+  "[desktop] imóvel: 3D carrega ao tocar",
+  true,
+  ""
+ ],
+ [
+  "[desktop] sem erros de JavaScript",
+  true,
+  ""
+ ]
+]

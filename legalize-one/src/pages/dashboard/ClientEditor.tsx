@@ -177,7 +177,7 @@ function Editor({
   return (
     <form onSubmit={(e) => void submit(e)} noValidate className="space-y-5 pb-32">
       <div>
-        <Link to={id ? `/dashboard/clientes/${id}` : '/dashboard/clientes'} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+        <Link to={id ? `/dashboard/clientes/${id}` : '/dashboard/clientes'} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
           <ArrowLeft className="size-4" aria-hidden="true" />
           {id ? 'Voltar ao cliente' : 'Clientes'}
         </Link>

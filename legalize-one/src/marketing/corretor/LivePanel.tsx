@@ -204,7 +204,7 @@ export function LivePanel() {
                 <span className="size-2.5 rounded-full bg-white/25" />
               </span>
               <span className="truncate text-[12.5px] text-white/70">Painel de {DEMO_PERSON.name} · demonstração</span>
-              <button type="button" onClick={reset} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] text-white/70 hover:bg-white/10 hover:text-white">
+              <button type="button" onClick={reset} className="ml-auto inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-[13px] text-white/75 hover:bg-white/10 hover:text-white">
                 <RotateCcw className="size-3.5" aria-hidden="true" /> Recomeçar
               </button>
             </div>
@@ -223,7 +223,7 @@ export function LivePanel() {
                   onClick={() => setTab(t.id)}
                   onKeyDown={(e) => onTabKey(e, i)}
                   className={cn(
-                    'inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[14px] font-semibold transition-colors',
+                    'inline-flex h-11 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[14px] font-semibold transition-colors',
                     tab === t.id ? 'bg-navy-950 text-white' : 'text-navy-950 hover:bg-navy-950/5',
                   )}
                 >
@@ -238,7 +238,7 @@ export function LivePanel() {
             </div>
 
             <div className="grid lg:grid-cols-[1fr_272px]">
-              <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="min-h-[520px] min-w-0 p-4 sm:p-6">
+              <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="min-h-[380px] min-w-0 p-4 sm:p-6 lg:min-h-[520px]">
                 {tab === 'overview' && (
                   <div className="ipg-pop" key="overview">
                     <p className="font-display text-[24px] font-bold tracking-[-0.02em]">Olá, Lucas!</p>
@@ -407,7 +407,7 @@ export function LivePanel() {
               </div>
 
               {/* Simulações + atividade */}
-              <aside className="border-t border-navy-950/8 bg-white/60 p-4 sm:p-5 lg:border-t-0 lg:border-l" aria-label="Simulações">
+              <aside className="order-first border-b border-navy-950/8 bg-white/60 p-4 sm:p-5 lg:order-none lg:border-b-0 lg:border-l" aria-label="Simulações">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-slate uppercase">Simule</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">
                   {ACTIONS.map((a) => (
@@ -422,10 +422,10 @@ export function LivePanel() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-6 text-[11px] font-bold tracking-[0.14em] text-slate uppercase">Atividade</p>
+                <p className="mt-5 text-[11px] font-bold tracking-[0.14em] text-slate uppercase lg:mt-6">Atividade</p>
                 <ul className="mt-3 space-y-2.5" aria-live="polite">
-                  {activity.map((a) => (
-                    <li key={a.id} className="ipg-pop flex gap-2.5 text-[12.5px] leading-snug text-navy-950/80">
+                  {activity.map((a, i) => (
+                    <li key={a.id} className={cn('ipg-pop flex gap-2.5 text-[12.5px] leading-snug text-navy-950/80', i > 1 && 'hidden lg:flex')}>
                       <a.icon className="mt-0.5 size-3.5 shrink-0 text-slate" aria-hidden="true" />
                       {a.text}
                     </li>
@@ -447,7 +447,7 @@ export function LivePanel() {
               </div>
             )}
           </div>
-          <p className="mt-4 text-center text-[12.5px] text-white/45">
+          <p className="mt-4 text-center text-[12.5px] text-white/60">
             Visão geral, Meus imóveis, CRM, Agenda e Meu site existem no produto. Marketing e Financeiro são prévias do que vem a seguir.
           </p>
         </Reveal>

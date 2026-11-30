@@ -34,7 +34,7 @@ const FAQ = [
 
 export function Faq() {
   return (
-    <section id="duvidas" className="scroll-mt-16 bg-white py-24 sm:py-32" aria-labelledby="faq-titulo">
+    <section id="duvidas" className="scroll-mt-16 bg-white py-16 sm:py-24 lg:py-32" aria-labelledby="faq-titulo">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <Kicker index="10">Dúvidas</Kicker>

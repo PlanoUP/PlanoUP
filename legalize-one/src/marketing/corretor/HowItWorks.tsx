@@ -23,16 +23,14 @@ export function HowItWorks() {
             Do pedido à página no ar, com você aprovando.
           </h2>
         </Reveal>
-        <ol className="relative mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative mt-10 grid gap-x-8 gap-y-7 sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 4) * 70}>
-              <li className="relative border-t border-white/12 pt-6">
+            <Reveal as="li" key={s.title} delay={(i % 4) * 70} className="relative border-t border-white/12 pt-6">
                 <span aria-hidden="true" className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-ipg-sky shadow-[0_0_0_4px_rgb(56_189_248/0.15)]" />
-                <span className="font-display text-[13px] text-white/40 tabular-nums">Passo {i + 1}</span>
+                <span className="font-display text-[13px] text-white/60 tabular-nums">Passo {i + 1}</span>
                 <p className="mt-2 font-display text-[20px] font-bold tracking-[-0.01em]">{s.title}</p>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-white/60">{s.text}</p>
-              </li>
-            </Reveal>
+              </Reveal>
           ))}
         </ol>
       </div>

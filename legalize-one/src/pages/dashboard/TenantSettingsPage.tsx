@@ -118,7 +118,7 @@ function Editor({ initial }: { initial: TenantSettings }) {
           <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Minha imobiliária</h1>
           <p className="mt-1 text-[14.5px] text-slate">Marca e contatos exibidos no site e nas mensagens de WhatsApp.</p>
         </div>
-        <a href="/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy-800">
+        <a href="/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
           Ver o site <ExternalLink className="size-3.5" aria-hidden="true" />
         </a>
       </div>

@@ -1,4 +1,5 @@
 import { Building2, CircleUser, LogOut, Menu } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { RequireAuth } from '@/auth/RequireAuth'
@@ -11,6 +12,7 @@ import { visibleNav, type NavItem } from '@/dashboard/nav'
 import { roleLabelOf, useWorkspaceState } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { ROLE_LABELS } from '@/lib/permissions'
+import { enablePanelApp } from '@/pwa/install'
 import { cn } from '@/utils/cn'
 
 function NewBadge({ count, className }: { count: number; className?: string }) {
@@ -51,7 +53,7 @@ function TenantSwitcher() {
 
 function Shell() {
   const auth = useAuth()
-  const { current } = useWorkspaceState()
+  const { current, options } = useWorkspaceState()
   const location = useLocation()
   const nav = visibleNav(current?.role, auth.isPlatformAdmin, Boolean(current?.brokerId), current?.kind === 'solo')
   // Administrador da plataforma: ambiente próprio (azul, marca Impulsigo, menu separado em plataforma × imobiliária).
@@ -64,7 +66,9 @@ function Shell() {
     : [{ title: null, items: nav }]
   const roleLabel = platformView ? ROLE_LABELS.platform_admin : current ? roleLabelOf(current, ROLE_LABELS) : null
   // Barra do celular: rótulos curtos ("Meus imóveis" → "Imóveis").
-  const shortLabel = (label: string) => label.replace(/^Meus /, '').replace(/^./, (c) => c.toUpperCase())
+  // Barra do celular, como em um app: Início, Imóveis, CRM, Agenda (ou Clientes, na imobiliária) e Mais.
+  const MOBILE_LABELS: Record<string, string> = { 'Visão geral': 'Início', Contatos: 'CRM', 'Meus contatos': 'CRM' }
+  const shortLabel = (label: string) => MOBILE_LABELS[label] ?? label.replace(/^Meus /, '').replace(/^./, (c) => c.toUpperCase())
   const mobileNav: NavItem[] = [
     ...nav.filter((i) => !i.secondary).map((i) => ({ ...i, label: shortLabel(i.label) })),
     { to: '/dashboard/mais', label: 'Mais', icon: Menu },
@@ -80,7 +84,7 @@ function Shell() {
   return (
     <div className={cn('min-h-dvh bg-sand pb-20 lg:pb-0', platformView && 'theme-platform')}>
       <header className={cn('sticky top-0 z-30 border-b border-navy-950/8 bg-white/95 backdrop-blur', platformView && 'border-t-4 border-t-navy-700')}>
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 sm:h-16 sm:gap-4 sm:px-6">
           {platformView ? <ImpulsigoLogo /> : <Logo />}
           <div className="ml-auto flex min-w-0 items-center gap-3">
             <div className="hidden min-w-0 flex-col items-end sm:flex">
@@ -91,7 +95,7 @@ function Shell() {
               to="/dashboard/conta"
               aria-label="Minha conta"
               title="Minha conta"
-              className="inline-flex size-10 items-center justify-center rounded-full text-navy-950 hover:bg-sand"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-navy-950 hover:bg-sand"
             >
               <CircleUser className="size-5" aria-hidden="true" />
             </Link>
@@ -99,17 +103,20 @@ function Shell() {
               type="button"
               onClick={() => void auth.signOut()}
               aria-label="Sair"
-              className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[14px] font-semibold text-navy-950 hover:bg-sand"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold text-navy-950 hover:bg-sand"
             >
               <LogOut className="size-4" aria-hidden="true" />
               <span className="hidden sm:inline">Sair</span>
             </button>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-navy-950/6 px-4 py-2 sm:hidden">
-          <TenantSwitcher />
-          {roleLabel && <span className="shrink-0 text-[12px] text-slate">{roleLabel}</span>}
-        </div>
+        {/* Celular: segunda linha só quando há mais de uma imobiliária para escolher (economiza altura). */}
+        {options.length > 1 && (
+          <div className="flex items-center justify-between gap-3 border-t border-navy-950/6 px-4 py-2 sm:hidden">
+            <TenantSwitcher />
+            {roleLabel && <span className="shrink-0 text-[12px] text-slate">{roleLabel}</span>}
+          </div>
+        )}
       </header>
 
       <div className="mx-auto flex max-w-[1280px] gap-8 px-4 sm:px-6">
@@ -196,6 +203,8 @@ function Shell() {
 
 /** Painel da imobiliária: área oculta do site (sem links públicos, noindex), exige login. */
 export default function DashboardLayout() {
+  // Painel instalável no celular (manifesto + service worker só aqui).
+  useEffect(() => enablePanelApp(), [])
   return (
     <RequireAuth>
       <WorkspaceProvider>

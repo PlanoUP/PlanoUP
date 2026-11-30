@@ -93,6 +93,7 @@ export function DailyChart({ data }: { data: DailyMetric[] }) {
                 height={plotH}
                 fill="transparent"
                 tabIndex={0}
+                role="img"
                 aria-label={`${dayLong.format(asDate(d.day))}: ${d.visitors} visitantes`}
                 onPointerEnter={() => setActive(i)}
                 onPointerDown={() => setActive(i)}
@@ -128,7 +129,7 @@ export function DailyChart({ data }: { data: DailyMetric[] }) {
       )}
 
       <details className="mt-2 text-[13px] text-slate">
-        <summary className="cursor-pointer font-semibold text-navy-800">Ver em tabela</summary>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-navy-800">Ver em tabela</summary>
         <div className="mt-2 max-h-64 overflow-auto">
           <table className="w-full text-left tabular-nums">
             <thead>

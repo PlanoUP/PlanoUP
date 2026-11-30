@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { track } from '@/lib/analytics'
+import { cn } from '@/utils/cn'
 import { requestContract } from '../contract'
 import { DRAFT_EVENT, draftSummary, loadDraft, type BuilderDraft } from '../handoff'
 import { FOUNDERS_OFFER, PLANS } from '../offer'
@@ -10,7 +11,7 @@ import { PLAN_EVENT } from './actions'
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; text: string }
 
 const input =
-  'mt-1.5 h-12 w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 text-[15px] text-white outline-none transition placeholder:text-white/35 focus:border-ipg-sky focus:ring-4 focus:ring-ipg-sky/15'
+  'mt-1.5 h-12 w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 text-[16px] text-white outline-none transition placeholder:text-white/35 focus:border-ipg-sky focus:ring-4 focus:ring-ipg-sky/15'
 
 /**
  * Chamada final + pedido de contato. Envia um contato para a conta da Impulsigo (com consentimento);
@@ -28,6 +29,8 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
   const [message, setMessage] = useState('')
   const [includeDraft, setIncludeDraft] = useState(true)
   const [consent, setConsent] = useState(false)
+  // Celular: só o essencial à vista (nome, WhatsApp e plano); o resto é opcional.
+  const [more, setMore] = useState(false)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
 
   // Personalizador e planos preenchem o formulário (sem sobrescrever o que a pessoa já digitou).
@@ -112,7 +115,7 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
               </p>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate className="grid gap-4 rounded-[28px] bg-white/[0.04] p-6 ring-1 ring-white/12 backdrop-blur sm:grid-cols-2 sm:p-8">
+            <form onSubmit={submit} noValidate className="grid gap-4 rounded-[28px] bg-white/[0.04] p-5 ring-1 ring-white/12 backdrop-blur sm:grid-cols-2 sm:p-8">
               <div className="sm:col-span-2">
                 <label htmlFor={id('nome')} className="text-[13px] font-semibold">
                   Seu nome
@@ -126,24 +129,6 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
                 <input id={id('tel')} type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value.slice(0, 20))} autoComplete="tel" placeholder="(84) 99999-9999" required className={input} />
               </div>
               <div>
-                <label htmlFor={id('email')} className="text-[13px] font-semibold">
-                  E-mail <span className="font-normal text-white/45">(opcional)</span>
-                </label>
-                <input id={id('email')} type="email" value={email} onChange={(e) => setEmail(e.target.value.slice(0, 120))} autoComplete="email" className={input} />
-              </div>
-              <div>
-                <label htmlFor={id('cidade')} className="text-[13px] font-semibold">
-                  Cidade
-                </label>
-                <input id={id('cidade')} value={city} onChange={(e) => setCity(e.target.value.slice(0, 80))} autoComplete="address-level2" className={input} />
-              </div>
-              <div>
-                <label htmlFor={id('creci')} className="text-[13px] font-semibold">
-                  CRECI <span className="font-normal text-white/45">(opcional)</span>
-                </label>
-                <input id={id('creci')} value={creci} onChange={(e) => setCreci(e.target.value.slice(0, 40))} className={input} />
-              </div>
-              <div className="sm:col-span-2">
                 <label htmlFor={id('plano')} className="text-[13px] font-semibold">
                   Plano de interesse
                 </label>
@@ -155,9 +140,35 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
                   {foundersVisible && <option>{FOUNDERS_OFFER.name}</option>}
                 </select>
               </div>
-              <div className="sm:col-span-2">
+              <button
+                type="button"
+                onClick={() => setMore((v) => !v)}
+                aria-expanded={more}
+                className="inline-flex h-11 items-center gap-1.5 justify-self-start text-[14px] font-semibold text-ipg-sky sm:hidden"
+              >
+                {more ? 'Menos detalhes' : 'Adicionar cidade, CRECI e mensagem (opcional)'}
+              </button>
+              <div className={cn(!more && 'hidden sm:block')}>
+                <label htmlFor={id('cidade')} className="text-[13px] font-semibold">
+                  Cidade
+                </label>
+                <input id={id('cidade')} value={city} onChange={(e) => setCity(e.target.value.slice(0, 80))} autoComplete="address-level2" className={input} />
+              </div>
+              <div className={cn(!more && 'hidden sm:block')}>
+                <label htmlFor={id('creci')} className="text-[13px] font-semibold">
+                  CRECI <span className="font-normal text-white/60">(opcional)</span>
+                </label>
+                <input id={id('creci')} value={creci} onChange={(e) => setCreci(e.target.value.slice(0, 40))} className={input} />
+              </div>
+              <div className={cn('sm:col-span-2', !more && 'hidden sm:block')}>
+                <label htmlFor={id('email')} className="text-[13px] font-semibold">
+                  E-mail <span className="font-normal text-white/60">(opcional)</span>
+                </label>
+                <input id={id('email')} type="email" value={email} onChange={(e) => setEmail(e.target.value.slice(0, 120))} autoComplete="email" className={input} />
+              </div>
+              <div className={cn('sm:col-span-2', !more && 'hidden sm:block')}>
                 <label htmlFor={id('msg')} className="text-[13px] font-semibold">
-                  Quer contar algo? <span className="font-normal text-white/45">(opcional)</span>
+                  Quer contar algo? <span className="font-normal text-white/60">(opcional)</span>
                 </label>
                 <textarea
                   id={id('msg')}
@@ -192,7 +203,7 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
                 {status.kind === 'sending' ? 'Enviando…' : 'Quero falar com a Impulsigo'}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
-              <p className="text-center text-[12px] text-white/45 sm:col-span-2">Sem cadastro automático, sem publicação e sem cobrança nesta etapa.</p>
+              <p className="text-center text-[12px] text-white/60 sm:col-span-2">Sem cadastro automático, sem publicação e sem cobrança nesta etapa.</p>
             </form>
           )}
         </Reveal>

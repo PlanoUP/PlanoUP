@@ -416,3 +416,11 @@ chamadas `unsplash(...)` por `storageImage(...)` nos dados, sem alterar componen
 - Planos e Programa Fundadores: `src/marketing/offer.ts` (`FOUNDERS_OFFER.enabled = false`; prévia com `?previa=fundadores`).
 - `npm run build` também gera `dist/impulsigo.html` (Open Graph da Impulsigo), servido em `/inicio` e `/corretores`.
 - Auditoria com capturas antes/depois, gravações e relatório: `auditoria-impulsigo/`.
+
+## Mobile-first e painel como app (branch `claude/impulsigo-mobile-auditoria`)
+
+- Páginas comerciais: topo enxuto no celular, barra inferior de conversão em `/corretores` (`MobileCta`), carrossel no lugar da narrativa por rolagem em telas de toque, formulário reduzido e campos de 16 px.
+- "Primeiro quadro": `npm run build` injeta em `dist/impulsigo*.html` o topo já desenhado (`scripts/impulsigo-shell/*.html`). Depois de mudar o topo de `/inicio` ou `/corretores`, gere de novo com `npm run build && npx vite preview --port 4173` e `python3 scripts/impulsigo-shell.py http://localhost:4173`; depois rode `npm run build` outra vez.
+- Painel: barra inferior Início · Imóveis · CRM · Agenda · Mais; nova tela `/dashboard/agenda` (compromissos com data usam `crm_tasks`, migration 0014).
+- PWA do painel: `public/manifest.webmanifest`, `public/pwa/*`, `public/sw.js` (escopo `/dashboard`; só arquivos públicos do build vão para o cache). Ligado em `src/pwa/install.ts`, só nas telas do painel.
+- Auditoria: `auditoria-impulsigo/mobile/RELATORIO.md` (gravações e relatórios HTML do Lighthouse ficam no ZIP entregue).

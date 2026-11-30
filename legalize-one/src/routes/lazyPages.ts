@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { createElement, lazy, type ComponentType } from 'react'
 
 // Páginas secundárias carregadas sob demanda (code splitting por rota).
 export const Properties = lazy(() => import('@/pages/Properties'))
@@ -7,8 +7,21 @@ export const Sell = lazy(() => import('@/pages/Sell'))
 export const Privacy = lazy(() => import('@/pages/Privacy'))
 
 // Páginas da Impulsigo (marca-mãe): empresa e Impulsigo Corretor.
-export const ImpulsigoHome = lazy(() => import('@/pages/impulsigo/ImpulsigoHome'))
-export const ImpulsigoCorretor = lazy(() => import('@/pages/impulsigo/ImpulsigoCorretor'))
+// Podem ser pré-carregadas antes do primeiro render (main.tsx): assim o "primeiro quadro" estático do
+// HTML é trocado direto pela página, sem passar por uma tela vazia de carregamento.
+function preloadable(factory: () => Promise<{ default: ComponentType }>) {
+  let loaded: ComponentType | null = null
+  const load = () =>
+    factory().then((m) => {
+      loaded = m.default
+      return m
+    })
+  const Lazy = lazy(load)
+  const Page = () => createElement(loaded ?? Lazy)
+  return Object.assign(Page, { preload: load })
+}
+export const ImpulsigoHome = preloadable(() => import('@/pages/impulsigo/ImpulsigoHome'))
+export const ImpulsigoCorretor = preloadable(() => import('@/pages/impulsigo/ImpulsigoCorretor'))
 
 // Página profissional do corretor (/corretor/:slug).
 export const BrokerLayout = lazy(() => import('@/pages/broker/BrokerLayout'))
@@ -34,4 +47,5 @@ export const Account = lazy(() => import('@/pages/dashboard/Account'))
 export const TenantSettingsPage = lazy(() => import('@/pages/dashboard/TenantSettingsPage'))
 export const MySite = lazy(() => import('@/pages/dashboard/MySite'))
 export const More = lazy(() => import('@/pages/dashboard/More'))
+export const Agenda = lazy(() => import('@/pages/dashboard/Agenda'))
 export const Platform = lazy(() => import('@/pages/dashboard/Platform'))

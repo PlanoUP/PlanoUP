@@ -100,8 +100,8 @@ export default function DashboardHome() {
           <h2 id="resumo-imoveis" className="text-[13px] font-semibold tracking-[0.14em] text-slate uppercase">
             Imóveis
           </h2>
-          <Link to="/dashboard/imoveis" className="inline-flex items-center gap-1 text-[14px] font-semibold text-navy-800">
-            Ver todos <ArrowRight className="size-4" aria-hidden="true" />
+          <Link to="/dashboard/imoveis" className="inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-navy-800">
+            Ver todos<span className="sr-only"> os imóveis</span> <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
