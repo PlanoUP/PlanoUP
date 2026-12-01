@@ -32,14 +32,25 @@
  ],
  "redirects": [
   {
-   "source": "/:path*",
+   "source": "/",
    "has": [
     {
      "type": "host",
      "value": "louveme-plano-up.vercel.app"
     }
    ],
-   "destination": "https://louveme.vercel.app/:path*",
+   "destination": "https://louveme.vercel.app/",
+   "permanent": false
+  },
+  {
+   "source": "/:path+",
+   "has": [
+    {
+     "type": "host",
+     "value": "louveme-plano-up.vercel.app"
+    }
+   ],
+   "destination": "https://louveme.vercel.app/:path+",
    "permanent": false
   }
  ]
