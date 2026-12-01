@@ -29,5 +29,18 @@
     }
    ]
   }
+ ],
+ "redirects": [
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "louveme-plano-up.vercel.app"
+    }
+   ],
+   "destination": "https://louveme.vercel.app/:path*",
+   "permanent": false
+  }
  ]
 }
