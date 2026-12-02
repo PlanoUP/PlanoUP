@@ -25,8 +25,12 @@ Deno.serve(async (req) => {
   }
   if (!UUID.test(leadId)) return json(400, { error: 'invalid_lead' })
 
-  const apiKey = Deno.env.get('RESEND_API_KEY')
+  // Só caracteres visíveis de ASCII: colar a chave pode trazer espaço, quebra de linha ou caractere invisível.
+  const rawKey = Deno.env.get('RESEND_API_KEY') ?? ''
+  const apiKey = rawKey.replace(/[^\x21-\x7E]/g, '')
   if (!apiKey) return json(200, { sent: false, reason: 'email_not_configured' })
+  // Diagnóstico sem expor a chave: formato e caracteres removidos.
+  if (apiKey !== rawKey || !apiKey.startsWith('re_')) console.warn('resend_key_shape', { removed: rawKey.length - apiKey.length, prefixOk: apiKey.startsWith('re_'), length: apiKey.length })
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
