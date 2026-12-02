@@ -45,3 +45,26 @@ npm run build      # gera dist/ (app + páginas comerciais)
 
 Commits: `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit …`;
 push: `git -c push.negotiate=true push origin <branch>`; preview pela Vercel (gitSource da branch).
+
+## Unificação do impulsigo.vercel.app (decidido em 02/12/2026, executar só na publicação)
+
+Hoje existem dois projetos na Vercel (time `plano-up`):
+
+| Projeto | O que serve | Situação |
+| --- | --- | --- |
+| `legalize-one` (prj_RkE5dTTvYaKpLHtnzy1XglGNAFXK) | código do GitHub `PlanoUP/PlanoUP`: Impulsigo + site da Legalize | ligado ao Git |
+| `impulsigo` (prj_Ow28klnadCT8IDWXAF6QOhNd36qa) | `impulsigo.vercel.app` | cópia manual de 05/10/2026, sem Git, preços antigos |
+
+Decisão do Diogo: ficar com **um projeto só**. No dia da publicação, com aprovação:
+
+1. Publicar o projeto principal e conferir `/inicio`, `/corretores` e `/demonstracao`.
+2. Remover o domínio `impulsigo.vercel.app` do projeto `impulsigo` e adicioná-lo ao projeto principal
+   (o `vercel.json` já redireciona a raiz desse domínio para `/inicio`).
+3. Renomear o projeto principal para `impulsigo-plataforma`. Os domínios `legalize-one.vercel.app` e
+   `legalize-one-homologacao.vercel.app` continuam funcionando, porque estão cadastrados no projeto.
+   O endereço automático `legalize-one-plano-up.vercel.app` muda de nome; ele está em `tenant_domains`
+   apenas como secundário.
+4. Cadastrar `impulsigo.vercel.app` nas URLs permitidas do Supabase Auth (login, cadastro e recuperação de senha).
+5. Manter o projeto `impulsigo` antigo por alguns dias como cópia de segurança e só depois arquivá-lo.
+
+Reversão: devolver o domínio ao projeto `impulsigo`, que segue intacto.
