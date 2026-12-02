@@ -23,6 +23,9 @@ export interface Plan {
   badge?: string
 }
 
+/** Planos que o cliente contrata pelo cadastro do site (o 360° envolve serviço de marketing: segue por conversa). */
+export const SELF_SIGNUP_PLANS: ReadonlyArray<Plan['id']> = ['presenca_pro', 'corretor_premium']
+
 export const PLANS: Plan[] = [
   {
     id: 'presenca_pro',

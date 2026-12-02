@@ -1,8 +1,9 @@
-import { Check, ChevronDown, Minus, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Minus, Sparkles } from 'lucide-react'
 import { useLocation } from 'react-router'
 import { cn } from '@/utils/cn'
-import { COMPARISON, FOUNDERS_OFFER, PLAN_DETAILS, PLANS, brl, foundersPreviewRequested } from '../offer'
+import { COMPARISON, FOUNDERS_OFFER, PLAN_DETAILS, PLANS, SELF_SIGNUP_PLANS, brl, foundersPreviewRequested } from '../offer'
 import { Kicker, Reveal, Soon } from '../primitives'
+import { track } from '@/lib/analytics'
 import { choosePlan } from './actions'
 import { CrmPlans } from './CrmPlans'
 
@@ -22,7 +23,7 @@ export function Plans() {
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            Você paga a implantação uma vez e depois a mensalidade. Os detalhes são combinados na proposta.
+            Escolha o plano e crie sua conta. Você paga a implantação uma vez e depois a mensalidade; a Impulsigo confirma o pagamento e ativa o seu site.
           </p>
         </Reveal>
 
@@ -59,16 +60,42 @@ export function Plans() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => choosePlan(p.name)}
-                  className={cn(
-                    'mt-8 inline-flex h-13 items-center justify-center rounded-full px-6 text-[15.5px] font-semibold transition',
-                    p.featured ? 'bg-white text-ipg-navy hover:bg-ipg-ice' : 'bg-ipg-navy text-white hover:bg-ipg-blue',
-                  )}
-                >
-                  Quero o {p.name}
-                </button>
+                {SELF_SIGNUP_PLANS.includes(p.id) ? (
+                  <>
+                    <a
+                      href={`/cadastro?plano=${p.id}`}
+                      onClick={() => track('plan_selected', { plan: p.name, via: 'cadastro' })}
+                      className={cn(
+                        'mt-8 inline-flex h-13 items-center justify-center gap-2 rounded-full px-6 text-[15.5px] font-semibold transition',
+                        p.featured ? 'bg-white text-ipg-navy hover:bg-ipg-ice' : 'bg-ipg-navy text-white hover:bg-ipg-blue',
+                      )}
+                    >
+                      Contratar o {p.name}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => choosePlan(p.name)}
+                      className={cn(
+                        'mt-2 inline-flex min-h-11 items-center justify-center text-[14px] font-medium underline-offset-4 hover:underline',
+                        p.featured ? 'text-white/70' : 'text-ipg-mute',
+                      )}
+                    >
+                      Prefiro falar com alguém antes
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => choosePlan(p.name)}
+                    className={cn(
+                      'mt-8 inline-flex h-13 items-center justify-center rounded-full px-6 text-[15.5px] font-semibold transition',
+                      p.featured ? 'bg-white text-ipg-navy hover:bg-ipg-ice' : 'bg-ipg-navy text-white hover:bg-ipg-blue',
+                    )}
+                  >
+                    Falar sobre o {p.name}
+                  </button>
+                )}
               </article>
             </Reveal>
           ))}
