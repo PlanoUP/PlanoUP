@@ -120,6 +120,9 @@ export interface CrmPlan {
   available: boolean
 }
 
+/** Mostrar Connect e Intelligence como "em breve" na página (false = só o Essencial aparece). */
+export const SHOW_UPCOMING_CRM = true
+
 export const CRM_PLANS: CrmPlan[] = [
   {
     id: 'crm_essencial',

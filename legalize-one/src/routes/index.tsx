@@ -15,6 +15,8 @@ import {
   LeadImport,
   ResetPassword,
   Signup,
+  Terms,
+  PlatformPrivacy,
   SalesDashboard,
   ClientList,
   ClientEditor,
@@ -59,6 +61,8 @@ export const router = createBrowserRouter([
   },
   // Páginas da Impulsigo: fora do site da imobiliária (layout e marca próprios).
   { path: 'inicio', element: withSuspense(<ImpulsigoHome />), errorElement: <NotFound /> },
+  { path: 'termos', element: withSuspense(<Terms />), errorElement: <NotFound /> },
+  { path: 'politica-de-privacidade', element: withSuspense(<PlatformPrivacy />), errorElement: <NotFound /> },
   { path: 'corretores', element: withSuspense(<ImpulsigoCorretor />), errorElement: <NotFound /> },
   // Cartão de visita digital do corretor: página compacta, sem o layout da página profissional.
   { path: 'corretor/:brokerSlug/cartao', element: withSuspense(<BusinessCard />), errorElement: <NotFound /> },

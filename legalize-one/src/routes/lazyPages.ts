@@ -55,3 +55,5 @@ export const Platform = lazy(() => import('@/pages/dashboard/Platform'))
 
 export const Signup = lazy(() => import('@/pages/auth/Signup'))
 export const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'))
+export const Terms = lazy(() => import('@/pages/legal/Terms'))
+export const PlatformPrivacy = lazy(() => import('@/pages/legal/PlatformPrivacy'))

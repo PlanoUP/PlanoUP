@@ -4,6 +4,7 @@ import { cn } from '@/utils/cn'
 import { COMPARISON, FOUNDERS_OFFER, PLAN_DETAILS, PLANS, brl, foundersPreviewRequested } from '../offer'
 import { Kicker, Reveal, Soon } from '../primitives'
 import { choosePlan } from './actions'
+import { CrmPlans } from './CrmPlans'
 
 export function Plans() {
   const { search } = useLocation()
@@ -142,6 +143,7 @@ export function Plans() {
             </table>
           </div>
         </details>
+        <CrmPlans />
 
         {showFounders && (
           <Reveal className="mt-12">

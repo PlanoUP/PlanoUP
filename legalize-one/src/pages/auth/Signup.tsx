@@ -87,7 +87,7 @@ export default function Signup() {
                     termos de uso
                   </a>{' '}
                   e a{' '}
-                  <a href="/privacidade" target="_blank" rel="noreferrer" className="font-semibold text-navy-800 underline">
+                  <a href="/politica-de-privacidade" target="_blank" rel="noreferrer" className="font-semibold text-navy-800 underline">
                     política de privacidade
                   </a>
                   .

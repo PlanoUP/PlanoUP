@@ -24,6 +24,14 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
         q: 'Posso usar um domínio próprio (seunome.com.br)?',
         a: 'Sim. Nos planos Pro e 360°, a conexão com o seu domínio próprio está incluída. O registro do domínio é feito em seu nome e cobrado à parte.',
       },
+      {
+        q: 'Posso contratar só o CRM, sem site?',
+        a: 'Sim. O CRM Essencial organiza seus clientes em um funil, com agenda, ficha do negócio, importação de planilha e lembretes de acompanhamento. Você cria a conta pelo site e a Impulsigo ativa depois da confirmação do pagamento.',
+      },
+      {
+        q: 'O CRM manda mensagens no WhatsApp sozinho?',
+        a: 'Não. Hoje o CRM lembra quem precisa de retorno e prepara a mensagem; você revisa e envia pelo seu próprio WhatsApp. A integração com o WhatsApp oficial está em desenvolvimento.',
+      },
       { q: 'Preciso contratar hospedagem?', a: 'Não. A página e o painel ficam na infraestrutura da Impulsigo, então você não precisa contratar servidor nem hospedagem.' },
     ],
   },
