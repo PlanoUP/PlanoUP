@@ -1,5 +1,8 @@
 # Legalize One
 
+> **Impulsigo:** comece por [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) (contexto, regras, arquitetura, planos, segurança,
+> integrações, banco, roadmap, publicação e checklist de prontidão comercial).
+
 Plataforma imobiliária da **Legalize Soluções Imobiliárias** — _do documento à chave._
 
 React + TypeScript + Vite + Tailwind CSS v4 + React Router + Lucide.
