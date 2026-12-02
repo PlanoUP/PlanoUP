@@ -15,6 +15,7 @@ const U = {
   platform: '44444444-4444-4444-8444-444444444444',
   outsider: '55555555-5555-4555-8555-555555555555',
   newbie: '77777777-7777-4777-8777-777777777777',
+  crm: '88888888-8888-4888-8888-888888888888',
 }
 
 let db
@@ -497,6 +498,7 @@ describe('salvaguardas do schema', () => {
         and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
       order by p.proname`)
     assert.deepEqual(rows, [
+      { proname: 'create_account', anon: false },
       { proname: 'create_solo_account', anon: false },
       { proname: 'create_tenant_with_owner', anon: false },
       { proname: 'get_broker_media', anon: true },
@@ -509,7 +511,12 @@ describe('salvaguardas do schema', () => {
       { proname: 'platform_add_domain', anon: false },
       { proname: 'platform_create_tenant', anon: false },
       { proname: 'platform_list_tenants', anon: false },
+      { proname: 'platform_overview', anon: false },
+      { proname: 'platform_record_payment', anon: false },
+      { proname: 'platform_set_subscription', anon: false },
+      { proname: 'platform_tenant_billing', anon: false },
       { proname: 'platform_update_tenant', anon: false },
+      { proname: 'register_lead_contact', anon: false },
       { proname: 'resolve_tenant', anon: true },
       { proname: 'submit_broker_lead', anon: true },
       { proname: 'submit_lead', anon: true },
@@ -898,6 +905,7 @@ describe('planos comerciais', () => {
       { code: 'presenca_pro', public_name: 'IMPULSIGO START', setup_fee: 597, monthly_fee: 59.9 },
       { code: 'corretor_premium', public_name: 'IMPULSIGO PRO', setup_fee: 1197, monthly_fee: 119.9 },
       { code: 'corretor_360', public_name: 'IMPULSIGO 360°', setup_fee: 1797, monthly_fee: 1197 },
+      { code: 'crm_essencial', public_name: 'CRM ESSENCIAL', setup_fee: 0, monthly_fee: 49.9 },
     ])
   })
 
@@ -1047,5 +1055,138 @@ describe('vídeos nos anúncios (Premium, só links do YouTube/Vimeo)', () => {
     await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
     const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1 and kind = 'video'`, [prop])
     assert.equal(n, 3)
+  })
+})
+
+describe('operação SaaS: CRM avulso, recursos por plano, assinaturas (0018)', () => {
+  let crmAccount
+  let solo
+  let crmLead
+  let soloLead
+
+  before(async () => {
+    solo = (await q(`select id from public.tenants where kind = 'solo' and created_by = $1`, [U.newbie]))[0].id
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+    soloLead = (await q(`insert into public.leads (tenant_id, name, phone, channel) values ($1, 'Lead do Start', '84988887777', 'form') returning id`, [solo]))[0].id
+  })
+
+  test('cadastro com plano: só planos à venda para o público solo; conta nasce aguardando aprovação', async () => {
+    await as('crm', () => rejects(q(`select public.create_account('Carla CRM', 'carla-crm', 'crm_connect')`), /invalid_plan/))
+    await as('crm', () => rejects(q(`select public.create_account('Carla CRM', 'carla-crm', 'premium')`), /invalid_plan/))
+    await as('crm', () => rejects(q(`select public.create_account('Carla CRM', 'carla-crm', 'crm_essencial', null, null, 'astronauta')`), /invalid segment/))
+    await as('anon', () => rejects(q(`select public.create_account('X', 'xx-x', 'crm_essencial')`), /permission denied/))
+    crmAccount = (await as('crm', () => q(`select public.create_account('Carla CRM', 'carla-crm', 'crm_essencial', '(84) 98888-0000', 'Carla Imóveis', 'imobiliaria', 'organizar_leads', null, 'emerald') as id`)))[0].id
+    const [t] = await q(`select status, plan_code, kind, name from public.tenants where id = $1`, [crmAccount])
+    assert.deepEqual(t, { status: 'pending', plan_code: 'crm_essencial', kind: 'solo', name: 'Carla Imóveis' })
+    const [sub] = await q(`select status, monthly_amount::float as m from public.subscriptions where tenant_id = $1`, [crmAccount])
+    assert.deepEqual(sub, { status: 'trialing', m: 49.9 })
+    const [o] = await as('crm', () => q(`select segment, goal, requested_plan from public.tenant_onboarding where tenant_id = $1`, [crmAccount]))
+    assert.deepEqual(o, { segment: 'imobiliaria', goal: 'organizar_leads', requested_plan: 'crm_essencial' })
+    await as('crm', () => rejects(q(`select public.create_account('Outra', 'outra-conta', 'crm_essencial')`), /already has an account/))
+    await as('ownerA', () => rejects(q(`select segment from public.tenant_onboarding where tenant_id = $1`, [crmAccount]).then((r) => { if (!r.length) throw new Error('hidden') }), /hidden/))
+  })
+
+  test('CRM sem site: não publica perfil nem imóvel; usa o funil completo', async () => {
+    await as('crm', () => rejects(q(`update public.brokers set public_profile = true where tenant_id = $1`, [crmAccount]), /plan_feature_unavailable:public_site/))
+    await as('crm', () => rejects(q(
+      `insert into public.properties (tenant_id, title, type, purpose, neighborhood, city, state, price, status) values ($1, 'Apto', 'apartamento', 'venda', 'Centro', 'Natal', 'RN', 300000, 'published')`, [crmAccount]),
+      /plan_feature_unavailable:public_site/))
+    const [p] = await as('crm', () => q(`insert into public.properties (tenant_id, title, type, purpose, neighborhood, city, state, price) values ($1, 'Apto interno', 'apartamento', 'venda', 'Centro', 'Natal', 'RN', 300000) returning status`, [crmAccount]))
+    assert.equal(p.status, 'draft')
+    crmLead = (await as('crm', () => q(`insert into public.leads (tenant_id, name, phone, channel, tags, deal_value, interest, budget_min, budget_max) values ($1, 'Pedro', '84977776666', 'call', '{" vip ","vip","investidor"}', 450000, 'high', 300000, 500000) returning id, tags, stage_changed_at`, [crmAccount])))[0]
+    assert.deepEqual([...crmLead.tags].sort(), ['investidor', 'vip'])
+    assert.ok(crmLead.stage_changed_at)
+    crmLead = crmLead.id
+    await as('crm', () => q(`update public.leads set status = 'qualified' where id = $1`, [crmLead]))
+    await as('crm', () => q(`insert into public.crm_tasks (tenant_id, lead_id, kind, title, due_at) values ($1, $2, 'follow_up', 'Retornar', now() + interval '1 day')`, [crmAccount, crmLead]))
+    await as('crm', () => rejects(q(`update public.leads set budget_min = 600000 where id = $1`, [crmLead]), /leads_crm_fields_check/))
+    await as('crm', () => rejects(q(`update public.leads set tags = array[repeat('x', 31)] where id = $1`, [crmLead]), /leads_crm_fields_check/))
+  })
+
+  test('motivo de perda só fica gravado quando o contato está perdido', async () => {
+    const [lost] = await as('crm', () => q(`update public.leads set status = 'lost', lost_reason = 'Comprou com outro corretor' where id = $1 returning lost_reason`, [crmLead]))
+    assert.equal(lost.lost_reason, 'Comprou com outro corretor')
+    const [back] = await as('crm', () => q(`update public.leads set status = 'negotiation' where id = $1 returning lost_reason`, [crmLead]))
+    assert.equal(back.lost_reason, null)
+  })
+
+  test('Start (sem CRM): contato chega e é atendido, mas sem agenda, propostas nem etapas avançadas (no banco)', async () => {
+    const [moved] = await as('newbie', () => q(`update public.leads set status = 'contacted' where id = $1 returning status`, [soloLead]))
+    assert.equal(moved.status, 'contacted')
+    await as('newbie', () => rejects(q(`update public.leads set status = 'qualified' where id = $1`, [soloLead]), /plan_feature_unavailable:crm/))
+    await as('newbie', () => rejects(q(`insert into public.crm_tasks (tenant_id, lead_id, title, due_at) values ($1, $2, 'Ligar', now())`, [solo, soloLead]), /row-level security/))
+    await as('newbie', () => rejects(q(`insert into public.proposals (tenant_id, lead_id, amount) values ($1, $2, 1000)`, [solo, soloLead]), /row-level security/))
+    // Upgrade para o Pro libera; downgrade preserva os dados (só deixam de aparecer).
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'corretor_premium')`, [solo]))
+    await as('newbie', () => q(`insert into public.crm_tasks (tenant_id, lead_id, title, due_at) values ($1, $2, 'Ligar', now())`, [solo, soloLead]))
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+    assert.equal((await as('newbie', () => q(`select id from public.crm_tasks where tenant_id = $1`, [solo]))).length, 0)
+    assert.equal((await q(`select id from public.crm_tasks where tenant_id = $1`, [solo])).length, 1)
+  })
+
+  test('acompanhamento registrado (follow-up assistido): histórico, data do contato e "em atendimento"', async () => {
+    const fresh = (await as('crm', () => q(`insert into public.leads (tenant_id, name, phone, channel) values ($1, 'Lia', '84966665555', 'form') returning id`, [crmAccount])))[0].id
+    await as('crm', () => q(`select public.register_lead_contact($1, 'whatsapp', 'Mandei as opções')`, [fresh]))
+    const [l] = await q(`select status, last_contact_at is not null as touched from public.leads where id = $1`, [fresh])
+    assert.deepEqual(l, { status: 'contacted', touched: true })
+    const [e] = await as('crm', () => q(`select kind, detail ->> 'channel' as ch from public.lead_events where lead_id = $1 and kind = 'contact'`, [fresh]))
+    assert.deepEqual(e, { kind: 'contact', ch: 'whatsapp' })
+    await as('ownerA', () => rejects(q(`select public.register_lead_contact($1, 'call')`, [fresh]), /lead not accessible/))
+    await as('crm', () => rejects(q(`select public.register_lead_contact($1, 'pombo')`, [fresh]), /invalid channel/))
+  })
+
+  test('assinatura: só o admin ativa, registra pagamento e vê a visão executiva', async () => {
+    await as('crm', () => rejects(q(`select public.platform_set_subscription($1, null, 'active')`, [crmAccount]), /not_allowed/))
+    await as('crm', () => rejects(q(`select public.platform_record_payment($1, 'monthly', 49.9)`, [crmAccount]), /not_allowed/))
+    await as('crm', () => rejects(q(`select public.platform_overview()`), /not_allowed/))
+    await as('platform', () => rejects(q(`select public.platform_set_subscription($1, null, 'active')`, [crmAccount]), /not_allowed/), 'aal1')
+
+    await as('platform', () => q(`select public.platform_set_subscription($1, null, 'active', null, null, 0, 5::smallint, 'Primeiro cliente', true)`, [crmAccount]))
+    const [t] = await q(`select status from public.tenants where id = $1`, [crmAccount])
+    assert.equal(t.status, 'active')
+    await as('platform', () => q(`select public.platform_record_payment($1, 'monthly', 49.90, current_date, 'pix')`, [crmAccount]))
+    const [sub] = await q(`select status, started_at is not null as started, current_period_end > now() + interval '27 days' as ahead from public.subscriptions where tenant_id = $1`, [crmAccount])
+    assert.deepEqual(sub, { status: 'active', started: true, ahead: true })
+
+    const [{ v }] = await as('platform', () => q(`select public.platform_overview() as v`))
+    assert.ok(v.mrr >= 49.9)
+    assert.ok(v.byPlan.crm_essencial >= 1)
+    assert.ok(v.payments.monthly30d >= 49.9)
+    assert.ok(v.infra.databaseBytes > 0)
+
+    // Cliente vê os próprios pagamentos; outra conta não; ninguém além do admin lê o log.
+    assert.equal((await as('crm', () => q(`select amount from public.subscription_payments where tenant_id = $1`, [crmAccount]))).length, 1)
+    assert.equal((await as('ownerA', () => q(`select amount from public.subscription_payments where tenant_id = $1`, [crmAccount]))).length, 0)
+    await as('crm', () => rejects(q(`insert into public.subscription_payments (tenant_id, kind, amount) values ($1, 'monthly', 1)`, [crmAccount]), /permission denied|row-level security/))
+    assert.equal((await as('crm', () => q(`select id from public.platform_audit_log`))).length, 0)
+    const [{ b }] = await as('platform', () => q(`select public.platform_tenant_billing($1) as b`, [crmAccount]))
+    assert.equal(b.payments.length, 1)
+    assert.ok(b.log.some((l) => l.action === 'subscription_updated'))
+    assert.ok(b.log.some((l) => l.action === 'account_created'))
+  })
+
+  test('inadimplência: período vencido além da tolerância aparece na lista e na visão executiva', async () => {
+    await as('platform', () => q(`select public.platform_set_subscription($1, null, null, now() - interval '10 days')`, [crmAccount]))
+    const [{ list }] = await as('platform', () => q(`select public.platform_list_tenants() as list`))
+    const row = list.find((r) => r.id === crmAccount)
+    assert.equal(row.subscription.overdue, true)
+    const [{ v }] = await as('platform', () => q(`select public.platform_overview() as v`))
+    assert.ok(v.clients.overdue >= 1)
+    // Cancelamento guarda data e motivo; dados continuam.
+    await as('platform', () => q(`select public.platform_set_subscription($1, null, 'canceled', null, null, null, null, null, false, 'Mudou de área')`, [crmAccount]))
+    const [c] = await q(`select canceled_at is not null as c, cancel_reason from public.subscriptions where tenant_id = $1`, [crmAccount])
+    assert.deepEqual(c, { c: true, cancel_reason: 'Mudou de área' })
+    assert.ok((await q(`select id from public.leads where tenant_id = $1`, [crmAccount])).length >= 2)
+  })
+
+  test('a 0018 pode ser aplicada de novo sem efeito colateral', async () => {
+    await db.exec(sql('migrations/0018_crm_saas.sql'))
+    const rows = await q(`select code, active, features ->> 'crm' as crm, features ->> 'public_site' as site from public.plans where audience = 'solo' order by position`)
+    assert.deepEqual(rows.filter((r) => r.code.startsWith('crm_') || r.code === 'presenca_pro'), [
+      { code: 'presenca_pro', active: true, crm: 'false', site: 'true' },
+      { code: 'crm_essencial', active: true, crm: 'true', site: 'false' },
+      { code: 'crm_connect', active: false, crm: 'true', site: 'false' },
+      { code: 'crm_intelligence', active: false, crm: 'true', site: 'false' },
+    ])
   })
 })
