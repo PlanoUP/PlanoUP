@@ -1,10 +1,10 @@
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react'
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { track } from '@/lib/analytics'
 import { cn } from '@/utils/cn'
 import { requestContract } from '../contract'
 import { DRAFT_EVENT, draftSummary, loadDraft, type BuilderDraft } from '../handoff'
-import { FOUNDERS_OFFER, PLANS } from '../offer'
+import { FOUNDERS_OFFER, PLANS, commercialWhatsappUrl } from '../offer'
 import { Kicker, Reveal } from '../primitives'
 import { PLAN_EVENT } from './actions'
 
@@ -76,6 +76,8 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
   }
 
   const id = (k: string) => `${uid}-${k}`
+  const whatsapp = commercialWhatsappUrl(plan, status.kind === 'sent' ? name : undefined)
+  const onWhatsapp = (placement: string) => () => track('commercial_whatsapp_clicked', { placement, plan: plan || 'indefinido' })
 
   return (
     <section id="contratar" className="relative overflow-hidden bg-ipg-ink py-16 text-white sm:py-24 lg:py-32" aria-labelledby="contratar-titulo">
@@ -92,6 +94,18 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
           <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-white/65">
             Deixe seus dados e a Impulsigo fala com você pelo WhatsApp para mostrar a plataforma, tirar dúvidas e enviar a proposta.
           </p>
+          {whatsapp && (
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onWhatsapp('contratar')}
+              className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-500 px-6 text-[15px] font-semibold text-white transition hover:bg-emerald-400"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              Prefere conversar agora? Chamar no WhatsApp
+            </a>
+          )}
           {draft && (
             <div className="mt-8 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
               <p className="flex items-center gap-2 text-[13px] font-semibold text-ipg-sky">
@@ -113,6 +127,18 @@ export function ContractForm({ foundersVisible }: { foundersVisible: boolean }) 
               <p className="mt-2 text-[16px] leading-relaxed text-white/70">
                 Vamos falar com você pelo WhatsApp em breve. Nenhuma página foi publicada e nada foi cobrado.
               </p>
+              {whatsapp && (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onWhatsapp('pedido_enviado')}
+                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-500 px-6 text-[15px] font-semibold text-white transition hover:bg-emerald-400"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  Quer adiantar? Chame no WhatsApp
+                </a>
+              )}
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-4 rounded-[28px] bg-white/[0.04] p-5 ring-1 ring-white/12 backdrop-blur sm:grid-cols-2 sm:p-8">

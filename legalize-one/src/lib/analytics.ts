@@ -55,6 +55,7 @@ export type AnalyticsEvent =
   | 'builder_completed'
   | 'plan_selected'
   | 'contract_requested'
+  | 'commercial_whatsapp_clicked'
 
 type EventPayload = Record<string, string | number | boolean | undefined>
 
@@ -75,6 +76,7 @@ const metaStandardEvents: Partial<Record<AnalyticsEvent, string>> = {
   model3d_whatsapp_clicked: 'Contact',
   model3d_schedule_clicked: 'Schedule',
   lead_submitted: 'Lead',
+  commercial_whatsapp_clicked: 'Contact',
 }
 
 /** Eventos do site → tipos gravados no banco (o resto fica só no dataLayer). */

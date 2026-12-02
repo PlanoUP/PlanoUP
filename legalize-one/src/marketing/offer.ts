@@ -196,6 +196,13 @@ export const PLAN_DETAILS = [
 
 /**
  * WhatsApp comercial da Impulsigo (só números, com DDI). Vazio = o botão não aparece.
- * Preencha quando houver um número oficial de atendimento.
  */
-export const COMMERCIAL_WHATSAPP = ''
+export const COMMERCIAL_WHATSAPP = '5584999588850'
+
+/** Link do WhatsApp comercial com a mensagem já escrita; null quando não há número. */
+export function commercialWhatsappUrl(plan?: string, name?: string): string | null {
+  if (!COMMERCIAL_WHATSAPP) return null
+  const who = name?.trim() ? ` Sou ${name.trim()}.` : ''
+  const what = plan?.trim() ? ` Tenho interesse no ${plan.trim()}.` : ' Quero saber mais sobre o Impulsigo Corretor.'
+  return `https://wa.me/${COMMERCIAL_WHATSAPP}?text=${encodeURIComponent(`Olá! Vim pelo site da Impulsigo.${who}${what}`)}`
+}
