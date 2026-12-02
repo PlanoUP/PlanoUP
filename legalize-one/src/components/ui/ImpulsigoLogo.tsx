@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { platform } from '@/config/site'
+import { usePlatformFavicon } from '@/tenant/platformBrand'
 import { cn } from '@/utils/cn'
 
 /** Marca da plataforma (painel do administrador): símbolo de impulso + "Impulsi" "go". */
@@ -12,6 +13,8 @@ export function ImpulsigoLogo({
   subtitle?: string
   className?: string
 }) {
+  // O ícone da aba acompanha a logo: onde ela aparece, a aba mostra o mesmo símbolo.
+  usePlatformFavicon()
   return (
     <Link to={to} aria-label={`${platform.name} — ${subtitle.toLowerCase()}`} className={cn('inline-flex items-center gap-2.5', className)}>
       <svg viewBox="0 0 40 40" className="size-10 shrink-0" aria-hidden="true">

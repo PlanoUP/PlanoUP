@@ -1,4 +1,5 @@
 import { DEFAULT_PRIMARY, DEFAULT_SECONDARY } from './defaultTenant'
+import { IMPULSIGO_FAVICON, isImpulsigoHost, platformFaviconActive, setFavicon } from './platformBrand'
 import type { TenantConfig } from './types'
 
 /**
@@ -36,11 +37,9 @@ export function applyTenantTheme(tenant: TenantConfig, doc: Document = document)
     APPLIED.add(name)
   }
   doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', tenant.branding.primaryColor)
-  if (tenant.branding.faviconUrl) {
-    const icon = doc.querySelector<HTMLLinkElement>('link[rel="icon"]')
-    if (icon) {
-      icon.href = tenant.branding.faviconUrl
-      icon.removeAttribute('type')
-    }
-  }
+  // Telas com a marca Impulsigo (painel, login, cadastro) mantêm o ícone da Impulsigo.
+  if (platformFaviconActive()) setFavicon(IMPULSIGO_FAVICON, 'image/svg+xml', doc)
+  else if (tenant.branding.faviconUrl) setFavicon(tenant.branding.faviconUrl, null, doc)
+  // No endereço da Impulsigo, sem ícone próprio do corretor, o padrão é o da Impulsigo.
+  else if (isImpulsigoHost()) setFavicon(IMPULSIGO_FAVICON, 'image/svg+xml', doc)
 }
