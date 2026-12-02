@@ -7,7 +7,7 @@ import { inputClass } from './FormParts'
 import { addVideo, deleteVideo, listVideos, type PanelVideo } from './mediaApi'
 import { usePlan } from './usePlan'
 
-/** Vídeos do anúncio (Premium): cole o link do YouTube ou do Vimeo. O vídeo continua hospedado lá. */
+/** Vídeos do anúncio (planos Pro e 360°): cole o link do YouTube ou do Vimeo. O vídeo continua hospedado lá. */
 export function VideoManager({ tenantId, propertyId, editable }: { tenantId: string; propertyId: string; editable: boolean }) {
   const plan = usePlan(tenantId)
   const [version, setVersion] = useState(0)
@@ -21,7 +21,7 @@ export function VideoManager({ tenantId, propertyId, editable }: { tenantId: str
   if (!plan.features.property_videos) {
     return (
       <p className="rounded-2xl bg-sand p-4 text-[14.5px] text-navy-950">
-        Vídeos nos anúncios fazem parte do plano <strong>Premium</strong>. Fale com a Impulsigo para mudar de plano.
+        Vídeos nos anúncios fazem parte dos planos <strong>Pro</strong> e <strong>360°</strong>. Fale com a Impulsigo para mudar de plano.
       </p>
     )
   }

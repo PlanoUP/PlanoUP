@@ -895,8 +895,9 @@ describe('planos comerciais', () => {
   test('anônimo lê nome comercial e preços dos planos à venda', async () => {
     const rows = await as('anon', () => q(`select code, public_name, setup_fee::float, monthly_fee::float from public.plans where audience = 'solo' and active order by position`))
     assert.deepEqual(rows, [
-      { code: 'presenca_pro', public_name: 'PRESENÇA PRO', setup_fee: 0, monthly_fee: 69.9 },
-      { code: 'corretor_premium', public_name: 'PREMIUM', setup_fee: 0, monthly_fee: 119.9 },
+      { code: 'presenca_pro', public_name: 'IMPULSIGO START', setup_fee: 597, monthly_fee: 59.9 },
+      { code: 'corretor_premium', public_name: 'IMPULSIGO PRO', setup_fee: 1197, monthly_fee: 119.9 },
+      { code: 'corretor_360', public_name: 'IMPULSIGO 360°', setup_fee: 1797, monthly_fee: 1197 },
     ])
   })
 
@@ -907,7 +908,7 @@ describe('planos comerciais', () => {
     await as('platform', () => q(`update public.plans set monthly_fee = 119 where code = 'presenca_pro'`))
     assert.equal((await q(`select monthly_fee::float as v from public.plans where code = 'presenca_pro'`))[0].v, 119)
     await as('platform', () => rejects(q(`update public.plans set limits = '{}' where code = 'presenca_pro'`), /permission denied/))
-    await as('platform', () => q(`update public.plans set monthly_fee = 69.90 where code = 'presenca_pro'`))
+    await as('platform', () => q(`update public.plans set monthly_fee = 59.90 where code = 'presenca_pro'`))
   })
 })
 
@@ -967,6 +968,16 @@ describe('limites dos planos do corretor (validados no banco)', () => {
     await as('newbie', () => q(`insert into public.properties (tenant_id, title, type, neighborhood, city) values ($1, 'Casa extra', 'casa', 'Centro', 'Natal')`, [solo]))
   })
 
+  test('Impulsigo 360°: plano novo com os mesmos limites e recursos do Pro', async () => {
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'corretor_360')`, [solo]))
+    const [{ e }] = await as('newbie', () => q(`select public.tenant_entitlements($1) as e`, [solo]))
+    assert.equal(e.plan, 'corretor_360')
+    assert.equal(e.limits.max_properties, 150)
+    assert.equal(e.limits.max_photos_per_property, 30)
+    assert.equal(e.features.property_videos, true)
+    await as('platform', () => q(`select public.platform_update_tenant($1, 'presenca_pro')`, [solo]))
+  })
+
   test('plano legado "corretor" não é mais oferecido', async () => {
     await as('platform', () => rejects(q(`select public.platform_update_tenant($1, 'corretor')`, [solo]), /invalid_plan/))
   })
@@ -979,13 +990,15 @@ describe('limites dos planos do corretor (validados no banco)', () => {
     ])
   })
 
-  test('as migrations 0015 e 0016 podem ser aplicadas de novo sem efeito colateral', async () => {
+  test('as migrations 0015, 0016 e 0017 podem ser aplicadas de novo sem efeito colateral', async () => {
     await db.exec(sql('migrations/0015_planos_comerciais.sql'))
     await db.exec(sql('migrations/0016_videos_imoveis.sql'))
-    const rows = await q(`select code, monthly_fee::float as fee, limits ->> 'max_photos_per_property' as photos from public.plans where code in ('presenca_pro', 'corretor_premium') order by position`)
+    await db.exec(sql('migrations/0017_tabela_comercial_2026.sql'))
+    const rows = await q(`select code, setup_fee::float as setup, monthly_fee::float as fee, limits ->> 'max_photos_per_property' as photos from public.plans where code in ('presenca_pro', 'corretor_premium', 'corretor_360') order by position`)
     assert.deepEqual(rows, [
-      { code: 'presenca_pro', fee: 69.9, photos: '20' },
-      { code: 'corretor_premium', fee: 119.9, photos: '30' },
+      { code: 'presenca_pro', setup: 597, fee: 59.9, photos: '20' },
+      { code: 'corretor_premium', setup: 1197, fee: 119.9, photos: '30' },
+      { code: 'corretor_360', setup: 1797, fee: 1197, photos: '30' },
     ])
     const [{ n }] = await q(`select count(*)::int as n from public.property_media where property_id = $1`, [prop])
     assert.equal(n, 30)

@@ -1,14 +1,15 @@
 import { PLANS as ENTITLEMENTS } from '@/lib/entitlements'
 
 /**
- * Planos e oferta do Impulsigo Corretor (valores públicos definidos em 30/11/2026; implantação gratuita).
+ * Planos e oferta do Impulsigo Corretor — Tabela Comercial 2026 (definida em 02/12/2026).
  * Nada aqui cobra: a contratação é feita por contato e proposta. Cobrança automática só depois de
  * definir o provedor de pagamento e validar o fluxo.
  * Limites vêm de `lib/entitlements` (o mesmo que o painel usa); preços e limites são conferidos
- * contra a migration 0015 pelo teste `plans.test.ts`.
+ * contra a migration 0017 pelo teste `plans.test.ts`. Os códigos (`presenca_pro`, `corretor_premium`)
+ * são os antigos, mantidos para não mexer em contas já cadastradas.
  */
 export interface Plan {
-  id: 'presenca_pro' | 'corretor_premium'
+  id: 'presenca_pro' | 'corretor_premium' | 'corretor_360'
   name: string
   monthly: number
   setup: number
@@ -25,41 +26,57 @@ export interface Plan {
 export const PLANS: Plan[] = [
   {
     id: 'presenca_pro',
-    name: 'Presença Pro',
-    monthly: 69.9,
-    setup: 0,
+    name: 'Impulsigo Start',
+    monthly: 59.9,
+    setup: 597,
     maxProperties: ENTITLEMENTS.presenca_pro.limits.max_properties ?? 0,
     maxPhotos: ENTITLEMENTS.presenca_pro.limits.max_photos_per_property ?? 0,
-    pitch: 'Para começar com uma presença profissional e organizar os contatos.',
+    pitch: 'Presença digital profissional.',
     items: [
-      { text: 'Até 50 imóveis, com 20 fotos cada' },
-      { text: 'Site personalizado, com seu endereço e sua identidade visual' },
-      { text: 'Catálogo com filtros e página exclusiva para cada imóvel' },
+      { text: 'Site profissional personalizado' },
+      { text: 'Apresentação de imóveis: até 50, com 20 fotos cada' },
+      { text: 'Integração com WhatsApp' },
+      { text: 'Captação de clientes pelo site' },
       { text: 'Cartão de visita digital com QR Code' },
-      { text: 'CRM, funil de contatos e agenda de visitas' },
-      { text: 'Imóveis em destaque, WhatsApp e indicadores de acesso' },
-      { text: 'Hospedagem, certificado SSL e suporte técnico' },
+      { text: 'Hospedagem e suporte' },
     ],
   },
   {
     id: 'corretor_premium',
-    name: 'Premium',
+    name: 'Impulsigo Pro',
     monthly: 119.9,
-    setup: 0,
+    setup: 1197,
     maxProperties: ENTITLEMENTS.corretor_premium.limits.max_properties ?? 0,
     maxPhotos: ENTITLEMENTS.corretor_premium.limits.max_photos_per_property ?? 0,
-    pitch: 'Para quem quer apresentação premium e acompanhamento mais próximo.',
+    pitch: 'Estrutura completa para vender mais.',
     featured: true,
-    badge: 'Melhor custo-benefício',
+    badge: 'Mais escolhido',
     items: [
-      { text: 'Tudo do Presença Pro' },
-      { text: 'Até 150 imóveis, com 30 fotos cada' },
-      { text: 'Conexão com domínio próprio' },
-      { text: 'QR Code por imóvel e vídeos nos anúncios' },
-      { text: 'Painel comercial avançado' },
-      { text: 'Apresentação premium: tour 360° e 3D' },
-      { text: 'Acompanhamento ampliado e suporte prioritário' },
-      { text: 'Relatório para proprietários', soon: true },
+      { text: 'Site imobiliário completo, com domínio próprio' },
+      { text: 'Catálogo interativo: até 150 imóveis, 30 fotos cada, vídeos, tour 360° e 3D' },
+      { text: 'Painel administrativo' },
+      { text: 'CRM integrado' },
+      { text: 'Funil de vendas e agenda de visitas' },
+      { text: 'Dashboard gerencial' },
+      { text: 'Hospedagem e suporte prioritário' },
+    ],
+  },
+  {
+    id: 'corretor_360',
+    name: 'Impulsigo 360°',
+    monthly: 1197,
+    setup: 1797,
+    maxProperties: ENTITLEMENTS.corretor_360.limits.max_properties ?? 0,
+    maxPhotos: ENTITLEMENTS.corretor_360.limits.max_photos_per_property ?? 0,
+    pitch: 'Marketing, tecnologia e gestão.',
+    items: [
+      { text: 'Todos os recursos do plano Pro' },
+      { text: 'Gestão de tráfego pago (verba dos anúncios paga pelo cliente)' },
+      { text: '8 criativos mensais' },
+      { text: '4 vídeos mensais' },
+      { text: 'Estratégia de marketing' },
+      { text: 'Relatório de desempenho' },
+      { text: 'Acompanhamento comercial' },
     ],
   },
 ]
@@ -77,7 +94,7 @@ export const FOUNDERS_OFFER = {
   monthly: 99,
   limit: 10,
   terms: [
-    'Implantação com valor de fundador e mensalidade do Presença Pro',
+    'Implantação com valor de fundador e mensalidade reduzida',
     'Participação nas decisões das próximas funcionalidades',
     'Vagas limitadas a 10 corretores nesta primeira turma',
   ],
@@ -91,36 +108,37 @@ export const brl = (n: number) =>
   n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
 
 /** Comparação detalhada (aberta sob demanda). Só itens que constam nos planos acima. */
-export const COMPARISON: { label: string; pro: boolean | 'soon'; premium: boolean | 'soon' }[] = [
-  { label: 'Site profissional personalizado, com seu endereço', pro: true, premium: true },
-  { label: 'Identidade visual própria (logo e cores)', pro: true, premium: true },
-  { label: 'Catálogo com filtros e página exclusiva por imóvel', pro: true, premium: true },
-  { label: 'Imóveis em destaque', pro: true, premium: true },
-  { label: 'Integração com WhatsApp', pro: true, premium: true },
-  { label: 'Cartão de visita digital com QR Code e contato para salvar', pro: true, premium: true },
-  { label: 'Painel de gerenciamento, também pelo celular', pro: true, premium: true },
-  { label: 'CRM, funil de contatos e controle de clientes', pro: true, premium: true },
-  { label: 'Agenda de visitas e retornos', pro: true, premium: true },
-  { label: 'Indicadores de acessos e contatos', pro: true, premium: true },
-  { label: 'Fotos otimizadas automaticamente', pro: true, premium: true },
-  { label: 'Hospedagem e certificado SSL', pro: true, premium: true },
-  { label: 'Suporte técnico', pro: true, premium: true },
-  { label: 'Conexão com domínio próprio (registro à parte)', pro: false, premium: true },
-  { label: 'QR Code individual por imóvel', pro: false, premium: true },
-  { label: 'Vídeos nos anúncios (YouTube ou Vimeo)', pro: false, premium: true },
-  { label: 'Painel comercial avançado', pro: false, premium: true },
-  { label: 'Apresentação premium: tour 360° e 3D', pro: false, premium: true },
-  { label: 'Acompanhamento ampliado', pro: false, premium: true },
-  { label: 'Suporte prioritário', pro: false, premium: true },
-  { label: 'Relatório para proprietários', pro: false, premium: 'soon' },
+export type Included = boolean | 'soon'
+export const COMPARISON: { label: string; start: Included; pro: Included; p360: Included }[] = [
+  { label: 'Site profissional personalizado, com seu endereço', start: true, pro: true, p360: true },
+  { label: 'Identidade visual própria (logo e cores)', start: true, pro: true, p360: true },
+  { label: 'Catálogo com filtros e página exclusiva por imóvel', start: true, pro: true, p360: true },
+  { label: 'Integração com WhatsApp', start: true, pro: true, p360: true },
+  { label: 'Captação de clientes pelo site', start: true, pro: true, p360: true },
+  { label: 'Cartão de visita digital com QR Code e contato para salvar', start: true, pro: true, p360: true },
+  { label: 'Fotos otimizadas automaticamente', start: true, pro: true, p360: true },
+  { label: 'Hospedagem e certificado SSL', start: true, pro: true, p360: true },
+  { label: 'Suporte técnico', start: true, pro: true, p360: true },
+  { label: 'Conexão com domínio próprio (registro à parte)', start: false, pro: true, p360: true },
+  { label: 'Catálogo interativo: vídeos, tour 360° e 3D', start: false, pro: true, p360: true },
+  { label: 'QR Code individual por imóvel', start: false, pro: true, p360: true },
+  { label: 'Painel administrativo completo, também pelo celular', start: false, pro: true, p360: true },
+  { label: 'CRM integrado e funil de vendas', start: false, pro: true, p360: true },
+  { label: 'Agenda de visitas e retornos', start: false, pro: true, p360: true },
+  { label: 'Dashboard gerencial', start: false, pro: true, p360: true },
+  { label: 'Suporte prioritário', start: false, pro: true, p360: true },
+  { label: 'Gestão de tráfego pago (verba à parte)', start: false, pro: false, p360: true },
+  { label: '8 criativos e 4 vídeos por mês', start: false, pro: false, p360: true },
+  { label: 'Estratégia de marketing e relatório de desempenho', start: false, pro: false, p360: true },
+  { label: 'Acompanhamento comercial', start: false, pro: false, p360: true },
 ]
 
 /** Detalhes comerciais exibidos junto dos planos (somente o que já foi definido). */
 export const PLAN_DETAILS = [
-  { title: 'A implantação gratuita inclui', text: 'Configuração da página, cadastro dos primeiros imóveis e treinamento.' },
+  { title: 'A implantação inclui', text: 'Configuração do site, cadastro dos primeiros imóveis e treinamento. É paga uma vez, na contratação.' },
+  { title: 'Verba de anúncios', text: 'No 360°, a gestão de tráfego não inclui o valor investido nos anúncios, que você paga direto à plataforma (Meta ou Google).' },
   { title: 'Serviços adicionais', text: 'Registro de domínio próprio, desenvolvimento exclusivo e produção de tour 3D de um imóvel são cobrados à parte.' },
   { title: 'Condições', text: 'Prazo, forma de pagamento e cancelamento ficam na proposta e no contrato, sem cobrança automática.' },
-  { title: 'Suporte', text: 'Suporte técnico e treinamento nos dois planos. No Premium, atendimento prioritário e acompanhamento ampliado.' },
 ]
 
 /**

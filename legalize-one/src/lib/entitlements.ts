@@ -4,7 +4,7 @@
  * pelo banco (trigger `enforce_property_plan`). Valores PROVISÓRIOS, sem cobrança.
  * Use `hasFeature` / `limitOf` / `canAdd` — nunca compare o código do plano no meio da UI.
  */
-export type PlanCode = 'start' | 'pro' | 'premium' | 'corretor' | 'presenca_pro' | 'corretor_premium'
+export type PlanCode = 'start' | 'pro' | 'premium' | 'corretor' | 'presenca_pro' | 'corretor_premium' | 'corretor_360'
 
 export type Feature =
   | 'model3d'
@@ -96,11 +96,11 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
       support: 'whatsapp',
     },
   },
-  // Impulsigo Corretor — planos comerciais definidos em 30/11/2026 (migration 0015). O teste
+  // Impulsigo Corretor — Tabela Comercial 2026 (migration 0017; códigos antigos mantidos). O teste
   // `plans.test.ts` confere que estes valores são os mesmos da migration e da página de planos.
   presenca_pro: {
     plan: 'presenca_pro',
-    name: 'Presença Pro',
+    name: 'Impulsigo Start',
     limits: { max_properties: 50, max_users: 1, max_brokers: 1, max_photos_per_property: 20, max_videos_per_property: 0 },
     features: {
       model3d: false,
@@ -117,7 +117,25 @@ export const PLANS: Record<PlanCode, Entitlements & { name: string }> = {
   },
   corretor_premium: {
     plan: 'corretor_premium',
-    name: 'Premium Corretor',
+    name: 'Impulsigo Pro',
+    limits: { max_properties: 150, max_users: 2, max_brokers: 1, max_photos_per_property: 30, max_videos_per_property: 3 },
+    features: {
+      model3d: true,
+      virtual_tour: true,
+      analytics_advanced: true,
+      reports: true,
+      premium_listings: true,
+      custom_domain: true,
+      qr_codes: true,
+      property_videos: true,
+      business_card: true,
+      support: 'priority',
+    },
+  },
+  // Mesmos limites e recursos do Pro; o que muda são os serviços de marketing da equipe.
+  corretor_360: {
+    plan: 'corretor_360',
+    name: 'Impulsigo 360°',
     limits: { max_properties: 150, max_users: 2, max_brokers: 1, max_photos_per_property: 30, max_videos_per_property: 3 },
     features: {
       model3d: true,

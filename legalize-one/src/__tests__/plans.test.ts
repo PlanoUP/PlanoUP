@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { canAdd, parseEntitlements, PLANS } from '@/lib/entitlements'
 import { PLANS as OFFER } from '@/marketing/offer'
-import migration from '../../supabase/migrations/0015_planos_comerciais.sql?raw'
+import migration from '../../supabase/migrations/0017_tabela_comercial_2026.sql?raw'
 
 /**
- * Fonte única dos planos do corretor: a migration 0015 (banco), `lib/entitlements` (painel) e
+ * Fonte única dos planos do corretor: a migration 0017 (banco), `lib/entitlements` (painel) e
  * `marketing/offer` (página de planos) precisam dizer a mesma coisa.
  */
 function planFromSql(code: string) {
@@ -17,7 +17,7 @@ function planFromSql(code: string) {
 }
 
 describe('planos do corretor: banco, painel e página iguais', () => {
-  for (const code of ['presenca_pro', 'corretor_premium'] as const) {
+  for (const code of ['presenca_pro', 'corretor_premium', 'corretor_360'] as const) {
     it(`${code}: limites e recursos`, () => {
       const sql = planFromSql(code)
       expect(PLANS[code].limits).toEqual(sql.limits)
@@ -35,8 +35,9 @@ describe('planos do corretor: banco, painel e página iguais', () => {
 
   it('valores comerciais definidos', () => {
     expect(OFFER.map((p) => [p.id, p.monthly, p.setup, p.maxProperties, p.maxPhotos])).toEqual([
-      ['presenca_pro', 69.9, 0, 50, 20],
-      ['corretor_premium', 119.9, 0, 150, 30],
+      ['presenca_pro', 59.9, 597, 50, 20],
+      ['corretor_premium', 119.9, 1197, 150, 30],
+      ['corretor_360', 1197, 1797, 150, 30],
     ])
   })
 
@@ -46,5 +47,10 @@ describe('planos do corretor: banco, painel e página iguais', () => {
     expect(canAdd(ent, 'max_photos_per_property', 20)).toBe(false)
     // Planos das imobiliárias continuam sem limite de fotos.
     expect(parseEntitlements({ plan: 'premium' }).limits.max_photos_per_property).toBeNull()
+  })
+
+  it('página de planos: nomes e selo da tabela comercial', () => {
+    expect(OFFER.map((p) => p.name)).toEqual(['Impulsigo Start', 'Impulsigo Pro', 'Impulsigo 360°'])
+    expect(OFFER.find((p) => p.featured)?.badge).toBe('Mais escolhido')
   })
 })

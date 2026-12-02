@@ -8,7 +8,7 @@ Branch: `claude/impulsigo-comercial-fase2` (inclui a Fase 1). Nada disto foi apl
 |---|---|---|
 | Supabase | Plano Free (1 GB de arquivos, 5 GB de transferência, pausa após 1 semana sem uso, sem backup) | Supabase Pro |
 | Vercel | Verificar o plano da equipe "PlanoUp" no painel | Plano Pro (o Hobby é só para uso pessoal e não comercial) |
-| Migrations 0013–0016 | Só locais | Aplicadas nesta ordem |
+| Migrations 0013–0017 | Só locais | Aplicadas nesta ordem |
 | Proteção contra senhas vazadas (Supabase Auth) | Desligada | Ligar (Authentication → Policies) |
 
 ## Procedimento de publicação segura
@@ -20,7 +20,7 @@ Branch: `claude/impulsigo-comercial-fase2` (inclui a Fase 1). Nada disto foi apl
    supabase db dump --linked --data-only -f backup-$(date +%Y%m%d)-dados.sql
    ```
 2. **Migrations, uma por vez e nesta ordem** (cada uma roda na sua própria transação; se falhar, nada fica pela metade):
-   `0013_crm_stages.sql` → `0014_corretor_fase01.sql` → `0015_planos_comerciais.sql` → `0016_videos_imoveis.sql`.
+   `0013_crm_stages.sql` → `0014_corretor_fase01.sql` → `0015_planos_comerciais.sql` → `0016_videos_imoveis.sql` → `0017_tabela_comercial_2026.sql`.
    A 0013 precisa terminar antes da 0014 (valores novos de enum só valem depois do commit).
 3. **Conferência no banco:**
    ```sql
@@ -36,10 +36,19 @@ Branch: `claude/impulsigo-comercial-fase2` (inclui a Fase 1). Nada disto foi apl
    aprova e, se for o caso, muda para o Premium em Plataforma (`platform_update_tenant`). Upgrade e downgrade não apagam nada:
    o limite só impede itens novos.
 
+## Tabela Comercial 2026 (migration 0017)
+
+- Impulsigo Start (código `presenca_pro`): R$ 597 de implantação + R$ 59,90/mês; 50 imóveis, 20 fotos.
+- Impulsigo Pro (código `corretor_premium`): R$ 1.197 + R$ 119,90/mês; 150 imóveis, 30 fotos.
+- Impulsigo 360° (código `corretor_360`, novo): R$ 1.797 + R$ 1.197/mês; recursos do Pro + serviços de marketing.
+- Códigos antigos mantidos para não mexer em contas; planos das imobiliárias inalterados.
+- Os recursos de CRM (funil, agenda, dashboard) aparecem na página só a partir do Pro, mas o painel não bloqueia
+  esses recursos no Start. Decidir se bloqueia antes de vender.
+
 ## Reversão
 
 - Site: apontar o alias de volta para o deploy anterior (instantâneo).
-- Banco: `supabase/rollback/0016_videos_imoveis_down.sql` e depois `0015_planos_comerciais_down.sql`. Nenhum dos dois apaga
+- Banco: `supabase/rollback/0017_tabela_comercial_2026_down.sql`, depois `0016_videos_imoveis_down.sql` e `0015_planos_comerciais_down.sql`. Nenhum dos dois apaga
   contas, imóveis ou fotos. A 0013/0014 só acrescentam estruturas; desfazê-las exigiria apagar tabelas novas (não recomendado).
 
 ## Projeção de consumo (estimativa)

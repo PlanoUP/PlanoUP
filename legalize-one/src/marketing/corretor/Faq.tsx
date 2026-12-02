@@ -18,11 +18,11 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: 'Quantos imóveis e fotos posso cadastrar?',
-        a: `No Presença Pro, até ${PLANS[0].maxProperties} imóveis ativos com ${PLANS[0].maxPhotos} fotos cada; no Premium, até ${PLANS[1].maxProperties} imóveis com ${PLANS[1].maxPhotos} fotos. Imóveis arquivados não contam, e as fotos são otimizadas automaticamente para carregar rápido no celular.`,
+        a: `No ${PLANS[0].name}, até ${PLANS[0].maxProperties} imóveis ativos com ${PLANS[0].maxPhotos} fotos cada; no ${PLANS[1].name} e no ${PLANS[2].name}, até ${PLANS[1].maxProperties} imóveis com ${PLANS[1].maxPhotos} fotos. Imóveis arquivados não contam, e as fotos são otimizadas automaticamente para carregar rápido no celular.`,
       },
       {
         q: 'Posso usar um domínio próprio (seunome.com.br)?',
-        a: 'Sim. No Premium, a conexão com o seu domínio próprio está incluída. O registro do domínio é feito em seu nome e cobrado à parte.',
+        a: 'Sim. Nos planos Pro e 360°, a conexão com o seu domínio próprio está incluída. O registro do domínio é feito em seu nome e cobrado à parte.',
       },
       { q: 'Preciso contratar hospedagem?', a: 'Não. A página e o painel ficam na infraestrutura da Impulsigo, então você não precisa contratar servidor nem hospedagem.' },
     ],
@@ -32,7 +32,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: 'Como funcionam a implantação e a mensalidade?',
-        a: 'A implantação é gratuita e inclui a configuração da página, o cadastro dos primeiros imóveis e o treinamento. A mensalidade mantém tudo funcionando. Os valores estão na seção de planos; a forma de pagamento fica na proposta.',
+        a: 'A implantação é paga uma vez, na contratação, e inclui a configuração da página, o cadastro dos primeiros imóveis e o treinamento. A mensalidade mantém tudo funcionando. Os valores estão na seção de planos; a forma de pagamento fica na proposta.',
       },
       {
         q: 'Posso cancelar?',
@@ -42,7 +42,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
         q: 'Quanto tempo leva a implantação?',
         a: 'O prazo é combinado na proposta e depende do envio dos seus materiais (foto, logo e imóveis). A página só vai ao ar depois da sua aprovação.',
       },
-      { q: 'Que suporte eu tenho?', a: 'Suporte técnico e treinamento na implantação nos dois planos. No Premium, atendimento prioritário e acompanhamento ampliado. O canal de atendimento é combinado na proposta.' },
+      { q: 'Que suporte eu tenho?', a: 'Suporte técnico e treinamento na implantação em todos os planos. No Pro e no 360°, atendimento prioritário; no 360°, também acompanhamento comercial. O canal de atendimento é combinado na proposta.' },
       {
         q: 'A plataforma recebe atualizações?',
         a: 'Sim, melhorias e correções entram sem você precisar reinstalar nada. Itens marcados como “em breve” ainda não fazem parte dos planos; avisamos os clientes quando estiverem prontos.',

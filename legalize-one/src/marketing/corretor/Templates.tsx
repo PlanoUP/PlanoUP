@@ -14,8 +14,8 @@ const DIFERENCIAIS = [
   { icon: ShieldCheck, title: 'Você aprova antes de ir ao ar', text: 'Montamos a página com você. Nada é publicado sem a sua aprovação.' },
   { icon: FileSpreadsheet, title: 'Seus dados são seus', text: 'Contatos e imóveis podem ser exportados em planilha quando você quiser.' },
   { icon: Smartphone, title: 'O painel no seu bolso', text: 'Tudo funciona pelo celular, e o painel pode ficar na tela inicial como um app.' },
-  { icon: Rotate3d, title: 'Apresentação premium', text: 'Tour 360° e modelo 3D para os imóveis que pedem mais impacto (plano Premium).' },
-  { icon: Receipt, title: 'Sem surpresa na cobrança', text: 'Implantação gratuita e mensalidade definida na proposta. Nada é cobrado automaticamente.' },
+  { icon: Rotate3d, title: 'Apresentação premium', text: 'Tour 360° e modelo 3D para os imóveis que pedem mais impacto (planos Pro e 360°).' },
+  { icon: Receipt, title: 'Sem surpresa na cobrança', text: 'Implantação e mensalidade com valores publicados nesta página. Nada é cobrado automaticamente.' },
 ]
 
 /** Diferenciais + os três modelos + a experiência premium (tour 360° real do produto). Carregado sob demanda. */
@@ -87,7 +87,7 @@ export default function Templates() {
                 </p>
                 <h3 className="mt-4 font-display text-[32px] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[44px]">Leve o cliente para dentro do imóvel.</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-white/70">
-                  No plano Premium, seus imóveis podem ter tour 360° e modelo 3D, para o cliente percorrer os ambientes antes de marcar a visita. Abra o tour de
+                  Nos planos Pro e 360°, seus imóveis podem ter tour 360° e modelo 3D, para o cliente percorrer os ambientes antes de marcar a visita. Abra o tour de
                   exemplo:
                 </p>
                 <button

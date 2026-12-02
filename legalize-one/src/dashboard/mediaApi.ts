@@ -192,7 +192,7 @@ export async function setCover(tenantId: string, propertyId: string, photo: Pane
 }
 
 // ---------------------------------------------------------------------------
-// Vídeos (Premium): só o link do YouTube/Vimeo. O banco valida plano, quantidade e endereço.
+// Vídeos (planos Pro e 360°): só o link do YouTube/Vimeo. O banco valida plano, quantidade e endereço.
 // ---------------------------------------------------------------------------
 export interface PanelVideo {
   id: string

@@ -17,20 +17,20 @@ export function Plans() {
           <div>
             <Kicker index="07">Quanto custa</Kicker>
             <h2 id="planos-titulo" className="mt-5 max-w-[18ch] font-display text-[36px] leading-[1.02] font-bold tracking-[-0.04em] sm:text-[54px]">
-              Planos a partir de R$ 69,90/mês.
+              Planos a partir de {brl(Math.min(...PLANS.map((p) => p.monthly)))}/mês.
             </h2>
           </div>
           <p className="max-w-[26rem] text-[16px] leading-relaxed text-ipg-mute">
-            A implantação é gratuita nos dois planos: você paga só a mensalidade. Os detalhes são combinados na proposta.
+            Você paga a implantação uma vez e depois a mensalidade. Os detalhes são combinados na proposta.
           </p>
         </Reveal>
 
-        <div className="mt-10 sm:mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 sm:mt-14 grid gap-5 lg:grid-cols-3">
           {PLANS.map((p, i) => (
             <Reveal key={p.id} delay={i * 90}>
               <article
                 className={cn(
-                  'flex h-full flex-col rounded-[28px] p-7 sm:p-10',
+                  'flex h-full flex-col rounded-[28px] p-7 sm:p-9',
                   p.featured ? 'bg-ipg-ink text-white shadow-[0_50px_100px_-50px_rgb(37_99_235/0.7)]' : 'bg-ipg-paper text-ipg-navy ring-1 ring-ipg-navy/8',
                 )}
               >
@@ -43,10 +43,10 @@ export function Plans() {
                   )}
                 </p>
                 <p className="mt-5 flex items-baseline gap-2">
-                  <span className="font-display text-[52px] leading-none font-bold tracking-[-0.04em] tabular-nums">{brl(p.monthly)}</span>
+                  <span className="font-display text-[46px] leading-none font-bold tracking-[-0.04em] tabular-nums">{brl(p.monthly)}</span>
                   <span className={p.featured ? 'text-white/60' : 'text-ipg-mute'}>/mês</span>
                 </p>
-                <p className={cn('mt-2 text-[14.5px]', p.featured ? 'text-white/60' : 'text-ipg-mute')}>Implantação gratuita</p>
+                <p className={cn('mt-2 text-[14.5px]', p.featured ? 'text-white/60' : 'text-ipg-mute')}>+ {brl(p.setup)} de implantação</p>
                 <p className={cn('mt-5 text-[15.5px] leading-relaxed', p.featured ? 'text-white/80' : 'text-ipg-navy/80')}>{p.pitch}</p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.items.map((it) => (
@@ -87,13 +87,16 @@ export function Plans() {
             <ChevronDown className="size-5 text-ipg-blue transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="overflow-x-auto px-2 pb-4 sm:px-6">
-            <table className="w-full min-w-[460px] text-left text-[14.5px]">
-              <caption className="sr-only">Comparação entre os planos Presença Pro e Premium</caption>
+            <table className="w-full min-w-[560px] text-left text-[14.5px]">
+              <caption className="sr-only">Comparação entre os planos {PLANS.map((p) => p.name).join(', ')}</caption>
               <thead>
                 <tr className="border-b border-ipg-navy/10 text-[13px] text-ipg-mute">
                   <th scope="col" className="py-3 pr-4 font-semibold">Recurso</th>
-                  <th scope="col" className="w-28 py-3 text-center font-semibold">Presença Pro</th>
-                  <th scope="col" className="w-28 py-3 text-center font-semibold">Premium</th>
+                  {PLANS.map((p) => (
+                    <th key={p.id} scope="col" className="w-28 py-3 text-center font-semibold">
+                      {p.name.replace('Impulsigo ', '')}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -113,7 +116,7 @@ export function Plans() {
                 {COMPARISON.map((c) => (
                   <tr key={c.label} className="border-b border-ipg-navy/6 last:border-0">
                     <th scope="row" className="py-3 pr-4 font-medium text-ipg-navy">{c.label}</th>
-                    {[c.pro, c.premium].map((v, i) => (
+                    {[c.start, c.pro, c.p360].map((v, i) => (
                       <td key={i} className="py-3 text-center">
                         {v === 'soon' ? (
                           <Soon />
@@ -131,7 +134,7 @@ export function Plans() {
                   {PLANS.map((p) => (
                     <td key={p.id} className="py-3 text-center text-[13.5px] font-semibold text-ipg-navy">
                       {brl(p.monthly)}/mês
-                      <span className="block font-normal text-ipg-mute">Implantação gratuita</span>
+                      <span className="block font-normal text-ipg-mute">+ {brl(p.setup)} de implantação</span>
                     </td>
                   ))}
                 </tr>

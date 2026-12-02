@@ -95,7 +95,7 @@ export default function ImpulsigoHome() {
                   {
                     name: 'Impulsigo Corretor',
                     who: 'Para corretores autônomos e em início de carreira',
-                    text: 'Página profissional, vitrine de imóveis, funil de clientes e indicadores. A partir de R$ 69,90/mês, com implantação gratuita.',
+                    text: 'Página profissional, vitrine de imóveis, funil de clientes e indicadores. A partir de R$ 59,90/mês.',
                     to: '/corretores',
                     tag: 'Novo',
                   },

@@ -53,7 +53,7 @@ export interface Property {
   /** Imagem de capa exibida antes do carregamento (nunca baixa o GLB). */
   model3DPoster?: string
   model3DConfig?: Model3DConfig
-  /** Vídeos hospedados no YouTube/Vimeo (plano Premium do corretor). */
+  /** Vídeos hospedados no YouTube/Vimeo (planos Pro e 360° do corretor). */
   videos?: VideoEmbed[]
 }
 

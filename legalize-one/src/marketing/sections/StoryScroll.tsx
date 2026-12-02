@@ -24,7 +24,7 @@ const MOMENTS: Moment[] = [
     title: 'Uma página que apresenta você antes da primeira ligação.',
     text: 'Foto, CRECI, especialidades e regiões de atuação em um endereço próprio para o Instagram, o cartão e a placa.',
     points: ['Endereço profissional', 'Editável pelo celular', 'Três estilos de apresentação'],
-    plan: 'Presença Pro e Premium',
+    plan: 'Todos os planos',
     screen: <SiteScreen />,
   },
   {
@@ -33,7 +33,7 @@ const MOMENTS: Moment[] = [
     title: 'Seus imóveis organizados como numa vitrine.',
     text: 'Busca, filtros e cartões com fotos. O endereço exato só aparece se você quiser.',
     points: ['Filtros por tipo e finalidade', 'Fotos otimizadas', 'Cadastro pelo celular'],
-    plan: 'Presença Pro e Premium',
+    plan: 'Todos os planos',
     screen: <CatalogScreen />,
   },
   {
@@ -41,8 +41,8 @@ const MOMENTS: Moment[] = [
     kicker: 'Página de cada imóvel e divulgação',
     title: 'Cada imóvel com link próprio, e cada interessado chega com nome e origem.',
     text: 'Mande o link no WhatsApp ou no Instagram. O contato cai no painel com o imóvel que despertou o interesse e de onde a pessoa veio.',
-    points: ['Link para divulgar', 'WhatsApp e formulário', 'Origem do contato', 'Tour 360° (Premium)'],
-    plan: 'Presença Pro e Premium · tour 360° e 3D no Premium',
+    points: ['Link para divulgar', 'WhatsApp e formulário', 'Origem do contato', 'Tour 360° (Pro e 360°)'],
+    plan: 'Todos os planos · tour 360° e 3D nos planos Pro e 360°',
     screen: <PropertyScreen />,
     overlay: (
       <div className="ipg-pop absolute top-[8%] right-[4%] w-[46%] rounded-2xl bg-white/95 p-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)] ring-1 ring-black/5 backdrop-blur sm:p-4">
@@ -60,7 +60,7 @@ const MOMENTS: Moment[] = [
     title: 'Do primeiro contato ao fechamento, em um funil que você entende.',
     text: 'Arraste o cliente de etapa no computador ou mude pelo celular. A agenda mostra quem espera resposta, as visitas e as propostas.',
     points: ['Funil de contatos', 'Agenda de retornos e visitas', 'Exportação em planilha'],
-    plan: 'Presença Pro e Premium · painel avançado no Premium',
+    plan: 'Planos Pro e 360°',
     screen: <CrmScreen />,
   },
   {
@@ -69,7 +69,7 @@ const MOMENTS: Moment[] = [
     title: 'Saiba o que está funcionando, sem achismo.',
     text: 'Visitantes, imóveis mais vistos e de onde veio cada contato. Um clique no WhatsApp não conta como venda.',
     points: ['Gráficos por período', 'Origem dos visitantes', 'Imóveis mais vistos'],
-    plan: 'Essenciais no Presença Pro · painel comercial avançado no Premium',
+    plan: 'Dashboard gerencial nos planos Pro e 360°',
     screen: <ResultsScreen />,
   },
 ]
