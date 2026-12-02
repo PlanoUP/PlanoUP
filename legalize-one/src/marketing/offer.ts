@@ -27,8 +27,8 @@ export const PLANS: Plan[] = [
   {
     id: 'presenca_pro',
     name: 'Impulsigo Start',
-    monthly: 59.9,
-    setup: 597,
+    monthly: ENTITLEMENTS.presenca_pro.price!.monthly,
+    setup: ENTITLEMENTS.presenca_pro.price!.setup,
     maxProperties: ENTITLEMENTS.presenca_pro.limits.max_properties ?? 0,
     maxPhotos: ENTITLEMENTS.presenca_pro.limits.max_photos_per_property ?? 0,
     pitch: 'Presença digital profissional.',
@@ -44,8 +44,8 @@ export const PLANS: Plan[] = [
   {
     id: 'corretor_premium',
     name: 'Impulsigo Pro',
-    monthly: 119.9,
-    setup: 1197,
+    monthly: ENTITLEMENTS.corretor_premium.price!.monthly,
+    setup: ENTITLEMENTS.corretor_premium.price!.setup,
     maxProperties: ENTITLEMENTS.corretor_premium.limits.max_properties ?? 0,
     maxPhotos: ENTITLEMENTS.corretor_premium.limits.max_photos_per_property ?? 0,
     pitch: 'Estrutura completa para vender mais.',
@@ -64,8 +64,8 @@ export const PLANS: Plan[] = [
   {
     id: 'corretor_360',
     name: 'Impulsigo 360°',
-    monthly: 1197,
-    setup: 1797,
+    monthly: ENTITLEMENTS.corretor_360.price!.monthly,
+    setup: ENTITLEMENTS.corretor_360.price!.setup,
     maxProperties: ENTITLEMENTS.corretor_360.limits.max_properties ?? 0,
     maxPhotos: ENTITLEMENTS.corretor_360.limits.max_photos_per_property ?? 0,
     pitch: 'Marketing, tecnologia e gestão.',
@@ -106,6 +106,53 @@ export function foundersPreviewRequested(search: string): boolean {
 
 export const brl = (n: number) =>
   n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
+
+/**
+ * CRM avulso (sem site). Essencial à venda; Connect e Intelligence são propostas: aparecem como
+ * "em breve", sem preço vendável, até o WhatsApp oficial e a IA estarem operando.
+ */
+export interface CrmPlan {
+  id: 'crm_essencial' | 'crm_connect' | 'crm_intelligence'
+  name: string
+  monthly: number
+  pitch: string
+  items: string[]
+  available: boolean
+}
+
+export const CRM_PLANS: CrmPlan[] = [
+  {
+    id: 'crm_essencial',
+    name: 'CRM Essencial',
+    monthly: ENTITLEMENTS.crm_essencial.price!.monthly,
+    pitch: 'Organize clientes e negociações, sem precisar de site.',
+    available: true,
+    items: [
+      'Funil comercial em etapas, no celular e no computador',
+      'Ficha do cliente com histórico, etiquetas e faixa de investimento',
+      'Agenda de visitas, tarefas e retornos',
+      'Dashboard comercial com números reais',
+      'Follow-up assistido: o sistema lembra e prepara a mensagem; você envia pelo seu WhatsApp',
+      'Importação de contatos por planilha (CSV)',
+    ],
+  },
+  {
+    id: 'crm_connect',
+    name: 'CRM Connect',
+    monthly: ENTITLEMENTS.crm_connect.price!.monthly,
+    pitch: 'WhatsApp oficial dentro do CRM.',
+    available: false,
+    items: ['Tudo do Essencial', 'WhatsApp oficial integrado', 'Central de atendimento', 'Histórico de conversas'],
+  },
+  {
+    id: 'crm_intelligence',
+    name: 'CRM Intelligence',
+    monthly: ENTITLEMENTS.crm_intelligence.price!.monthly,
+    pitch: 'Assistente de IA que atende, qualifica e acompanha.',
+    available: false,
+    items: ['Tudo do Connect', 'Atendimento e qualificação com IA', 'Recomendação de imóveis do seu catálogo', 'Agendamento de visitas'],
+  },
+]
 
 /** Comparação detalhada (aberta sob demanda). Só itens que constam nos planos acima. */
 export type Included = boolean | 'soon'

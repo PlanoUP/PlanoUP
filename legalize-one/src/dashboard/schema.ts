@@ -15,3 +15,18 @@ export function hasCorretorSchema(): Promise<boolean> {
   })().catch(() => false)
   return probe
 }
+
+let saasProbe: Promise<boolean> | null = null
+
+/**
+ * O banco já recebeu a migration 0018 (CRM Essencial, assinaturas)? Antes dela, o painel esconde
+ * os campos novos do contato e as telas de assinatura, sem quebrar o que já funciona.
+ */
+export function hasSaasSchema(): Promise<boolean> {
+  saasProbe ??= (async () => {
+    const supabase = await requireSupabase()
+    const { error } = await supabase.from('leads').select('stage_changed_at', { head: true, count: 'exact' }).limit(1)
+    return !error
+  })().catch(() => false)
+  return saasProbe
+}

@@ -8,6 +8,7 @@ import { listProperties } from '@/dashboard/propertiesApi'
 import { hasCorretorSchema } from '@/dashboard/schema'
 import { TASK_KIND_LABELS, completeTask, createTask, listOpenTasks, type CrmTask, type TaskKind } from '@/dashboard/tasksApi'
 import { useWorkspace } from '@/dashboard/workspace'
+import { useFeatures } from '@/dashboard/useFeatures'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { cn } from '@/utils/cn'
@@ -39,6 +40,7 @@ function nextHourLocal(): string {
 export default function Agenda() {
   usePageTitle('Agenda · Painel')
   const ws = useWorkspace()
+  const features = useFeatures(ws.tenantId)
   const [reload, setReload] = useState(0)
   const { data, loading, error } = useAsyncData(
     async () => {
@@ -55,6 +57,17 @@ export default function Agenda() {
   const visits = leads.filter((l) => l.status === 'visit_scheduled')
   const deals = leads.filter((l) => l.status === 'proposal' || l.status === 'negotiation')
   const propertyOf = (l: Lead) => (l.property_id ? data?.properties.get(l.property_id) : undefined)
+
+  if (!features.loading && !features.crm) {
+    return (
+      <div className="mx-auto max-w-lg rounded-3xl bg-white p-8 text-center shadow-card">
+        <h1 className="font-display text-[22px] font-bold text-navy-950">Agenda faz parte dos planos com CRM</h1>
+        <p className="mt-2 text-[15px] text-slate">
+          Lembretes, visitas e retornos estão nos planos Impulsigo Pro, 360° e CRM Essencial. Seus contatos continuam chegando normalmente.
+        </p>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-5">

@@ -1,8 +1,10 @@
-import { Columns3, Download, List, Plus, Search } from 'lucide-react'
+import { Columns3, Download, List, Plus, Search, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { downloadCsv, toCsv, today } from '@/dashboard/exportCsv'
+import { BASIC_STAGES, daysSince, stageSince, type LeadLike } from '@/dashboard/crm'
+import { listCrmFields } from '@/dashboard/crmApi'
 import { LeadBoard } from '@/dashboard/LeadBoard'
 import { LeadStatusBadge } from '@/dashboard/LeadStatusBadge'
 import {
@@ -19,6 +21,7 @@ import {
   type LeadStatus,
 } from '@/dashboard/leadsApi'
 import { listProperties } from '@/dashboard/propertiesApi'
+import { useFeatures } from '@/dashboard/useFeatures'
 import { useWorkspace } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { usePageTitle } from '@/hooks/usePageTitle'
@@ -35,21 +38,31 @@ export default function LeadList() {
   const [query, setQuery] = useState('')
   const filter = (params.get('status') as Filter | null) ?? 'open'
   const view = params.get('ver') === 'funil' ? 'board' : 'list'
+  const features = useFeatures(ws.tenantId)
   const { data, loading, error } = useAsyncData(
     async () => {
-      const [leads, properties, stages] = await Promise.all([
+      const [leads, properties, stages, crm] = await Promise.all([
         listLeads(ws.tenantId),
         listProperties(ws.tenantId),
         availableLeadStages(),
+        features.saasSchema ? listCrmFields(ws.tenantId).catch(() => null) : Promise.resolve(null),
       ])
-      return { leads, stages, properties: new Map(properties.map((p) => [p.id, p])) }
+      return { leads, stages, crm, properties: new Map(properties.map((p) => [p.id, p])) }
     },
-    ws.tenantId,
+    `${ws.tenantId}:${features.saasSchema}`,
   )
   // Mudanças de etapa feitas no funil (aplicadas na hora; desfeitas se o banco recusar).
   const [moved, setMoved] = useState<Record<string, LeadStatus>>({})
   const [moveError, setMoveError] = useState<string | null>(null)
-  const stages = data?.stages ?? LEAD_STATUS_LEGACY
+  const allStages = data?.stages ?? LEAD_STATUS_LEGACY
+  const stages = features.crm ? allStages : allStages.filter((st) => BASIC_STAGES.includes(st))
+  const extras = data?.crm
+    ? (l: Lead) => {
+        const f = data.crm!.get(l.id)
+        if (!f) return undefined
+        return { days: daysSince(stageSince({ ...l, ...f } as LeadLike)), value: f.deal_value ? Number(f.deal_value) : null, tags: f.tags ?? [] }
+      }
+    : undefined
   const filters: Filter[] = ['open', ...stages, 'all']
 
   const leads = (data?.leads ?? []).map((l) => (moved[l.id] ? { ...l, status: moved[l.id] } : l))
@@ -118,6 +131,10 @@ export default function LeadList() {
             <Download className="size-4" aria-hidden="true" />
             Exportar planilha
           </Button>
+          <ButtonLink to="/dashboard/contatos/importar" variant="outline">
+            <Upload className="size-4" aria-hidden="true" />
+            Importar
+          </ButtonLink>
           <ButtonLink to="/dashboard/contatos/novo">
             <Plus className="size-4" aria-hidden="true" />
             Registrar contato
@@ -206,6 +223,7 @@ export default function LeadList() {
           leads={searched}
           propertyOf={propertyOf}
           onMove={(lead, status) => void move(lead, status)}
+          extras={extras}
         />
       ) : visible.length === 0 ? (
         <div className="mt-6 rounded-2xl bg-white p-8 text-center shadow-card">

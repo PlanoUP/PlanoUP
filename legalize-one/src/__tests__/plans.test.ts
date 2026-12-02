@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { canAdd, parseEntitlements, PLANS } from '@/lib/entitlements'
-import { PLANS as OFFER } from '@/marketing/offer'
+import { CRM_PLANS, PLANS as OFFER } from '@/marketing/offer'
 import migration from '../../supabase/migrations/0017_tabela_comercial_2026.sql?raw'
+import migration18 from '../../supabase/migrations/0018_crm_saas.sql?raw'
 
 /**
  * Fonte única dos planos do corretor: a migration 0017 (banco), `lib/entitlements` (painel) e
  * `marketing/offer` (página de planos) precisam dizer a mesma coisa.
  */
-function planFromSql(code: string) {
-  const start = migration.indexOf(`('${code}',`)
+function planFromSql(code: string, source = migration) {
+  const start = source.indexOf(`('${code}',`)
   expect(start).toBeGreaterThan(-1)
-  const chunk = migration.slice(start, migration.indexOf('true)', start))
+  const end = source.slice(start).search(/(true|false)\)/)
+  const chunk = source.slice(start, start + end)
   const [, setup, monthly] = chunk.match(/'solo', \d+, ([\d.]+), ([\d.]+),/) ?? []
   const jsons = [...chunk.matchAll(/'(\{[\s\S]*?\})'/g)].map((m) => JSON.parse(m[1]))
   return { setup: Number(setup), monthly: Number(monthly), limits: jsons[0], features: jsons[1] }
@@ -20,7 +22,7 @@ describe('planos do corretor: banco, painel e página iguais', () => {
   for (const code of ['presenca_pro', 'corretor_premium', 'corretor_360'] as const) {
     it(`${code}: limites e recursos`, () => {
       const sql = planFromSql(code)
-      expect(PLANS[code].limits).toEqual(sql.limits)
+      expect(PLANS[code].limits).toEqual({ ai_conversations_per_month: 0, ...sql.limits })
       expect(PLANS[code].features).toEqual(sql.features)
     })
     it(`${code}: preços e limites anunciados`, () => {
@@ -52,5 +54,27 @@ describe('planos do corretor: banco, painel e página iguais', () => {
   it('página de planos: nomes e selo da tabela comercial', () => {
     expect(OFFER.map((p) => p.name)).toEqual(['Impulsigo Start', 'Impulsigo Pro', 'Impulsigo 360°'])
     expect(OFFER.find((p) => p.featured)?.badge).toBe('Mais escolhido')
+  })
+
+  for (const code of ['crm_essencial', 'crm_connect', 'crm_intelligence'] as const) {
+    it(`${code}: banco, painel e página iguais`, () => {
+      const sql = planFromSql(code, migration18)
+      expect(PLANS[code].limits).toEqual(sql.limits)
+      expect(PLANS[code].features).toEqual(sql.features)
+      expect(PLANS[code].price).toEqual({ setup: sql.setup, monthly: sql.monthly })
+      expect(CRM_PLANS.find((p) => p.id === code)?.monthly).toBe(sql.monthly)
+    })
+  }
+
+  it('CRM avulso: só o Essencial à venda; sem site; Start sem CRM', () => {
+    expect(CRM_PLANS.filter((p) => p.available).map((p) => p.id)).toEqual(['crm_essencial'])
+    expect(migration18).toMatch(/\('crm_connect'[\s\S]*?false\)/)
+    expect(PLANS.crm_essencial.features.public_site).toBe(false)
+    expect(PLANS.presenca_pro.features.crm).toBe(false)
+    // Planos das imobiliárias continuam com CRM e site (chave ausente no banco = liberado).
+    const agency = parseEntitlements({ plan: 'premium', features: {} })
+    expect(agency.features.crm).toBe(true)
+    expect(agency.features.public_site).toBe(true)
+    expect(agency.features.ai_agents).toBe(false)
   })
 })

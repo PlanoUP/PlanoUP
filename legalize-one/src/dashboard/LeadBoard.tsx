@@ -10,13 +10,21 @@ export interface BoardProps {
   onMove: (lead: Lead, status: LeadStatus) => void
   /** Endereço do cartão; `null` deixa o cartão sem link (vitrines e demonstrações). */
   linkTo?: ((lead: Lead) => string) | null
+  /** Dados de CRM do cartão (dias na etapa, valor e etiquetas), quando o banco tem a migration 0018. */
+  extras?: (lead: Lead) => { days: number | null; value: number | null; tags: string[] } | undefined
+}
+
+function money(v: number): string {
+  if (v >= 1_000_000) return `R$ ${(v / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
+  if (v >= 10_000) return `R$ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
 /**
  * Funil (Kanban): uma coluna por etapa. No computador, arraste o cartão; no celular (e por teclado),
  * use "Mover para" no próprio cartão.
  */
-export function LeadBoard({ stages, leads, propertyOf, onMove, linkTo = (l) => `/dashboard/contatos/${l.id}` }: BoardProps) {
+export function LeadBoard({ stages, leads, propertyOf, onMove, linkTo = (l) => `/dashboard/contatos/${l.id}`, extras }: BoardProps) {
   const [dragging, setDragging] = useState<string | null>(null)
   const [over, setOver] = useState<LeadStatus | null>(null)
   const byId = new Map(leads.map((l) => [l.id, l]))
@@ -58,6 +66,7 @@ export function LeadBoard({ stages, leads, propertyOf, onMove, linkTo = (l) => `
             <ul className="space-y-2">
               {col.map((l) => {
                 const p = propertyOf(l)
+                const x = extras?.(l)
                 return (
                   <li
                     key={l.id}
@@ -87,6 +96,21 @@ export function LeadBoard({ stages, leads, propertyOf, onMove, linkTo = (l) => `
                           <span className="mt-0.5 block truncate text-[12.5px] text-slate">
                             {p ? `${p.code ? `${p.code} · ` : ''}${p.title}` : LEAD_CHANNEL_LABELS[l.channel]}
                           </span>
+                          {x && (x.value || x.days !== null || x.tags.length > 0) && (
+                            <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px]">
+                              {x.value ? <span className="font-bold text-navy-950">{money(x.value)}</span> : null}
+                              {x.days !== null && (
+                                <span className={cn('font-medium', x.days >= 7 ? 'text-red-700' : 'text-slate')}>
+                                  {x.days === 0 ? 'hoje nesta etapa' : `${x.days}d nesta etapa`}
+                                </span>
+                              )}
+                              {x.tags.slice(0, 2).map((t) => (
+                                <span key={t} className="rounded-full bg-sand px-2 py-0.5 font-semibold text-navy-800">
+                                  {t}
+                                </span>
+                              ))}
+                            </span>
+                          )}
                         </>
                       )
                       return linkTo ? (

@@ -2,6 +2,7 @@ import { ChevronRight, CircleUser, LogOut } from 'lucide-react'
 import { Link } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { PlatformMark } from '@/components/ui/PlatformMark'
+import { useFeatures } from '@/dashboard/useFeatures'
 import { visibleNav } from '@/dashboard/nav'
 import { useWorkspace } from '@/dashboard/workspace'
 import { usePageTitle } from '@/hooks/usePageTitle'
@@ -11,9 +12,10 @@ import { InstallCard } from '@/pwa/InstallCard'
 export default function More() {
   usePageTitle('Mais · Painel')
   const ws = useWorkspace()
+  const features = useFeatures(ws.tenantId)
   const auth = useAuth()
   const items = [
-    ...visibleNav(ws.role, auth.isPlatformAdmin, Boolean(ws.brokerId), ws.kind === 'solo').filter((i) => i.secondary),
+    ...visibleNav(ws.role, auth.isPlatformAdmin, Boolean(ws.brokerId), ws.kind === 'solo', { crm: features.crm, public_site: features.site }).filter((i) => i.secondary),
     { to: '/dashboard/conta', label: 'Minha conta', icon: CircleUser },
   ]
   return (

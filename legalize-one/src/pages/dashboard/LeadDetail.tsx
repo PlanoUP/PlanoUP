@@ -4,7 +4,10 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { Button } from '@/components/ui/Button'
+import { BASIC_STAGES } from '@/dashboard/crm'
 import { Field, inputClass, Section } from '@/dashboard/FormParts'
+import { findDuplicates } from '@/dashboard/crmApi'
+import { DealSection, FollowUpSection, HistorySection, LeadAgendaSection, ProposalsSection } from '@/dashboard/LeadCrmPanels'
 import { LeadStatusBadge } from '@/dashboard/LeadStatusBadge'
 import {
   addNote,
@@ -28,6 +31,7 @@ import {
   type LeadStatus,
 } from '@/dashboard/leadsApi'
 import { listBrokers, listProperties } from '@/dashboard/propertiesApi'
+import { useFeatures } from '@/dashboard/useFeatures'
 import { useWorkspace } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { usePageTitle } from '@/hooks/usePageTitle'
@@ -73,6 +77,7 @@ function NewLead() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [duplicates, setDuplicates] = useState<{ id: string; name: string | null }[] | null>(null)
   const blocked = !isManager && !ws.brokerId
 
   async function submit(e: FormEvent) {
@@ -81,6 +86,15 @@ function NewLead() {
     if (problem) return setError(problem)
     setSaving(true)
     setError('')
+    // Evita cadastro duplicado: avisa uma vez se já existe contato com o mesmo telefone ou e-mail.
+    if (duplicates === null) {
+      const found = await findDuplicates(ws.tenantId, digits(phone) || null, email.trim().toLowerCase() || null)
+      if (found.length) {
+        setDuplicates(found)
+        setSaving(false)
+        return
+      }
+    }
     try {
       const id = await createLead(ws.tenantId, {
         name: name.trim(),
@@ -100,6 +114,21 @@ function NewLead() {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
+      {duplicates && duplicates.length > 0 && (
+        <div role="alert" className="rounded-2xl bg-gold-400/15 p-4 text-[14.5px] text-navy-950">
+          <p className="font-semibold">Já existe contato com este telefone ou e-mail:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {duplicates.map((d) => (
+              <li key={d.id}>
+                <Link to={`/dashboard/contatos/${d.id}`} className="font-semibold text-navy-800 underline">
+                  {d.name || 'Contato sem nome'}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1">Se for outra pessoa, toque em salvar de novo.</p>
+        </div>
+      )}
       <Link to="/dashboard/contatos" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Contatos
@@ -195,7 +224,19 @@ function LeadView({ initial }: { initial: Lead }) {
   const [editing, setEditing] = useState(false)
   const [contact, setContact] = useState({ name: lead.name ?? '', phone: lead.phone ?? '', email: lead.email ?? '' })
   const [noteVersion, setNoteVersion] = useState(0)
-  const { data: stages } = useAsyncData(() => availableLeadStages(), 'lead-stages')
+  const features = useFeatures(ws.tenantId)
+  const { data: allStages } = useAsyncData(() => availableLeadStages(), 'lead-stages')
+  const stages = allStages && !features.crm ? allStages.filter((s) => BASIC_STAGES.includes(s)) : allStages
+  const [history, setHistory] = useState(0)
+  const notify = (tone: 'ok' | 'error', text: string) => {
+    setFeedback({ tone, text })
+    setHistory((v) => v + 1)
+  }
+  async function reload() {
+    const fresh = await getLead(ws.tenantId, lead.id).catch(() => null)
+    if (fresh) setLead(fresh)
+    setHistory((v) => v + 1)
+  }
   const [note, setNote] = useState('')
   const { data: notes } = useAsyncData(async () => {
     const list = await listNotes(lead.id)
@@ -213,6 +254,7 @@ function LeadView({ initial }: { initial: Lead }) {
     setFeedback(null)
     try {
       setLead(await updateLead(ws.tenantId, lead.id, change))
+      setHistory((v) => v + 1)
       if (ok) setFeedback({ tone: 'ok', text: ok })
       return true
     } catch (e) {
@@ -381,6 +423,25 @@ function LeadView({ initial }: { initial: Lead }) {
             </div>
           </Section>
 
+          {lead.status !== 'converted' && lead.status !== 'lost' && (
+            <FollowUpSection
+              lead={lead}
+              from={ws.tenantName}
+              property={property ? property.title : null}
+              notify={notify}
+              onRegistered={() => void reload()}
+            />
+          )}
+
+          {features.saasSchema && <DealSection tenantId={ws.tenantId} lead={lead} notify={notify} />}
+
+          {features.crm && features.crmSchema && (
+            <>
+              <LeadAgendaSection tenantId={ws.tenantId} lead={lead} notify={(t, m) => (notify(t, m), void reload())} />
+              <ProposalsSection tenantId={ws.tenantId} lead={lead} notify={notify} onChange={() => void reload()} />
+            </>
+          )}
+
           {lead.message && (
             <Section title="Mensagem">
               <p className="text-[15px] leading-relaxed whitespace-pre-line text-navy-950">{lead.message}</p>
@@ -496,6 +557,8 @@ function LeadView({ initial }: { initial: Lead }) {
               </div>
             </Section>
           )}
+
+          {features.crmSchema && <HistorySection tenantId={ws.tenantId} leadId={lead.id} version={history} />}
 
           <Section title="Origem">
             <dl className="space-y-2 text-[14px]">

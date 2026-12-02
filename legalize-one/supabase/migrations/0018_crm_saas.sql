@@ -7,7 +7,7 @@
 -- Reversão: supabase/rollback/0018_crm_saas_down.sql
 --
 -- 1. Recursos por plano (crm, public_site, whatsapp_api, ai_agents) verificados no BANCO.
---    Chave ausente = liberado (planos das imobiliárias continuam exatamente como estão).
+--    Chave ausente: CRM e site liberados (planos das imobiliárias continuam iguais); WhatsApp e IA não.
 -- 2. Planos de CRM avulso: Essencial (à venda), Connect e Intelligence (propostas, fora da venda).
 -- 3. Start sem CRM: sem agenda, propostas nem etapas avançadas do funil (o contato continua chegando).
 -- 4. CRM sem site: não publica perfil nem imóveis.
@@ -19,7 +19,8 @@
 -- =====================================================================================
 
 -- ---------------------------------------------------------------------------
--- 1. Recurso do plano da conta (sem a chave no plano = liberado)
+-- 1. Recurso do plano da conta. Sem a chave no plano: CRM e site liberados (planos antigos e das
+--    imobiliárias continuam como estão); WhatsApp oficial e IA desligados.
 -- ---------------------------------------------------------------------------
 create or replace function private.tenant_feature(p_tenant_id uuid, p_feature text) returns boolean
 language sql stable security definer set search_path = '' as $$
@@ -27,7 +28,7 @@ language sql stable security definer set search_path = '' as $$
     select (p.features ->> p_feature)::boolean
     from public.tenants t join public.plans p on p.code = t.plan_code
     where t.id = p_tenant_id
-  ), true)
+  ), p_feature in ('crm', 'public_site'))
 $$;
 revoke execute on function private.tenant_feature(uuid, text) from public, anon;
 grant execute on function private.tenant_feature(uuid, text) to authenticated;

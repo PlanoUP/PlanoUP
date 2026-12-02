@@ -76,6 +76,7 @@ export function sourceLabel(source: string | null): string | null {
     property_page: 'Página do imóvel',
     painel: 'Registrado no painel',
     impulsigo_site: 'Site Impulsigo (pedido de demonstração)',
+    importacao: 'Importado de planilha',
   }
   return known[source] ?? source
 }

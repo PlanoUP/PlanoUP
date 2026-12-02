@@ -8,6 +8,7 @@ import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
 import { PlatformMark } from '@/components/ui/PlatformMark'
 import { WorkspaceProvider } from '@/dashboard/WorkspaceProvider'
 import { countNewLeads } from '@/dashboard/leadsApi'
+import { useFeatures } from '@/dashboard/useFeatures'
 import { visibleNav, type NavItem } from '@/dashboard/nav'
 import { roleLabelOf, useWorkspaceState } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -55,7 +56,11 @@ function Shell() {
   const auth = useAuth()
   const { current, options } = useWorkspaceState()
   const location = useLocation()
-  const nav = visibleNav(current?.role, auth.isPlatformAdmin, Boolean(current?.brokerId), current?.kind === 'solo')
+  const features = useFeatures(current?.tenantId ?? '')
+  const nav = visibleNav(current?.role, auth.isPlatformAdmin, Boolean(current?.brokerId), current?.kind === 'solo', {
+    crm: features.crm,
+    public_site: features.site,
+  })
   // Administrador da plataforma: ambiente próprio (azul, marca Impulsigo, menu separado em plataforma × imobiliária).
   const platformView = auth.isPlatformAdmin
   const groups = platformView
