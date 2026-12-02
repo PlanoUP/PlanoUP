@@ -3,7 +3,7 @@
 // reais, recentes e ainda não avisados, uma única vez. Regras em ./core.ts.
 // Envio pelo Resend: segredo RESEND_API_KEY (e RESEND_FROM, opcional) no Supabase; sem ele, não envia nada.
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { buildLeadEmail, recipients, shouldNotify, type LeadForNotice } from './core.ts'
+import { buildLeadEmail, deliveryTargets, recipients, shouldNotify, type LeadForNotice } from './core.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -66,7 +66,8 @@ Deno.serve(async (req) => {
       const { data } = await admin.auth.admin.getUserById(id)
       emails.push(data?.user?.email ?? null)
     }
-    const to = recipients(emails)
+    const from = Deno.env.get('RESEND_FROM') ?? null
+    const to = deliveryTargets(recipients(emails), { from, testTo: Deno.env.get('RESEND_TEST_TO') ?? null })
     if (!to.length) return json(200, { sent: false, reason: 'no_recipients' })
 
     const origin = domain?.hostname ? `https://${domain.hostname}` : Deno.env.get('PANEL_URL') ?? 'https://legalize-one.vercel.app'
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: Deno.env.get('RESEND_FROM') ?? 'Impulsigo <onboarding@resend.dev>', to, ...mail }),
+      body: JSON.stringify({ from: from ?? 'Impulsigo <onboarding@resend.dev>', to, ...mail }),
     })
     if (!r.ok) {
       console.error('resend_error', r.status, await r.text())

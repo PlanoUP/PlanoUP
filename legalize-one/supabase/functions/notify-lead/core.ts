@@ -27,6 +27,17 @@ export function recipients(emails: (string | null | undefined)[]): string[] {
   return [...new Set(ok)]
 }
 
+/**
+ * Para quem enviar de fato. Com remetente próprio (RESEND_FROM, domínio verificado): todos os destinatários.
+ * Sem ele, o Resend usa o remetente de teste (onboarding@resend.dev), que só entrega para o e-mail da conta
+ * do Resend: nesse caso os avisos vão só para RESEND_TEST_TO (quando definido e válido).
+ */
+export function deliveryTargets(to: string[], opts: { from?: string | null; testTo?: string | null }): string[] {
+  if (opts.from?.trim()) return to
+  const test = recipients([opts.testTo])
+  return test.length ? test : to
+}
+
 const CHANNELS: Record<string, string> = {
   info_request: 'Pediu que liguem',
   visit_request: 'Pediu uma visita',

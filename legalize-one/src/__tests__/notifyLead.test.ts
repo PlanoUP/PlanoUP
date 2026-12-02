@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildLeadEmail, recipients, shouldNotify, type LeadForNotice } from '../../supabase/functions/notify-lead/core'
+import { buildLeadEmail, deliveryTargets, recipients, shouldNotify, type LeadForNotice } from '../../supabase/functions/notify-lead/core'
 
 const now = new Date('2026-10-05T12:00:00Z')
 const lead = (over: Partial<LeadForNotice> = {}): LeadForNotice => ({
@@ -37,5 +37,18 @@ describe('aviso de contato novo (notify-lead)', () => {
     expect(mail.html).toContain('Maria &lt;Souza&gt;')
     expect(mail.html).not.toContain('<Souza>')
     expect(mail.html).toContain('https://x.com/dashboard/contatos/l1')
+  })
+})
+
+describe('destinatários conforme o remetente', () => {
+  const to = ['dono@hotmail.com', 'corretor@x.com']
+  it('com domínio próprio, envia para todos', () => {
+    expect(deliveryTargets(to, { from: 'Impulsigo <avisos@impulsigo.com.br>', testTo: 'eu@gmail.com' })).toEqual(to)
+  })
+  it('no remetente de teste, envia só para o e-mail da conta do Resend', () => {
+    expect(deliveryTargets(to, { from: null, testTo: ' Eu@Gmail.com ' })).toEqual(['eu@gmail.com'])
+  })
+  it('sem e-mail de teste, mantém os destinatários', () => {
+    expect(deliveryTargets(to, { from: null, testTo: null })).toEqual(to)
   })
 })
