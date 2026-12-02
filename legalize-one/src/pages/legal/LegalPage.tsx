@@ -1,15 +1,15 @@
 import { Link } from 'react-router'
-import { Logo } from '@/components/ui/Logo'
+import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { PRIVACY, TERMS, type LegalDoc } from './legalTexts'
 
 function Doc({ doc }: { doc: LegalDoc }) {
-  usePageTitle(`${doc.title} · Impulsigo`)
+  usePageTitle(doc.title, 'Impulsigo')
   return (
     <main className="min-h-dvh bg-sand px-4 py-10">
       <article className="mx-auto max-w-3xl rounded-3xl bg-white p-6 shadow-card sm:p-10">
         <Link to="/inicio" reloadDocument aria-label="Impulsigo, início">
-          <Logo />
+          <ImpulsigoLogo to="/inicio" subtitle="Presença digital para profissionais" />
         </Link>
         <h1 className="mt-6 font-display text-[30px] font-bold tracking-[-0.02em] text-navy-950">{doc.title}</h1>
         <p className="mt-1 text-[13.5px] text-slate">Última atualização: {doc.updated}</p>

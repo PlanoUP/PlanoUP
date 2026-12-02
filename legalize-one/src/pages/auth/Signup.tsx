@@ -2,7 +2,7 @@ import { UserPlus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { useAuth } from '@/auth/context'
-import { Logo } from '@/components/ui/Logo'
+import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
 import { PlatformMark } from '@/components/ui/PlatformMark'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { PLAN_KEY, signUp } from '@/onboarding/accountApi'
@@ -12,7 +12,7 @@ const field =
 
 /** Criar acesso: e-mail e senha. A conta (plano, perfil) é configurada no primeiro acesso ao painel. */
 export default function Signup() {
-  usePageTitle('Criar conta · Impulsigo')
+  usePageTitle('Criar conta', 'Impulsigo')
   const auth = useAuth()
   const [params] = useSearchParams()
   const [form, setForm] = useState({ name: '', email: '', password: '', accept: false })
@@ -54,7 +54,7 @@ export default function Signup() {
     <main className="flex min-h-dvh items-center justify-center bg-sand px-4 py-10">
       <div className="w-full max-w-[420px]">
         <div className="flex justify-center">
-          <Logo />
+          <ImpulsigoLogo to="/inicio" subtitle="Presença digital para profissionais" />
         </div>
         <div className="mt-8 rounded-3xl bg-white p-6 shadow-card sm:p-8">
           <h1 className="font-display text-[24px] font-bold tracking-[-0.02em] text-navy-950">Criar sua conta</h1>

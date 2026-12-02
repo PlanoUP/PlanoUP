@@ -2,7 +2,7 @@ import { KeyRound } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '@/auth/context'
-import { Logo } from '@/components/ui/Logo'
+import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { requestPasswordReset } from '@/onboarding/accountApi'
 
@@ -14,7 +14,7 @@ const field =
  * recuperação): define a nova senha.
  */
 export default function ResetPassword() {
-  usePageTitle('Recuperar acesso · Impulsigo')
+  usePageTitle('Recuperar acesso', 'Impulsigo')
   const auth = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -57,7 +57,7 @@ export default function ResetPassword() {
     <main className="flex min-h-dvh items-center justify-center bg-sand px-4 py-10">
       <div className="w-full max-w-[400px]">
         <div className="flex justify-center">
-          <Logo />
+          <ImpulsigoLogo to="/inicio" subtitle="Presença digital para profissionais" />
         </div>
         <div className="mt-8 rounded-3xl bg-white p-6 shadow-card sm:p-8">
           <h1 className="font-display text-[24px] font-bold tracking-[-0.02em] text-navy-950">{recovering ? 'Nova senha' : 'Recuperar acesso'}</h1>

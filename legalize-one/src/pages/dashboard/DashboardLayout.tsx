@@ -5,6 +5,7 @@ import { useAuth } from '@/auth/context'
 import { RequireAuth } from '@/auth/RequireAuth'
 import { Logo } from '@/components/ui/Logo'
 import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
+import { isImpulsigoHost } from '@/tenant/platformBrand'
 import { PlatformMark } from '@/components/ui/PlatformMark'
 import { WorkspaceProvider } from '@/dashboard/WorkspaceProvider'
 import { countNewLeads } from '@/dashboard/leadsApi'
@@ -91,7 +92,13 @@ function Shell() {
     <div className={cn('min-h-dvh bg-sand pb-20 lg:pb-0', platformView && 'theme-platform')}>
       <header className={cn('sticky top-0 z-30 border-b border-navy-950/8 bg-white/95 backdrop-blur', platformView && 'border-t-4 border-t-navy-700')}>
         <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 sm:h-16 sm:gap-4 sm:px-6">
-          {platformView ? <ImpulsigoLogo /> : <Logo />}
+          {platformView ? (
+            <ImpulsigoLogo />
+          ) : current?.kind === 'solo' || isImpulsigoHost() ? (
+            <ImpulsigoLogo subtitle="Painel" />
+          ) : (
+            <Logo />
+          )}
           <div className="ml-auto flex min-w-0 items-center gap-3">
             <div className="hidden min-w-0 flex-col items-end sm:flex">
               <TenantSwitcher />

@@ -3,6 +3,8 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { Logo } from '@/components/ui/Logo'
+import { ImpulsigoLogo } from '@/components/ui/ImpulsigoLogo'
+import { isImpulsigoHost } from '@/tenant/platformBrand'
 import { PlatformMark } from '@/components/ui/PlatformMark'
 import { usePageTitle } from '@/hooks/usePageTitle'
 
@@ -11,7 +13,8 @@ const field =
 
 /** Entrada do painel da imobiliária. */
 export default function Login() {
-  usePageTitle('Entrar no painel')
+  const impulsigo = isImpulsigoHost()
+  usePageTitle('Entrar no painel', impulsigo ? 'Impulsigo' : undefined)
   const auth = useAuth()
   const location = useLocation()
   const [email, setEmail] = useState('')
@@ -36,7 +39,7 @@ export default function Login() {
     <main className="flex min-h-dvh items-center justify-center bg-sand px-4 py-10">
       <div className="w-full max-w-[400px]">
         <div className="flex justify-center">
-          <Logo />
+          {impulsigo ? <ImpulsigoLogo to="/inicio" subtitle="Presença digital para profissionais" /> : <Logo />}
         </div>
         <div className="mt-8 rounded-3xl bg-white p-6 shadow-card sm:p-8">
           <h1 className="font-display text-[24px] font-bold tracking-[-0.02em] text-navy-950">Entrar no painel</h1>

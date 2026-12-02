@@ -3,9 +3,17 @@ import { platform } from '@/config/site'
 import { cn } from '@/utils/cn'
 
 /** Marca da plataforma (painel do administrador): símbolo de impulso + "Impulsi" "go". */
-export function ImpulsigoLogo({ to = '/dashboard', className }: { to?: string; className?: string }) {
+export function ImpulsigoLogo({
+  to = '/dashboard',
+  subtitle = 'Central da plataforma',
+  className,
+}: {
+  to?: string
+  subtitle?: string
+  className?: string
+}) {
   return (
-    <Link to={to} aria-label={`${platform.name} — central da plataforma`} className={cn('inline-flex items-center gap-2.5', className)}>
+    <Link to={to} aria-label={`${platform.name} — ${subtitle.toLowerCase()}`} className={cn('inline-flex items-center gap-2.5', className)}>
       <svg viewBox="0 0 40 40" className="size-10 shrink-0" aria-hidden="true">
         <defs>
           <linearGradient id="ipg-bg" x1="0" y1="0" x2="1" y2="1">
@@ -24,7 +32,7 @@ export function ImpulsigoLogo({ to = '/dashboard', className }: { to?: string; c
           {platform.name.slice(0, -2)}
           <span className="text-navy-700">{platform.name.slice(-2)}</span>
         </span>
-        <span className="mt-1 text-[8.5px] font-semibold tracking-[0.22em] text-slate uppercase">Central da plataforma</span>
+        <span className="mt-1 text-[8.5px] font-semibold tracking-[0.22em] text-slate uppercase">{subtitle}</span>
       </span>
     </Link>
   )
