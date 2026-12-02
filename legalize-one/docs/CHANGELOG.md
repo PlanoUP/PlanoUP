@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 02/12/2026 — Publicação comercial
+
+- Banco de produção atualizado (0013 a 0018): funil de 8 etapas, agenda, propostas, histórico, planos Start/Pro/360°, CRM Essencial,
+  assinaturas, pagamentos e registro administrativo.
+- Site publicado; impulsigo.vercel.app passa a mostrar a versão atual.
+- Cadastro, recuperação de acesso, termos e privacidade com a marca Impulsigo; login e painel também, no endereço da Impulsigo
+  e para contas de corretor/CRM avulso.
+
 ## 02/12/2026 — Operação SaaS (P0), branch `claude/impulsigo-comercial-fase2`, preview
 
 - Migration 0018: recursos por plano no banco (`crm`, `public_site`, `whatsapp_api`, `ai_agents`); planos

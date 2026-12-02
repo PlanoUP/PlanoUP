@@ -68,3 +68,13 @@ Decisão do Diogo: ficar com **um projeto só**. No dia da publicação, com apr
 5. Manter o projeto `impulsigo` antigo por alguns dias como cópia de segurança e só depois arquivá-lo.
 
 Reversão: devolver o domínio ao projeto `impulsigo`, que segue intacto.
+
+## Publicação de 02/12/2026 (executada com autorização do Diogo)
+
+- Cópia de segurança: schema `backup_20261202` no próprio banco (17 tabelas, contagens conferidas), sem acesso pela API.
+- Migrations 0013 → 0018 aplicadas uma a uma; o banco ficou idêntico ao do repositório (colunas, funções, políticas e restrições comparadas por hash).
+- Produção: `dpl_H1m7ryFScWQUzUbj7ADckr1ykvQq` (commit 896843d). Versão anterior para reverter: `dpl_CeDc7B8K2ThYATXXdP2n7mEmQrUr`.
+- Projeto renomeado para `impulsigo-plataforma` (mesmo ID `prj_RkE5dTTvYaKpLHtnzy1XglGNAFXK`).
+- `impulsigo.vercel.app` aponta para a produção nova (alias). **Pendente (Diogo, no painel da Vercel):** remover o domínio
+  do projeto antigo `impulsigo` e adicioná-lo ao `impulsigo-plataforma`. Até lá, cada nova publicação precisa reapontar o alias.
+- Pendente (Diogo, no Supabase → Authentication → URL Configuration): incluir `https://impulsigo.vercel.app/**` nas URLs de redirecionamento.
