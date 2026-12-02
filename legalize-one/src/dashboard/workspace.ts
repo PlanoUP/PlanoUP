@@ -11,6 +11,8 @@ export interface Workspace {
   brokerId: string | null
   /** `solo` = corretor autônomo (sem imobiliária): menu e textos do painel mudam. */
   kind: 'agency' | 'solo'
+  /** Situação da conta: `pending` = aguardando ativação; `suspended` = suspensa (dados preservados). */
+  status: 'active' | 'pending' | 'suspended'
 }
 
 /** Como o papel aparece no painel ("Corretor autônomo" para o dono de uma conta solo). */

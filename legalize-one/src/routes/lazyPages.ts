@@ -52,3 +52,6 @@ export const MySite = lazy(() => import('@/pages/dashboard/MySite'))
 export const More = lazy(() => import('@/pages/dashboard/More'))
 export const Agenda = lazy(() => import('@/pages/dashboard/Agenda'))
 export const Platform = lazy(() => import('@/pages/dashboard/Platform'))
+
+export const Signup = lazy(() => import('@/pages/auth/Signup'))
+export const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'))

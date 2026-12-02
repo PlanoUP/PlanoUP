@@ -1,6 +1,6 @@
 import { LockKeyhole, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation } from 'react-router'
+import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { Logo } from '@/components/ui/Logo'
 import { PlatformMark } from '@/components/ui/PlatformMark'
@@ -78,13 +78,17 @@ export default function Login() {
                 <LockKeyhole className="size-4" aria-hidden="true" />
                 {busy ? 'Entrando…' : 'Entrar'}
               </button>
-              <details className="text-[13.5px] text-slate">
-                <summary className="cursor-pointer text-center font-semibold text-navy-800">Esqueci minha senha</summary>
-                <p className="mt-2 leading-relaxed">
-                  Peça ao gerente da sua imobiliária para gerar uma nova senha em <strong className="text-navy-950">Equipe</strong>. Você
-                  entra com ela e cria uma senha pessoal no primeiro acesso.
-                </p>
-              </details>
+              <div className="flex flex-wrap justify-between gap-2 text-[13.5px]">
+                <Link to="/redefinir-senha" className="font-semibold text-navy-800 hover:underline">
+                  Esqueci minha senha
+                </Link>
+                <Link to="/cadastro" className="font-semibold text-navy-800 hover:underline">
+                  Criar conta
+                </Link>
+              </div>
+              <p className="text-[12.5px] leading-relaxed text-slate">
+                Corretor de uma imobiliária? Peça ao gerente uma nova senha em <strong className="text-navy-950">Equipe</strong>.
+              </p>
             </form>
           )}
         </div>

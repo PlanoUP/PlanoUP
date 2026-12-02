@@ -9,6 +9,7 @@ import { PlatformMark } from '@/components/ui/PlatformMark'
 import { WorkspaceProvider } from '@/dashboard/WorkspaceProvider'
 import { countNewLeads } from '@/dashboard/leadsApi'
 import { useFeatures } from '@/dashboard/useFeatures'
+import { Onboarding } from '@/onboarding/Onboarding'
 import { visibleNav, type NavItem } from '@/dashboard/nav'
 import { roleLabelOf, useWorkspaceState } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -160,7 +161,22 @@ function Shell() {
           {mustChange ? (
             <Navigate to="/dashboard/conta" replace />
           ) : current || location.pathname === '/dashboard/conta' ? (
-            <Outlet />
+            <>
+              {current?.status === 'pending' && (
+                <p role="status" className="mb-5 rounded-2xl bg-sky-100 px-4 py-3 text-[14.5px] text-navy-950">
+                  <strong>Conta aguardando ativação.</strong> Você já pode configurar tudo. A Impulsigo confirma o plano com você e ativa a conta;
+                  {features.site ? ' o site só fica público depois disso.' : ' nada é cobrado automaticamente.'}
+                </p>
+              )}
+              {current?.status === 'suspended' && (
+                <p role="alert" className="mb-5 rounded-2xl bg-red-50 px-4 py-3 text-[14.5px] text-red-800">
+                  <strong>Conta suspensa.</strong> Seus dados estão preservados e o site está fora do ar. Fale com a Impulsigo para reativar.
+                </p>
+              )}
+              <Outlet />
+            </>
+          ) : !auth.isPlatformAdmin && auth.memberships.length === 0 ? (
+            <Onboarding />
           ) : (
             <div className="mx-auto max-w-lg rounded-3xl bg-white p-8 text-center shadow-card">
               <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-navy-950 text-gold-400">

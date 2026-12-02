@@ -13,6 +13,8 @@ import {
   DashboardLayout,
   LeadDetail,
   LeadImport,
+  ResetPassword,
+  Signup,
   SalesDashboard,
   ClientList,
   ClientEditor,
@@ -77,6 +79,8 @@ export const router = createBrowserRouter([
     errorElement: <NotFound />,
     children: [
       { path: 'entrar', element: withSuspense(<Login />) },
+      { path: 'cadastro', element: withSuspense(<Signup />) },
+      { path: 'redefinir-senha', element: withSuspense(<ResetPassword />) },
       {
         path: 'dashboard',
         element: withSuspense(<DashboardLayout />),

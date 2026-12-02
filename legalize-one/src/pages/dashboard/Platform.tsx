@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '@/auth/context'
 import { Button } from '@/components/ui/Button'
+import { BillingOverview, SubscriptionPanel } from '@/dashboard/BillingPanels'
 import { CredentialCard, type Credential } from '@/dashboard/CredentialCard'
 import { Field, inputClass, Section } from '@/dashboard/FormParts'
 import { formatWhen } from '@/dashboard/leadsApi'
@@ -12,12 +13,14 @@ import {
   listPlans,
   listTenants,
   loginUrl,
+  SUBSCRIPTION_LABELS,
   siteUrl,
   suggestSlug,
   updateTenant,
   type PlanOption,
   type PlatformTenant,
 } from '@/dashboard/platformApi'
+import { hasSaasSchema } from '@/dashboard/schema'
 import { addTeamMember } from '@/dashboard/teamApi'
 import { useWorkspaceState } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -198,12 +201,15 @@ function TenantCard({
   plans,
   onChanged,
   onOwnerCreated,
+  billingEnabled,
 }: {
   tenant: PlatformTenant
   plans: PlanOption[]
   onChanged: () => void
   onOwnerCreated: (c: Created) => void
+  billingEnabled: boolean
 }) {
+  const [billing, setBilling] = useState(false)
   const { select, refresh } = useWorkspaceState()
   const navigate = useNavigate()
   const [busy, setBusy] = useState<string | null>(null)
@@ -250,6 +256,16 @@ function TenantCard({
             >
               {suspended ? 'Suspensa' : pending ? 'Aguardando aprovação' : 'Ativa'}
             </span>
+            {tenant.subscription && (
+              <span
+                className={cn(
+                  'inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-semibold',
+                  tenant.subscription.overdue ? 'bg-red-50 text-red-800' : 'bg-navy-950/6 text-navy-800',
+                )}
+              >
+                {tenant.subscription.overdue ? 'Pagamento em atraso' : SUBSCRIPTION_LABELS[tenant.subscription.status]}
+              </span>
+            )}
           </p>
           <p className="mt-1 text-[13.5px] text-slate">
             {tenant.owner ? `Responsável: ${tenant.owner.name} (${tenant.owner.email})` : 'Sem responsável cadastrado'} · desde{' '}
@@ -390,6 +406,18 @@ function TenantCard({
         </div>
       </div>
 
+      {billingEnabled && (
+        <button
+          type="button"
+          onClick={() => setBilling((b) => !b)}
+          aria-expanded={billing}
+          className="mt-3 text-[13.5px] font-semibold text-navy-800 hover:underline"
+        >
+          {billing ? 'Fechar assinatura e pagamentos' : 'Assinatura e pagamentos'}
+        </button>
+      )}
+      {billing && <SubscriptionPanel tenant={tenant} onChanged={onChanged} />}
+
       {ownerForm && !tenant.owner && (
         <form
           noValidate
@@ -433,7 +461,7 @@ function TenantCard({
 
 /** Imobiliárias clientes: só o administrador da plataforma vê e usa. */
 export default function Platform() {
-  usePageTitle('Imobiliárias clientes · Painel')
+  usePageTitle('Central Impulsigo · Painel')
   const auth = useAuth()
   const { refresh } = useWorkspaceState()
   const [version, setVersion] = useState(0)
@@ -443,6 +471,7 @@ export default function Platform() {
     async () => (allowed ? Promise.all([listTenants(), listPlans()]) : ([[], []] as [PlatformTenant[], PlanOption[]])),
     `${version}:${allowed}`,
   )
+  const { data: billingEnabled } = useAsyncData(() => (allowed ? hasSaasSchema() : Promise.resolve(false)), `saas:${allowed}`)
 
   if (!allowed) {
     return (
@@ -461,9 +490,11 @@ export default function Platform() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Imobiliárias clientes</h1>
-        <p className="mt-1 text-[14.5px] text-slate">Crie uma imobiliária nova e acompanhe as que já usam a plataforma.</p>
+        <h1 className="font-display text-[28px] font-bold tracking-[-0.02em] text-navy-950">Central Impulsigo</h1>
+        <p className="mt-1 text-[14.5px] text-slate">Clientes, assinaturas e pagamentos. Crie contas, ative quem pagou e acompanhe a operação.</p>
       </div>
+
+      {billingEnabled && <BillingOverview version={version} />}
 
       {created ? (
         <NextSteps created={created} onClose={() => setCreated(null)} />
@@ -508,6 +539,7 @@ export default function Platform() {
                   setCreated(c)
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
+                billingEnabled={Boolean(billingEnabled)}
               />
             ))}
           </ul>

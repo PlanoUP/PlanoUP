@@ -31,7 +31,7 @@ export function PlatformOverview() {
           <div>
             <p className="text-[12px] font-semibold tracking-[0.18em] text-gold-400 uppercase">{platform.name} · central da plataforma</p>
             <h2 id="plataforma-titulo" className="mt-1 font-display text-[24px] font-bold tracking-[-0.02em]">
-              Suas imobiliárias clientes
+              Seus clientes
             </h2>
           </div>
           <Link
@@ -39,7 +39,7 @@ export function PlatformOverview() {
             className="inline-flex h-11 items-center gap-2 rounded-full bg-gold-500 px-5 text-[14px] font-semibold text-navy-950 hover:bg-gold-400"
           >
             <Plus className="size-4" aria-hidden="true" />
-            Nova imobiliária
+            Novo cliente
           </Link>
         </div>
 

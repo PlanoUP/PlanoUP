@@ -4,6 +4,7 @@ import { useAuth } from '@/auth/context'
 import { ButtonLink } from '@/components/ui/Button'
 import { isOpenLead, listLeads } from '@/dashboard/leadsApi'
 import { PlatformOverview } from '@/dashboard/PlatformOverview'
+import { FirstSteps } from '@/onboarding/FirstSteps'
 import { listProperties, STATUS_LABELS, type PropertyStatus } from '@/dashboard/propertiesApi'
 import { roleLabelOf, useWorkspace } from '@/dashboard/workspace'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -76,6 +77,8 @@ export default function DashboardHome() {
           </ButtonLink>
         )}
       </div>
+
+      {!platformView && <FirstSteps />}
 
       <Link
         to="/dashboard/contatos"

@@ -48,7 +48,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const membership = active ? auth.memberships.find((m) => m.tenantId === active.tenantId) : undefined
 
   const { data: extra, loading: loadingBroker } = useAsyncData(async () => {
-    if (!active || !auth.userId) return { brokerId: null, kind: 'agency' as const }
+    if (!active || !auth.userId) return { brokerId: null, kind: 'agency' as const, status: 'active' as const }
     const supabase = await requireSupabase()
     const [{ data }, { data: tenant }] = await Promise.all([
       supabase
@@ -58,21 +58,23 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         .eq('user_id', auth.userId)
         .eq('active', true)
         .maybeSingle(),
-      supabase.from('tenants').select('kind').eq('id', active.tenantId).maybeSingle(),
+      supabase.from('tenants').select('kind, status').eq('id', active.tenantId).maybeSingle(),
     ])
     return {
       brokerId: (data?.id as string | undefined) ?? null,
       kind: tenant?.kind === 'solo' ? ('solo' as const) : ('agency' as const),
+      status: (tenant?.status === 'pending' || tenant?.status === 'suspended' ? tenant.status : 'active') as Workspace['status'],
     }
   }, `${active?.tenantId}:${auth.userId}`)
   const brokerId = extra?.brokerId
   const kind = extra?.kind ?? 'agency'
+  const status = extra?.status ?? 'active'
 
   const allowed = Boolean(active && (membership || auth.isPlatformAdmin))
   const role = membership?.role ?? 'platform_admin'
   const current = useMemo<Workspace | null>(
-    () => (active && allowed ? { ...active, role, brokerId: brokerId ?? null, kind } : null),
-    [active, allowed, role, brokerId, kind],
+    () => (active && allowed ? { ...active, role, brokerId: brokerId ?? null, kind, status } : null),
+    [active, allowed, role, brokerId, kind, status],
   )
 
   const select = useCallback((tenantId: string) => {
