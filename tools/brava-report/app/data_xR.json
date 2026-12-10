@@ -1,0 +1,130 @@
+[
+ {
+  "tank": "TQ-6313.004",
+  "observacao": "AJUSTE DO PLANEJAMENTO (Diogo Arthur — Planejamento): término 25/06/2027 no MPP → 30/04/2027 na apresentação. Correção informada pelo planejamento; MPP será atualizado. Datas após 30/11/2026 comprimidas linearmente (fator 0.730); folgas e criticidade conforme MPP."
+ },
+ {
+  "tank": "TQ-1222.36",
+  "observacao": "Campo personalizado Texto13 = '578,38 dias', diferente da Duração do MS Project (13033,5 h). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Campo personalizado Texto13 = '422,27 dias', diferente da Duração do MS Project (467,35 dias). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Retorno operacional termina (03/06/2027) antes do fim do Atendimento ao plano de inspeção (23/07/2027)."
+ },
+ {
+  "tank": "TQ-1222.33",
+  "observacao": "Campo personalizado Texto13 = '394,15 dias', diferente da Duração do MS Project (455,23 dias). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-1222.33",
+  "observacao": "Folga total negativa no resumo (-103,79 dias): existem datas-limite (deadline) não atendidas no cronograma."
+ },
+ {
+  "tank": "TQ-1222.35",
+  "observacao": "Campo personalizado Texto13 = '120,27 dias', diferente da Duração do MS Project (300,24 dias). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-1222.35",
+  "observacao": "Marco 'Término da Pré-Parada' (05/10/2026) anterior ao fim do resumo PRÉ-PARADA (07/10/2026)."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Campo personalizado Texto13 = '261,02 dias', diferente da Duração do MS Project (283,31 dias). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-6313.004",
+  "observacao": "Campo personalizado Texto13 = '259,08 dias', diferente da Duração do MS Project (326,02 dias). Apresentação usa a Duração."
+ },
+ {
+  "tank": "TQ-6313.004",
+  "observacao": "Marco 'Término da Pré-Parada' (05/08/2026) anterior ao fim do resumo PRÉ-PARADA (16/09/2026)."
+ },
+ {
+  "tank": "TQ-1222.36",
+  "observacao": "Atraso de nivelamento em ID 9 'Receber juntas e estojos': 6,04 dias corridos."
+ },
+ {
+  "tank": "TQ-1222.36",
+  "observacao": "Atraso de nivelamento em ID 11 'Realizar aquisição das tintas': 1 dias corridos."
+ },
+ {
+  "tank": "TQ-1222.36",
+  "observacao": "Atraso de nivelamento em ID 12 'Receber as tintas': 7,04 dias corridos."
+ },
+ {
+  "tank": "TQ-1222.36",
+  "observacao": "Atraso de nivelamento em ID 17 'Aquisição de novas válvulas': 4,04 dias corridos."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 536 'SS 160259 – Chapa defletora: substituição' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 537 'Remoção da chapa defletora' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 538 'Confecção da chapa defletora' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 539 'Instalação da chapa defletora na região do teto com o costado' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 540 'Solda da chapa defletora na região do teto com o costado' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.25",
+  "observacao": "Tarefa inativa ID 541 'Inspeção - BRAVA' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.33",
+  "observacao": "Data-limite atendida — ID 749 'INSPEÇÕES INTERNAS': data-limite 30/01/2027 13:30, término programado 29/09/2026 09:30."
+ },
+ {
+  "tank": "TQ-1222.33",
+  "observacao": "Data-limite NÃO atendida — ID 791 'ATENDIMENTO AS RECOMENDAÇÕES DE INSPEÇÃO (INTERNAS)': data-limite 30/01/2027 13:30, término programado 10/05/2027 08:30."
+ },
+ {
+  "tank": "TQ-1222.33",
+  "observacao": "Tarefa inativa ID 946 'Desmontagem de andaime' — desconsiderada."
+ },
+ {
+  "tank": "TQ-1222.35",
+  "observacao": "Data-limite atendida — ID 1264 'Realizar Lavagem Fina do Fundo, Costado e Teto (Interno) / CI - BRAVA': data-limite 30/11/2026 18:00, término programado 19/11/2026 13:22."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1665 'Corte das Chapas Centrais do Fundo': 7,25 dias corridos."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1675 'Corte das Chapas Anulares (Com Espaçamento de 2 Chapas)': 6,25 dias corridos."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1676 'Remoção das Chapas Anulares Cortadas (Movimentação de Carga)': 37,33 dias corridos."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1677 'Limpeza da Base (Borra e Resíduos Sob o Fundo)': 7,21 dias corridos."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1679 'Distribuição e Ponteamento das Chapas Anulares (Conforme Layout)': 6,75 dias corridos."
+ },
+ {
+  "tank": "TQ-41004",
+  "observacao": "Atraso de nivelamento em ID 1680 'Soldagem das Juntas Radiais do Anel Anular': 1 dias corridos."
+ },
+ {
+  "tank": "TQ-6313.004",
+  "observacao": "Tarefa inativa ID 2436 'Limpeza fina do costado interno' — desconsiderada."
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "opening": "Abrir em tela cheia (F). A abertura avança sozinha; seta → pula para o final. Mensagem: um único cronograma integrado para ATI e TAG.",
+ "safety": "Começar pela segurança. Indicadores ainda não alimentados nesta versão — preencher a partir do relatório semanal de SMS.",
+ "team": "Estrutura real do organograma do relatório semanal. Clicar em um integrante para destacá-lo.",
+ "overview": "Seis equipamentos no cronograma integrado: quatro na ATI, dois na TAG. Datas são programadas (cenário pessimista oficial), não garantias.",
+ "integrated": "Antes: estruturas de planejamento separadas. Depois: Manutenção, Inspeção e Empreendimentos no mesmo cronograma, com gestão única de recursos.",
+ "consolidated": "Linha do tempo compartilhada. Clicar em um tanque abre o macrocronograma individual. Filtros: ATI, TAG, com atividades críticas, entregas por exercício.",
+ "deliveries": "Sequência de entregas programadas. Clicar na data leva ao tanque.",
+ "unit-TAG": "Transição para a TAG: TQ-41004 e TQ-6313.004.",
+ "unit-ATI": "Transição para a ATI: TQ-1222.36, .25, .33 e .35.",
+ "sheet": "Ficha executiva: datas e durações extraídas do MPP. Campos de avanço permanecem vazios até a validação.",
+ "planning": "Modo Executivo por padrão. 'Explorar caminho crítico' percorre a sequência que condiciona a entrega do tanque.",
+ "finance": "Estrutura financeira preparada. Valores do PowerPoint original não foram reaproveitados.",
+ "scurve": "Curva S estruturada no eixo temporal do cronograma, sem valores de avanço até definição da metodologia.",
+ "milestones": "Próximos marcos programados a partir da data de status do MPP.",
+ "constraints": "Atividade crítica não é sinônimo de risco confirmado. Restrições e planos de ação a preencher pela equipe.",
+ "panel": "O painel BRAVA Tanques é a ferramenta de acompanhamento diário. QR Code validado.",
+ "closing": "Encerramento."
+}
