@@ -224,6 +224,67 @@ async function reconcileScheduleImportNov2026(): Promise<void> {
   }
 }
 
+/**
+ * TQ-41004's new revitalização cycle (10/12/2026) — same idiom as
+ * SCHEDULE_IMPORT_NOV_2026 above, just a later batch: this row was still
+ * sitting on its 2023 cycle's generic 11-stage template (CONCLUIDO), with
+ * no real schedule for the brand-new 2026/2027 parada at all. The seed now
+ * carries the real 14-stage schedule (all at progress 0 — nothing in this
+ * new cycle has actually started yet), so the activity count alone tells
+ * old from new apart, same self-terminating check as above.
+ */
+const SCHEDULE_IMPORT_DEC_2026: { tankId: string; expectedLength: number }[] = [
+  { tankId: "tq-41004", expectedLength: 14 },
+];
+
+async function reconcileScheduleImportDec2026(): Promise<void> {
+  const seedById = new Map(TANKS_SEED.map((t) => [t.id, t]));
+  for (const { tankId, expectedLength } of SCHEDULE_IMPORT_DEC_2026) {
+    const seed = seedById.get(tankId);
+    if (!seed) continue;
+    const tank = await getTank(tankId);
+    if (!tank || tank.activities.length === expectedLength) continue;
+    await saveTank({ ...seed, notes: tank.notes ?? seed.notes });
+  }
+}
+
+/**
+ * Duration/planned-date correction (10/12/2026) from newer, more detailed
+ * .mpp cronograma files for 5 tanks already on the real schedule — only
+ * durationDays/plannedStart/plannedEnd move, on 13 of each tank's 14 (or
+ * 15) stages. MATERIAIS is deliberately excluded everywhere: on every real
+ * tank checked, its actual plannedEnd/progress tracks a much broader,
+ * ongoing procurement/logistics process than the short same-named leaf
+ * node in any of these .mpp files, so overwriting it from the file would
+ * corrupt already-recorded, in-progress execution data. The same reasoning
+ * excludes any stage outside the 14 known keys (e.g. TQ-6313004's own
+ * DOCUMENTAÇÃO NECESSÁRIA) — there's no corresponding data for it in the
+ * new files, so it's left alone. progress/actualStart/actualEnd/status and
+ * baselineStart/baselineEnd are untouched for every activity: this updates
+ * the plan, never the recorded execution. stillStale checks
+ * RETORNO_OPERACIONAL's own plannedEnd against its previous value, which
+ * this change moves for every one of these 5 tanks — self-terminating the
+ * same way as the other reconciliations above.
+ */
+const DURATION_DATE_UPDATE_DEC_2026: { tankId: string; stillStale: (tank: Tank) => boolean }[] = [
+  { tankId: "tq-1222-35", stillStale: (t) => t.activities.find((a) => a.stageKey === "RETORNO_OPERACIONAL")?.plannedEnd === "2027-01-25" },
+  { tankId: "tq-1222-36", stillStale: (t) => t.activities.find((a) => a.stageKey === "RETORNO_OPERACIONAL")?.plannedEnd === "2027-04-15" },
+  { tankId: "tq-1222-25", stillStale: (t) => t.activities.find((a) => a.stageKey === "RETORNO_OPERACIONAL")?.plannedEnd === "2027-04-02" },
+  { tankId: "tq-1222-33", stillStale: (t) => t.activities.find((a) => a.stageKey === "RETORNO_OPERACIONAL")?.plannedEnd === "2027-03-30" },
+  { tankId: "tq-6313004", stillStale: (t) => t.activities.find((a) => a.stageKey === "RETORNO_OPERACIONAL")?.plannedEnd === "2027-03-12" },
+];
+
+async function reconcileDurationDateUpdateDec2026(): Promise<void> {
+  const seedById = new Map(TANKS_SEED.map((t) => [t.id, t]));
+  for (const { tankId, stillStale } of DURATION_DATE_UPDATE_DEC_2026) {
+    const seed = seedById.get(tankId);
+    if (!seed) continue;
+    const tank = await getTank(tankId);
+    if (!tank || !stillStale(tank)) continue;
+    await saveTank({ ...seed, notes: tank.notes ?? seed.notes });
+  }
+}
+
 export async function listTanks(): Promise<Tank[]> {
   await ensureSchema();
   await ensureSeeded();
@@ -233,6 +294,8 @@ export async function listTanks(): Promise<Tank[]> {
   await reconcileDemotedToNoProject();
   await reconcileProgressUpdateNov2026();
   await reconcileScheduleImportNov2026();
+  await reconcileScheduleImportDec2026();
+  await reconcileDurationDateUpdateDec2026();
   const sql = getSql();
   const rows = await sql.query("SELECT data FROM tanks ORDER BY id");
   return rows.map((r: Record<string, unknown>) => r.data as Tank);
