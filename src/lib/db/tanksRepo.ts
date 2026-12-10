@@ -249,6 +249,25 @@ async function reconcileScheduleImportDec2026(): Promise<void> {
 }
 
 /**
+ * Follow-up fix for the schedule import right above: unlike every other
+ * tank in that batch, TQ-41004's pre-import notes were just the plain
+ * scope text (not something worth keeping over the seed's own notes), so
+ * `tank.notes ?? seed.notes` above kept the stale text instead of the new
+ * one that folds in the 2023 cycle's history — same gap, same fix, as
+ * reconcileTq6313005Reclassification above. Checks for the new notes' own
+ * prefix, so it self-terminates once applied.
+ */
+const TQ_41004_HISTORY_PREFIX = "Ciclo de manutenção 2023 concluído";
+
+async function reconcileTq41004NotesHistory(): Promise<void> {
+  const seed = TANKS_SEED.find((t) => t.id === "tq-41004");
+  if (!seed) return;
+  const tank = await getTank("tq-41004");
+  if (!tank || tank.notes?.startsWith(TQ_41004_HISTORY_PREFIX)) return;
+  await saveTank(seed);
+}
+
+/**
  * Duration/planned-date correction (10/12/2026) from newer, more detailed
  * .mpp cronograma files for 5 tanks already on the real schedule — only
  * durationDays/plannedStart/plannedEnd move, on 13 of each tank's 14 (or
@@ -295,6 +314,7 @@ export async function listTanks(): Promise<Tank[]> {
   await reconcileProgressUpdateNov2026();
   await reconcileScheduleImportNov2026();
   await reconcileScheduleImportDec2026();
+  await reconcileTq41004NotesHistory();
   await reconcileDurationDateUpdateDec2026();
   const sql = getSql();
   const rows = await sql.query("SELECT data FROM tanks ORDER BY id");
