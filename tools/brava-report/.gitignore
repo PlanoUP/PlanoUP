@@ -1,0 +1,6 @@
+node_modules/
+out/
+shots/
+__pycache__/
+bte_report.js
+*.mpp

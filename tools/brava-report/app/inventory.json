@@ -1,0 +1,90 @@
+[
+ {
+  "name": "qv",
+  "type": "ObjectExpression",
+  "start": 80439,
+  "end": 81986,
+  "size": 1547,
+  "head": "{readContext:Kn,useCallback:function(t,e){return Sa().memoizedState=[t,e===void 0?null:e],t},useContext:Kn,useEffect:oh,useImperativeHandle:function(t,e,n){retu"
+ },
+ {
+  "name": "NR",
+  "type": "ArrayExpression",
+  "start": 997972,
+  "end": 1037576,
+  "size": 39604,
+  "head": "[{tag:\"TQ-1222.36\",id:\"tq-1222-36\",systemId:\"TQ-1222-36\",unit:\"ATI\",uid:1,taskId:3,wbs:\"1\",start:\"2025-10-30T07:00\",finish:\"2027-04-26T08:30\",duration:\"13033,5 "
+ },
+ {
+  "name": "OR",
+  "type": "ObjectExpression",
+  "start": 1037580,
+  "end": 2600672,
+  "size": 1563092,
+  "head": "{\"TQ-1222.36\":{1:{uid:1,id:3,name:\"TQ-1222.36\",wbs:\"1\",level:3,summary:!0,milestone:!1,start:\"2025-10-30T07:00\",finish:\"2027-04-26T08:30\",duration:\"13033,5 h\",d"
+ },
+ {
+  "name": "IR",
+  "type": "ObjectExpression",
+  "start": 2600676,
+  "end": 2666013,
+  "size": 65337,
+  "head": "{\"TQ-1222.36\":{criterion:\"Atividade crítica = Folga total ≤ 0 (critério do MS Project gravado no arquivo: TOTAL_FLOAT, limite 0 d)\",globalCriticalLeafUids:[],dr"
+ },
+ {
+  "name": "CR",
+  "type": "ArrayExpression",
+  "start": 2666017,
+  "end": 2673218,
+  "size": 7201,
+  "head": "[{tank:\"TQ-1222.36\",unit:\"ATI\",uid:1578,id:5,name:\"Início da Pré-Parada\",date:\"2025-10-30T07:00\",critical:!1,hold:!1,delivery:!1},{tank:\"TQ-1222.36\",unit:\"ATI\","
+ },
+ {
+  "name": "xR",
+  "type": "ArrayExpression",
+  "start": 2673222,
+  "end": 2677696,
+  "size": 4474,
+  "head": "[{tank:\"TQ-6313.004\",observacao:\"AJUSTE DO PLANEJAMENTO (Diogo Arthur — Planejamento): término 25/06/2027 no MPP → 30/04/2027 na apresentação. Correção informad"
+ },
+ {
+  "name": "UR",
+  "type": "ObjectExpression",
+  "start": 2679979,
+  "end": 2681785,
+  "size": 1806,
+  "head": "{opening:\"Abrir em tela cheia (F). A abertura avança sozinha; seta → pula para o final. Mensagem: um único cronograma integrado para ATI e TAG.\",safety:\"Começar"
+ },
+ {
+  "name": "A5",
+  "type": "ObjectExpression",
+  "start": 2822383,
+  "end": 2825079,
+  "size": 2696,
+  "head": "{aliceblue:15792383,antiquewhite:16444375,aqua:65535,aquamarine:8388564,azure:15794175,beige:16119260,bisque:16770244,black:0,blanchedalmond:16772045,blue:255,b"
+ },
+ {
+  "name": "Be",
+  "type": "ObjectExpression",
+  "start": 3013375,
+  "end": 3016548,
+  "size": 3173,
+  "head": "{alphahash_fragment:BE,alphahash_pars_fragment:zE,alphamap_fragment:jE,alphamap_pars_fragment:JE,alphatest_fragment:XE,alphatest_pars_fragment:WE,aomap_fragment"
+ },
+ {
+  "name": "ce",
+  "type": "ObjectExpression",
+  "start": 3016552,
+  "end": 3019407,
+  "size": 2855,
+  "head": "{common:{diffuse:{value:new Ye(16777215)},opacity:{value:1},map:{value:null},mapTransform:{value:new ze},alphaMap:{value:null},alphaMapTransform:{value:new ze},"
+ },
+ {
+  "name": "ga",
+  "type": "ObjectExpression",
+  "start": 3019411,
+  "end": 3022483,
+  "size": 3072,
+  "head": "{basic:{uniforms:sn([ce.common,ce.specularmap,ce.envmap,ce.aomap,ce.lightmap,ce.fog]),vertexShader:Be.meshbasic_vert,fragmentShader:Be.meshbasic_frag},lambert:{"
+ }
+]

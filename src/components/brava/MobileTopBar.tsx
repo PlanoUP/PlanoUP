@@ -11,6 +11,7 @@ const TANQUES_NAV_ITEMS = [
   { href: "/brava/mapa", label: "Mapa", matchExact: true },
   { href: "/brava/campo", label: "Campo", matchExact: true },
   { href: "/brava/consolidado", label: "Consolidado", matchExact: true },
+  { href: "/brava/relatorio-semanal", label: "Relatório Semanal", matchExact: true },
 ];
 
 const UNIDADES_NAV_ITEMS = [

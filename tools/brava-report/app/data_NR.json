@@ -1,0 +1,2843 @@
+[
+ {
+  "tag": "TQ-1222.36",
+  "id": "tq-1222-36",
+  "systemId": "TQ-1222-36",
+  "unit": "ATI",
+  "uid": 1,
+  "taskId": 3,
+  "wbs": "1",
+  "start": "2025-10-30T07:00",
+  "finish": "2027-04-26T08:30",
+  "duration": "13033,5 h",
+  "durationDays": 543.06,
+  "level": 3,
+  "spanDays": 543.1,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 1577,
+    "start": "2025-10-30T07:00",
+    "finish": "2025-11-12T09:30",
+    "duration": "13,1 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 1582,
+    "start": "2025-11-12T09:30",
+    "finish": "2027-04-14T08:30",
+    "duration": "517,96 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 1599,
+    "start": "2027-04-14T08:30",
+    "finish": "2027-04-26T08:30",
+    "duration": "12 dias"
+   }
+  ],
+  "parada": {
+   "start": "2025-11-12T09:30",
+   "finish": "2027-04-14T08:30"
+  },
+  "holdPoint": {
+   "uid": 1863,
+   "id": 73,
+   "date": "2026-11-17T16:30",
+   "critical": false,
+   "totalSlack": "140,85 dias"
+  },
+  "delivery": {
+   "uid": 753,
+   "id": 361,
+   "date": "2027-04-26T08:30",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-02-24T16:30",
+  "totalSlack": "2790,5 h",
+  "totalSlackDays": 116.27,
+  "critical": false,
+  "activityCount": 251,
+  "criticalCount": 0,
+  "milestoneCount": 12,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 1577,
+      "id": 4,
+      "name": "PRÉ-PARADA",
+      "start": "2025-10-30T07:00",
+      "finish": "2025-11-12T09:30",
+      "duration": "13,1 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2025-10-30T07:00",
+    "finish": "2025-11-12T09:30",
+    "activityCount": 13,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1584,
+      "id": 29,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2025-11-12T09:30",
+      "finish": "2025-12-15T15:30",
+      "duration": "33,25 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2025-11-12T09:30",
+    "finish": "2025-12-15T15:30",
+    "activityCount": 15,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1591,
+      "id": 50,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2025-12-15T15:30",
+      "finish": "2026-11-17T16:30",
+      "duration": "337,04 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2025-12-15T15:30",
+    "finish": "2026-11-17T16:30",
+    "activityCount": 15,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1863,
+      "id": 73,
+      "name": "HOLD POINT",
+      "start": "2026-11-17T16:30",
+      "finish": "2026-11-17T16:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-17T16:30",
+    "finish": "2026-11-17T16:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4412,
+      "id": 74,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2026-11-18T07:30",
+      "finish": "2027-03-30T09:30",
+      "duration": "132,08 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-18T07:30",
+    "finish": "2027-03-30T09:30",
+    "activityCount": 19,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1593,
+      "id": 102,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2026-08-24T07:30",
+      "finish": "2027-04-06T15:30",
+      "duration": "225,33 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-24T07:30",
+    "finish": "2027-04-06T15:30",
+    "activityCount": 98,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1930,
+      "id": 235,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2026-11-16T12:54",
+      "finish": "2026-11-25T07:54",
+      "duration": "8,79 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 182,
+      "id": 238,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2026-11-25T07:54",
+      "finish": "2026-12-07T15:54",
+      "duration": "12,33 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-16T12:54",
+    "finish": "2026-12-07T15:54",
+    "activityCount": 8,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1799,
+      "id": 247,
+      "name": "MECÂNICA",
+      "start": "2026-11-16T12:54",
+      "finish": "2026-11-25T14:54",
+      "duration": "9,08 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 1595,
+      "id": 259,
+      "name": "ELÉTRICA",
+      "start": "2026-11-25T14:54",
+      "finish": "2026-12-02T08:54",
+      "duration": "6,75 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 1815,
+      "id": 270,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2026-12-02T08:54",
+      "finish": "2026-12-09T13:54",
+      "duration": "7,21 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4380,
+      "id": 284,
+      "name": "AUTOMAÇÃO",
+      "start": "2026-12-09T13:54",
+      "finish": "2026-12-17T09:54",
+      "duration": "7,83 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 1596,
+      "id": 288,
+      "name": "CIVIL",
+      "start": "2026-12-17T09:54",
+      "finish": "2027-01-08T09:54",
+      "duration": "22 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-16T12:54",
+    "finish": "2027-01-08T09:54",
+    "activityCount": 40,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1879,
+      "id": 308,
+      "name": "MELHORIAS",
+      "start": "2027-01-08T09:54",
+      "finish": "2027-01-25T13:54",
+      "duration": "17,17 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-01-08T09:54",
+    "finish": "2027-01-25T13:54",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1597,
+      "id": 311,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-04-06T15:30",
+      "finish": "2027-04-14T08:30",
+      "duration": "7,71 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-06T15:30",
+    "finish": "2027-04-14T08:30",
+    "activityCount": 12,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 1598,
+      "id": 327,
+      "name": "Término da Parada",
+      "start": "2027-04-14T08:30",
+      "finish": "2027-04-14T08:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-14T08:30",
+    "finish": "2027-04-14T08:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 1599,
+      "id": 328,
+      "name": "PÓS-PARADA",
+      "start": "2027-04-14T08:30",
+      "finish": "2027-04-26T08:30",
+      "duration": "12 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-14T08:30",
+    "finish": "2027-04-26T08:30",
+    "activityCount": 28,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 753,
+      "id": 361,
+      "name": "Término da Pós-Parada",
+      "start": "2027-04-26T08:30",
+      "finish": "2027-04-26T08:30",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-26T08:30",
+    "finish": "2027-04-26T08:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  }
+ },
+ {
+  "tag": "TQ-1222.25",
+  "id": "tq-1222-25",
+  "systemId": "TQ-1222-25",
+  "unit": "ATI",
+  "uid": 2043,
+  "taskId": 362,
+  "wbs": "1",
+  "start": "2026-04-22T07:00",
+  "finish": "2027-08-02T15:30",
+  "duration": "467,35 dias",
+  "durationDays": 467.35,
+  "level": 3,
+  "spanDays": 467.4,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 2044,
+    "start": "2026-04-22T07:00",
+    "finish": "2026-04-27T08:30",
+    "duration": "5,06 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 2060,
+    "start": "2026-04-27T08:30",
+    "finish": "2027-07-23T15:30",
+    "duration": "452,29 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 2305,
+    "start": "2027-07-23T15:30",
+    "finish": "2027-08-02T15:30",
+    "duration": "10 dias"
+   }
+  ],
+  "parada": {
+   "start": "2026-04-27T08:30",
+   "finish": "2027-07-23T15:30"
+  },
+  "holdPoint": {
+   "uid": 2129,
+   "id": 445,
+   "date": "2027-03-25T10:30",
+   "critical": false,
+   "totalSlack": "20,98 dias"
+  },
+  "delivery": {
+   "uid": 2315,
+   "id": 637,
+   "date": "2027-08-02T15:30",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-04-07T16:30",
+  "totalSlack": "17,98 dias",
+  "totalSlackDays": 17.98,
+  "critical": false,
+  "activityCount": 178,
+  "criticalCount": 0,
+  "milestoneCount": 7,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 2044,
+      "id": 363,
+      "name": "PRÉ-PARADA",
+      "start": "2026-04-22T07:00",
+      "finish": "2026-04-27T08:30",
+      "duration": "5,06 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-04-22T07:00",
+    "finish": "2026-04-27T08:30",
+    "activityCount": 9,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2062,
+      "id": 381,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2026-04-27T08:30",
+      "finish": "2026-07-29T15:30",
+      "duration": "93,29 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-04-27T08:30",
+    "finish": "2026-07-29T15:30",
+    "activityCount": 13,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2086,
+      "id": 400,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2026-04-27T08:30",
+      "finish": "2027-03-25T10:30",
+      "duration": "332,08 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-04-27T08:30",
+    "finish": "2027-03-25T10:30",
+    "activityCount": 31,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2129,
+      "id": 445,
+      "name": "HOLD POINT",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-03-25T10:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-03-25T10:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2130,
+      "id": 446,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-07-23T15:30",
+      "duration": "120,21 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-07-23T15:30",
+    "activityCount": 33,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2179,
+      "id": 494,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-07-14T11:30",
+      "duration": "111,04 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-07-14T11:30",
+    "activityCount": 30,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2225,
+      "id": 542,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-03-31T10:30",
+      "duration": "6 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2232,
+      "id": 549,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-05-20T13:30",
+      "duration": "56,12 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-05-20T13:30",
+    "activityCount": 10,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2242,
+      "id": 559,
+      "name": "MECÂNICA",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-04-12T14:30",
+      "duration": "18,17 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2249,
+      "id": 566,
+      "name": "ELÉTRICA",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-04-12T14:30",
+      "duration": "18,17 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2261,
+      "id": 578,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-04-12T14:30",
+      "duration": "18,17 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4394,
+      "id": 585,
+      "name": "AUTOMAÇÃO",
+      "start": "2027-03-29T14:00",
+      "finish": "2027-04-06T10:00",
+      "duration": "7,83 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2268,
+      "id": 589,
+      "name": "CIVIL",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-04-16T14:30",
+      "duration": "22,17 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-04-16T14:30",
+    "activityCount": 31,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2287,
+      "id": 608,
+      "name": "MELHORIAS",
+      "start": "2027-03-25T10:30",
+      "finish": "2027-04-12T14:30",
+      "duration": "18,17 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-25T10:30",
+    "finish": "2027-04-12T14:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2290,
+      "id": 611,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-05-20T13:30",
+      "finish": "2027-06-03T13:30",
+      "duration": "14 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-05-20T13:30",
+    "finish": "2027-06-03T13:30",
+    "activityCount": 11,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2304,
+      "id": 626,
+      "name": "Término da Parada",
+      "start": "2027-07-23T15:30",
+      "finish": "2027-07-23T15:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-23T15:30",
+    "finish": "2027-07-23T15:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 2305,
+      "id": 627,
+      "name": "PÓS-PARADA",
+      "start": "2027-07-23T15:30",
+      "finish": "2027-08-02T15:30",
+      "duration": "10 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-23T15:30",
+    "finish": "2027-08-02T15:30",
+    "activityCount": 7,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 2315,
+      "id": 637,
+      "name": "Término da Pós-Parada",
+      "start": "2027-08-02T15:30",
+      "finish": "2027-08-02T15:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-08-02T15:30",
+    "finish": "2027-08-02T15:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  }
+ },
+ {
+  "tag": "TQ-1222.33",
+  "id": "tq-1222-33",
+  "systemId": "TQ-1222-33",
+  "unit": "ATI",
+  "uid": 2317,
+  "taskId": 638,
+  "wbs": "1",
+  "start": "2026-05-11T07:30",
+  "finish": "2027-08-09T13:00",
+  "duration": "455,23 dias",
+  "durationDays": 455.23,
+  "level": 3,
+  "spanDays": 455.2,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 2318,
+    "start": "2026-05-11T07:30",
+    "finish": "2026-05-21T15:30",
+    "duration": "10,33 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 2376,
+    "start": "2026-05-11T07:30",
+    "finish": "2027-08-03T16:00",
+    "duration": "449,35 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 2943,
+    "start": "2027-08-03T16:00",
+    "finish": "2027-08-09T13:00",
+    "duration": "5,88 dias"
+   }
+  ],
+  "parada": {
+   "start": "2026-05-21T15:30",
+   "finish": "2027-08-03T16:00"
+  },
+  "holdPoint": {
+   "uid": 2470,
+   "id": 772,
+   "date": "2026-09-29T09:30",
+   "critical": true,
+   "totalSlack": "-96,88 dias"
+  },
+  "delivery": {
+   "uid": 2953,
+   "id": 1231,
+   "date": "2027-08-09T13:00",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-04-05T08:42",
+  "totalSlack": "-103,79 dias",
+  "totalSlackDays": -103.79,
+  "critical": true,
+  "activityCount": 430,
+  "criticalCount": 101,
+  "milestoneCount": 9,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 2318,
+      "id": 639,
+      "name": "PRÉ-PARADA",
+      "start": "2026-05-11T07:30",
+      "finish": "2026-05-21T15:30",
+      "duration": "10,33 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2026-05-11T07:30",
+    "finish": "2026-05-21T15:30",
+    "activityCount": 39,
+    "criticalCount": 37,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-05-11T07:30",
+      "2026-05-14T16:30"
+     ],
+     [
+      "2026-05-15T07:30",
+      "2026-05-21T15:30"
+     ]
+    ]
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2378,
+      "id": 699,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2026-05-21T15:30",
+      "finish": "2026-07-10T13:30",
+      "duration": "49,92 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2026-05-21T15:30",
+    "finish": "2026-07-10T13:30",
+    "activityCount": 19,
+    "criticalCount": 19,
+    "criticality": "total",
+    "criticalIntervals": [
+     [
+      "2026-05-21T15:30",
+      "2026-05-22T15:30"
+     ],
+     [
+      "2026-05-25T07:30",
+      "2026-05-25T11:30"
+     ],
+     [
+      "2026-05-25T12:30",
+      "2026-05-25T16:30"
+     ],
+     [
+      "2026-05-26T07:30",
+      "2026-06-12T18:30"
+     ],
+     [
+      "2026-06-15T07:30",
+      "2026-06-19T11:30"
+     ],
+     [
+      "2026-06-19T12:30",
+      "2026-07-10T13:30"
+     ]
+    ]
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2403,
+      "id": 724,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2026-05-11T07:30",
+      "finish": "2026-09-29T09:30",
+      "duration": "141,08 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2026-05-11T07:30",
+    "finish": "2026-09-29T09:30",
+    "activityCount": 37,
+    "criticalCount": 20,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-07-10T13:30",
+      "2026-07-27T11:30"
+     ],
+     [
+      "2026-07-27T12:30",
+      "2026-07-29T11:30"
+     ],
+     [
+      "2026-07-29T12:30",
+      "2026-07-31T11:30"
+     ],
+     [
+      "2026-07-31T12:30",
+      "2026-08-27T16:30"
+     ],
+     [
+      "2026-08-28T07:30",
+      "2026-09-23T16:30"
+     ],
+     [
+      "2026-09-24T07:30",
+      "2026-09-24T16:30"
+     ],
+     [
+      "2026-09-25T07:30",
+      "2026-09-29T09:30"
+     ]
+    ]
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2470,
+      "id": 772,
+      "name": "HOLD POINT",
+      "start": "2026-09-29T09:30",
+      "finish": "2026-09-29T09:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": true
+     }
+    ],
+    "start": "2026-09-29T09:30",
+    "finish": "2026-09-29T09:30",
+    "activityCount": 1,
+    "criticalCount": 1,
+    "criticality": "total",
+    "criticalIntervals": [
+     [
+      "2026-09-29T09:30",
+      "2026-09-29T09:30"
+     ]
+    ]
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2471,
+      "id": 773,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2026-09-29T09:30",
+      "finish": "2027-05-10T08:30",
+      "duration": "222,96 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2026-09-29T09:30",
+    "finish": "2027-05-10T08:30",
+    "activityCount": 20,
+    "criticalCount": 9,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-09-29T09:30",
+      "2026-10-26T14:30"
+     ],
+     [
+      "2027-02-15T09:30",
+      "2027-03-12T13:30"
+     ],
+     [
+      "2027-04-13T08:30",
+      "2027-05-06T16:30"
+     ],
+     [
+      "2027-05-07T07:30",
+      "2027-05-10T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2519,
+      "id": 804,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2026-09-29T09:30",
+      "finish": "2027-06-16T09:30",
+      "duration": "260 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2026-09-29T09:30",
+    "finish": "2027-06-16T09:30",
+    "activityCount": 164,
+    "criticalCount": 15,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-10-02T09:30",
+      "2026-11-13T11:30"
+     ],
+     [
+      "2026-11-13T12:30",
+      "2026-12-17T11:30"
+     ],
+     [
+      "2026-12-17T12:30",
+      "2027-02-15T09:30"
+     ],
+     [
+      "2027-02-19T09:30",
+      "2027-04-05T16:30"
+     ],
+     [
+      "2027-04-06T07:30",
+      "2027-04-13T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2730,
+      "id": 1008,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2026-09-29T09:30",
+      "finish": "2026-10-21T13:30",
+      "duration": "22,17 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2756,
+      "id": 1034,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2026-10-21T13:30",
+      "finish": "2026-11-25T15:30",
+      "duration": "35,08 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-09-29T09:30",
+    "finish": "2026-11-25T15:30",
+    "activityCount": 20,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2762,
+      "id": 1040,
+      "name": "MECÂNICA",
+      "start": "2026-10-21T13:30",
+      "finish": "2026-11-06T15:30",
+      "duration": "16,08 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2765,
+      "id": 1043,
+      "name": "ELÉTRICA",
+      "start": "2026-11-09T07:30",
+      "finish": "2026-11-12T14:30",
+      "duration": "3,29 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2776,
+      "id": 1054,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2026-10-21T13:30",
+      "finish": "2026-10-29T14:30",
+      "duration": "8,04 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2784,
+      "id": 1062,
+      "name": "AUTOMAÇÃO",
+      "start": "2026-10-21T13:30",
+      "finish": "2026-11-06T15:30",
+      "duration": "16,08 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 2787,
+      "id": 1065,
+      "name": "CIVIL",
+      "start": "2026-10-21T13:30",
+      "finish": "2026-11-13T10:30",
+      "duration": "22,88 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-10-21T13:30",
+    "finish": "2026-11-13T10:30",
+    "activityCount": 21,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2799,
+      "id": 1077,
+      "name": "MELHORIAS",
+      "start": "2027-02-11T14:30",
+      "finish": "2027-07-21T09:00",
+      "duration": "159,77 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-11T14:30",
+    "finish": "2027-07-21T09:00",
+    "activityCount": 79,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2915,
+      "id": 1193,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-07-21T09:00",
+      "finish": "2027-08-03T16:00",
+      "duration": "13,29 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-21T09:00",
+    "finish": "2027-08-03T16:00",
+    "activityCount": 22,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2942,
+      "id": 1220,
+      "name": "Término da Parada",
+      "start": "2027-08-03T16:00",
+      "finish": "2027-08-03T16:00",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-08-03T16:00",
+    "finish": "2027-08-03T16:00",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 2943,
+      "id": 1221,
+      "name": "PÓS-PARADA",
+      "start": "2027-08-03T16:00",
+      "finish": "2027-08-09T13:00",
+      "duration": "5,88 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-08-03T16:00",
+    "finish": "2027-08-09T13:00",
+    "activityCount": 7,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 2953,
+      "id": 1231,
+      "name": "Término da Pós-Parada",
+      "start": "2027-08-09T13:00",
+      "finish": "2027-08-09T13:00",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-08-09T13:00",
+    "finish": "2027-08-09T13:00",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  }
+ },
+ {
+  "tag": "TQ-1222.35",
+  "id": "tq-1222-35",
+  "systemId": "TQ-1222-35",
+  "unit": "ATI",
+  "uid": 3421,
+  "taskId": 1232,
+  "wbs": "1.1.4",
+  "start": "2026-10-01T09:00",
+  "finish": "2027-07-28T14:52",
+  "duration": "300,24 dias",
+  "durationDays": 300.24,
+  "level": 3,
+  "spanDays": 300.2,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 3422,
+    "start": "2026-10-01T09:00",
+    "finish": "2026-10-07T10:00",
+    "duration": "6,04 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 3438,
+    "start": "2026-10-05T08:00",
+    "finish": "2027-07-14T10:22",
+    "duration": "282,1 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 3639,
+    "start": "2027-07-14T10:22",
+    "finish": "2027-07-28T14:52",
+    "duration": "14,19 dias"
+   }
+  ],
+  "parada": {
+   "start": "2026-10-05T08:00",
+   "finish": "2027-07-14T10:22"
+  },
+  "holdPoint": {
+   "uid": 3500,
+   "id": 1304,
+   "date": "2027-02-23T13:22",
+   "critical": false,
+   "totalSlack": "552,13 h"
+  },
+  "delivery": {
+   "uid": 3674,
+   "id": 1481,
+   "date": "2027-07-28T14:52",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-02-10T16:22",
+  "totalSlack": "23,01 dias",
+  "totalSlackDays": 23.01,
+  "critical": false,
+  "activityCount": 172,
+  "criticalCount": 0,
+  "milestoneCount": 7,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 3422,
+      "id": 1233,
+      "name": "PRÉ-PARADA",
+      "start": "2026-10-01T09:00",
+      "finish": "2026-10-07T10:00",
+      "duration": "6,04 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-10-01T09:00",
+    "finish": "2026-10-07T10:00",
+    "activityCount": 9,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3440,
+      "id": 1251,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2026-10-05T08:00",
+      "finish": "2026-11-19T15:22",
+      "duration": "45,31 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-10-05T08:00",
+    "finish": "2026-11-19T15:22",
+    "activityCount": 11,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3466,
+      "id": 1268,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2026-11-19T15:22",
+      "finish": "2027-02-23T13:22",
+      "duration": "95,92 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-19T15:22",
+    "finish": "2027-02-23T13:22",
+    "activityCount": 26,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3500,
+      "id": 1304,
+      "name": "HOLD POINT",
+      "start": "2027-02-23T13:22",
+      "finish": "2027-02-23T13:22",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-23T13:22",
+    "finish": "2027-02-23T13:22",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3501,
+      "id": 1305,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2026-12-02T16:22",
+      "finish": "2027-07-05T13:22",
+      "duration": "214,88 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-12-02T16:22",
+    "finish": "2027-07-05T13:22",
+    "activityCount": 21,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3528,
+      "id": 1337,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2027-05-17T14:22",
+      "finish": "2027-06-03T09:22",
+      "duration": "16,79 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-05-17T14:22",
+    "finish": "2027-06-03T09:22",
+    "activityCount": 8,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3539,
+      "id": 1348,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2027-06-03T09:22",
+      "finish": "2027-06-29T15:22",
+      "duration": "26,25 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3564,
+      "id": 1373,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2027-06-29T15:22",
+      "finish": "2027-07-06T16:22",
+      "duration": "7,04 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-06-03T09:22",
+    "finish": "2027-07-06T16:22",
+    "activityCount": 23,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3569,
+      "id": 1378,
+      "name": "MECÂNICA",
+      "start": "2027-05-20T14:22",
+      "finish": "2027-05-28T10:22",
+      "duration": "7,83 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3574,
+      "id": 1381,
+      "name": "ELÉTRICA",
+      "start": "2027-05-28T10:22",
+      "finish": "2027-06-09T13:22",
+      "duration": "12,12 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3600,
+      "id": 1405,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2027-06-09T13:22",
+      "finish": "2027-06-11T12:52",
+      "duration": "1,98 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4402,
+      "id": 1414,
+      "name": "AUTOMAÇÃO",
+      "start": "2027-06-11T12:52",
+      "finish": "2027-06-21T09:52",
+      "duration": "9,88 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3611,
+      "id": 1418,
+      "name": "CIVIL",
+      "start": "2027-06-21T09:52",
+      "finish": "2027-06-23T09:52",
+      "duration": "2 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-05-20T14:22",
+    "finish": "2027-06-23T09:52",
+    "activityCount": 29,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3619,
+      "id": 1426,
+      "name": "MELHORIAS",
+      "start": "2027-06-23T09:52",
+      "finish": "2027-06-30T15:52",
+      "duration": "7,25 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-06-23T09:52",
+    "finish": "2027-06-30T15:52",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3622,
+      "id": 1429,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-07-06T16:22",
+      "finish": "2027-07-14T10:22",
+      "duration": "7,75 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-06T16:22",
+    "finish": "2027-07-14T10:22",
+    "activityCount": 12,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3638,
+      "id": 1445,
+      "name": "Término da Parada",
+      "start": "2027-07-14T10:22",
+      "finish": "2027-07-14T10:22",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-14T10:22",
+    "finish": "2027-07-14T10:22",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 3639,
+      "id": 1446,
+      "name": "PÓS-PARADA",
+      "start": "2027-07-14T10:22",
+      "finish": "2027-07-28T14:52",
+      "duration": "14,19 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-14T10:22",
+    "finish": "2027-07-28T14:52",
+    "activityCount": 30,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 3674,
+      "id": 1481,
+      "name": "Término da Pós-Parada",
+      "start": "2027-07-28T14:52",
+      "finish": "2027-07-28T14:52",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-07-28T14:52",
+    "finish": "2027-07-28T14:52",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  }
+ },
+ {
+  "tag": "TQ-41004",
+  "id": "tq-41004",
+  "systemId": "TQ-41004",
+  "unit": "TAG",
+  "uid": 3675,
+  "taskId": 1483,
+  "wbs": "1.2.1",
+  "start": "2026-11-10T07:30",
+  "finish": "2027-08-20T15:00",
+  "duration": "283,31 dias",
+  "durationDays": 283.31,
+  "level": 3,
+  "spanDays": 283.3,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 3676,
+    "start": "2026-11-10T07:30",
+    "finish": "2026-11-16T08:30",
+    "duration": "6,04 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 3696,
+    "start": "2026-11-16T08:30",
+    "finish": "2027-08-04T08:30",
+    "duration": "261 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 4316,
+    "start": "2027-08-04T08:30",
+    "finish": "2027-08-20T15:00",
+    "duration": "16,27 dias"
+   }
+  ],
+  "parada": {
+   "start": "2026-11-16T08:30",
+   "finish": "2027-08-04T08:30"
+  },
+  "holdPoint": {
+   "uid": 3815,
+   "id": 1624,
+   "date": "2027-02-18T13:30",
+   "critical": false,
+   "totalSlack": "0,96 dias"
+  },
+  "delivery": {
+   "uid": 4355,
+   "id": 2143,
+   "date": "2027-08-20T15:00",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-07-28T08:00",
+  "totalSlack": "0 dias",
+  "totalSlackDays": 0,
+  "critical": true,
+  "activityCount": 522,
+  "criticalCount": 80,
+  "milestoneCount": 7,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 3676,
+      "id": 1484,
+      "name": "PRÉ-PARADA",
+      "start": "2026-11-10T07:30",
+      "finish": "2026-11-16T08:30",
+      "duration": "6,04 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-10T07:30",
+    "finish": "2026-11-16T08:30",
+    "activityCount": 15,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3698,
+      "id": 1511,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2026-11-16T08:30",
+      "finish": "2027-01-14T13:30",
+      "duration": "59,21 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-16T08:30",
+    "finish": "2027-01-14T13:30",
+    "activityCount": 34,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3742,
+      "id": 1551,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2027-01-12T09:30",
+      "finish": "2027-02-18T13:30",
+      "duration": "37,17 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-01-12T09:30",
+    "finish": "2027-02-18T13:30",
+    "activityCount": 55,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3815,
+      "id": 1624,
+      "name": "HOLD POINT",
+      "start": "2027-02-18T13:30",
+      "finish": "2027-02-18T13:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-18T13:30",
+    "finish": "2027-02-18T13:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4413,
+      "id": 1625,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2027-02-18T13:30",
+      "finish": "2027-07-06T09:30",
+      "duration": "137,83 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-18T13:30",
+    "finish": "2027-07-06T09:30",
+    "activityCount": 77,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3918,
+      "id": 1731,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2027-02-18T13:30",
+      "finish": "2027-04-06T10:30",
+      "duration": "46,88 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-18T13:30",
+    "finish": "2027-04-06T10:30",
+    "activityCount": 31,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3961,
+      "id": 1774,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2027-01-13T09:30",
+      "finish": "2027-01-19T10:00",
+      "duration": "6,02 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3980,
+      "id": 1793,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2027-01-13T09:30",
+      "finish": "2027-04-01T14:30",
+      "duration": "78,21 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-01-13T09:30",
+    "finish": "2027-04-01T14:30",
+    "activityCount": 19,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3984,
+      "id": 1797,
+      "name": "MECÂNICA",
+      "start": "2027-04-01T14:30",
+      "finish": "2027-06-14T16:30",
+      "duration": "74,08 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4035,
+      "id": 1845,
+      "name": "ELÉTRICA",
+      "start": "2027-06-15T07:30",
+      "finish": "2027-06-28T09:30",
+      "duration": "13,08 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4116,
+      "id": 1902,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2027-06-28T09:30",
+      "finish": "2027-07-05T10:30",
+      "duration": "7,04 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4406,
+      "id": 1939,
+      "name": "AUTOMAÇÃO",
+      "start": "2027-07-05T10:30",
+      "finish": "2027-07-12T16:30",
+      "duration": "7,25 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4155,
+      "id": 1943,
+      "name": "CIVIL",
+      "start": "2027-06-10T15:30",
+      "finish": "2027-07-28T11:30",
+      "duration": "47,83 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2027-04-01T14:30",
+    "finish": "2027-07-28T11:30",
+    "activityCount": 169,
+    "criticalCount": 35,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2027-07-05T07:30",
+      "2027-07-05T16:30"
+     ],
+     [
+      "2027-07-06T07:30",
+      "2027-07-06T16:30"
+     ],
+     [
+      "2027-07-07T07:30",
+      "2027-07-07T16:30"
+     ],
+     [
+      "2027-07-09T07:30",
+      "2027-07-13T16:30"
+     ],
+     [
+      "2027-07-14T07:30",
+      "2027-07-15T16:30"
+     ],
+     [
+      "2027-07-16T07:30",
+      "2027-07-16T11:30"
+     ],
+     [
+      "2027-07-16T12:30",
+      "2027-07-19T11:30"
+     ],
+     [
+      "2027-07-19T12:30",
+      "2027-07-21T11:30"
+     ],
+     [
+      "2027-07-21T12:30",
+      "2027-07-23T11:30"
+     ],
+     [
+      "2027-07-23T12:30",
+      "2027-07-27T11:30"
+     ],
+     [
+      "2027-07-27T12:30",
+      "2027-07-27T16:30"
+     ],
+     [
+      "2027-07-28T07:30",
+      "2027-07-28T11:30"
+     ]
+    ]
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4215,
+      "id": 2003,
+      "name": "MELHORIAS",
+      "start": "2027-02-18T13:30",
+      "finish": "2027-04-22T13:00",
+      "duration": "62,98 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-02-18T13:30",
+    "finish": "2027-04-22T13:00",
+    "activityCount": 68,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4293,
+      "id": 2081,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-07-28T12:30",
+      "finish": "2027-08-04T08:30",
+      "duration": "6,83 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2027-07-28T12:30",
+    "finish": "2027-08-04T08:30",
+    "activityCount": 18,
+    "criticalCount": 14,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2027-07-28T12:30",
+      "2027-07-30T11:30"
+     ],
+     [
+      "2027-07-30T12:30",
+      "2027-08-02T11:30"
+     ],
+     [
+      "2027-08-02T12:30",
+      "2027-08-04T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4315,
+      "id": 2103,
+      "name": "Término da Parada",
+      "start": "2027-08-04T08:30",
+      "finish": "2027-08-04T08:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": true
+     }
+    ],
+    "start": "2027-08-04T08:30",
+    "finish": "2027-08-04T08:30",
+    "activityCount": 1,
+    "criticalCount": 1,
+    "criticality": "total",
+    "criticalIntervals": [
+     [
+      "2027-08-04T08:30",
+      "2027-08-04T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 4316,
+      "id": 2104,
+      "name": "PÓS-PARADA",
+      "start": "2027-08-04T08:30",
+      "finish": "2027-08-20T15:00",
+      "duration": "16,27 dias",
+      "milestone": false,
+      "critical": true
+     }
+    ],
+    "start": "2027-08-04T08:30",
+    "finish": "2027-08-20T15:00",
+    "activityCount": 34,
+    "criticalCount": 30,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2027-08-04T08:30",
+      "2027-08-04T11:30"
+     ],
+     [
+      "2027-08-04T12:30",
+      "2027-08-05T11:30"
+     ],
+     [
+      "2027-08-05T12:30",
+      "2027-08-05T16:30"
+     ],
+     [
+      "2027-08-06T07:30",
+      "2027-08-06T11:30"
+     ],
+     [
+      "2027-08-06T12:30",
+      "2027-08-20T15:00"
+     ]
+    ]
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 4355,
+      "id": 2143,
+      "name": "Término da Pós-Parada",
+      "start": "2027-08-20T15:00",
+      "finish": "2027-08-20T15:00",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": true
+     }
+    ],
+    "start": "2027-08-20T15:00",
+    "finish": "2027-08-20T15:00",
+    "activityCount": 1,
+    "criticalCount": 1,
+    "criticality": "total",
+    "criticalIntervals": [
+     [
+      "2027-08-20T15:00",
+      "2027-08-20T15:00"
+     ]
+    ]
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  }
+ },
+ {
+  "tag": "TQ-6313.004",
+  "id": "tq-6313-004",
+  "systemId": "TQ-6313004",
+  "unit": "TAG",
+  "uid": 2954,
+  "taskId": 2144,
+  "wbs": "1",
+  "start": "2026-08-03T09:00",
+  "finish": "2027-04-30T09:30",
+  "duration": "270,02 dias",
+  "durationDays": 270.02,
+  "level": 3,
+  "spanDays": 270,
+  "phases": [
+   {
+    "name": "PRÉ-PARADA",
+    "uid": 2955,
+    "start": "2026-08-03T09:00",
+    "finish": "2026-09-16T15:00",
+    "duration": "44,25 dias"
+   },
+   {
+    "name": "PARADA",
+    "uid": 2982,
+    "start": "2026-08-05T08:00",
+    "finish": "2027-04-22T10:30",
+    "duration": "260,1 dias"
+   },
+   {
+    "name": "PÓS-PARADA",
+    "uid": 3387,
+    "start": "2027-04-22T10:30",
+    "finish": "2027-04-30T09:30",
+    "duration": "7,96 dias"
+   }
+  ],
+  "parada": {
+   "start": "2026-08-05T08:00",
+   "finish": "2027-04-22T10:30"
+  },
+  "holdPoint": {
+   "uid": 3062,
+   "id": 2254,
+   "date": "2026-11-30T08:30",
+   "critical": true,
+   "totalSlack": "0 dias"
+  },
+  "delivery": {
+   "uid": 3420,
+   "id": 2607,
+   "date": "2027-04-30T09:30",
+   "name": "Término da Pós-Parada"
+  },
+  "baselineFinish": "2027-03-29T15:30",
+  "totalSlack": "56,23 dias",
+  "totalSlackDays": 56.23,
+  "critical": false,
+  "activityCount": 348,
+  "criticalCount": 8,
+  "milestoneCount": 12,
+  "macro": [
+   {
+    "key": "pre",
+    "label": "Pré-parada",
+    "kind": "bar",
+    "group": "PRÉ-PARADA",
+    "segments": [
+     {
+      "uid": 2955,
+      "id": 2145,
+      "name": "PRÉ-PARADA",
+      "start": "2026-08-03T09:00",
+      "finish": "2026-09-16T15:00",
+      "duration": "44,25 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-03T09:00",
+    "finish": "2026-09-16T15:00",
+    "activityCount": 17,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "lib",
+    "label": "Liberação operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 2984,
+      "id": 2178,
+      "name": "LIBERAÇÃO OPERACIONAL",
+      "start": "2026-08-05T08:00",
+      "finish": "2026-08-21T13:30",
+      "duration": "16,23 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-05T08:00",
+    "finish": "2026-08-21T13:30",
+    "activityCount": 12,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "plano",
+    "label": "Plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3004,
+      "id": 2196,
+      "name": "PLANO DE INSPEÇÃO",
+      "start": "2026-08-21T13:30",
+      "finish": "2026-11-30T08:30",
+      "duration": "100,79 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-21T13:30",
+    "finish": "2026-11-30T08:30",
+    "activityCount": 45,
+    "criticalCount": 5,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-11-18T07:30",
+      "2026-11-23T16:30"
+     ],
+     [
+      "2026-11-24T07:30",
+      "2026-11-26T16:30"
+     ],
+     [
+      "2026-11-27T07:30",
+      "2026-11-30T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "hold",
+    "label": "Hold Point",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3062,
+      "id": 2254,
+      "name": "HOLD POINT",
+      "start": "2026-11-30T08:30",
+      "finish": "2026-11-30T08:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": true
+     }
+    ],
+    "start": "2026-11-30T08:30",
+    "finish": "2026-11-30T08:30",
+    "activityCount": 1,
+    "criticalCount": 1,
+    "criticality": "total",
+    "criticalIntervals": [
+     [
+      "2026-11-30T08:30",
+      "2026-11-30T08:30"
+     ]
+    ]
+   },
+   {
+    "key": "atend",
+    "label": "Atendimento ao plano de inspeção",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 4414,
+      "id": 2255,
+      "name": "ATENDIMENTO AO PLANO DE INSPEÇÃO",
+      "start": "2026-11-30T08:30",
+      "finish": "2027-03-30T17:30",
+      "duration": "120,38 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-30T08:30",
+    "finish": "2027-03-30T17:30",
+    "activityCount": 58,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "rri",
+    "label": "Recomendações (RRI)",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3134,
+      "id": 2330,
+      "name": "RECOMENDAÇÕES DE INSPEÇÃO (RRI)",
+      "start": "2026-08-05T14:00",
+      "finish": "2027-03-29T11:30",
+      "duration": "235,9 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-05T14:00",
+    "finish": "2027-03-29T11:30",
+    "activityCount": 131,
+    "criticalCount": 3,
+    "criticality": "parcial",
+    "criticalIntervals": [
+     [
+      "2026-09-30T13:54",
+      "2027-02-16T16:00"
+     ]
+    ]
+   },
+   {
+    "key": "back",
+    "label": "Backlog · válvulas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3296,
+      "id": 2491,
+      "name": "SERVIÇOS DE BACKLOG",
+      "start": "2026-12-06T23:00",
+      "finish": "2026-12-06T23:30",
+      "duration": "0,02 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3299,
+      "id": 2494,
+      "name": "MANUTENÇÃO DE VÁLVULAS",
+      "start": "2026-08-07T09:00",
+      "finish": "2026-11-18T16:30",
+      "duration": "103,31 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-08-07T09:00",
+    "finish": "2026-12-06T23:30",
+    "activityCount": 5,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "disc",
+    "label": "Demais disciplinas",
+    "kind": "multi",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3304,
+      "id": 2499,
+      "name": "MECÂNICA",
+      "start": "2026-11-30T08:30",
+      "finish": "2026-12-05T15:30",
+      "duration": "5,29 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3310,
+      "id": 2502,
+      "name": "ELÉTRICA",
+      "start": "2026-11-30T08:30",
+      "finish": "2026-12-05T15:30",
+      "duration": "5,29 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3326,
+      "id": 2509,
+      "name": "INSTRUMENTAÇÃO",
+      "start": "2026-11-30T08:30",
+      "finish": "2026-12-05T15:30",
+      "duration": "5,29 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 4398,
+      "id": 2515,
+      "name": "AUTOMAÇÃO",
+      "start": "2027-04-09T22:30",
+      "finish": "2027-04-15T05:30",
+      "duration": "5,29 dias",
+      "milestone": false,
+      "critical": false
+     },
+     {
+      "uid": 3332,
+      "id": 2519,
+      "name": "CIVIL",
+      "start": "2027-04-15T05:30",
+      "finish": "2027-04-22T10:30",
+      "duration": "7,21 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-30T08:30",
+    "finish": "2027-04-22T10:30",
+    "activityCount": 10,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "melh",
+    "label": "Melhorias",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3335,
+      "id": 2522,
+      "name": "MELHORIAS",
+      "start": "2026-11-30T08:30",
+      "finish": "2027-01-17T17:00",
+      "duration": "48,35 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2026-11-30T08:30",
+    "finish": "2027-01-17T17:00",
+    "activityCount": 21,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "ret",
+    "label": "Retorno operacional",
+    "kind": "bar",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3363,
+      "id": 2550,
+      "name": "RETORNO OPERACIONAL",
+      "start": "2027-03-30T17:30",
+      "finish": "2027-04-13T01:00",
+      "duration": "13,31 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-03-30T17:30",
+    "finish": "2027-04-13T01:00",
+    "activityCount": 19,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "endpar",
+    "label": "Término da parada",
+    "kind": "milestone",
+    "group": "PARADA",
+    "segments": [
+     {
+      "uid": 3386,
+      "id": 2573,
+      "name": "Término da Parada",
+      "start": "2027-04-22T10:30",
+      "finish": "2027-04-22T10:30",
+      "duration": "0 dias",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-22T10:30",
+    "finish": "2027-04-22T10:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "pos",
+    "label": "Pós-parada · comissionamento",
+    "kind": "bar",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 3387,
+      "id": 2574,
+      "name": "PÓS-PARADA",
+      "start": "2027-04-22T10:30",
+      "finish": "2027-04-30T09:30",
+      "duration": "7,96 dias",
+      "milestone": false,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-22T10:30",
+    "finish": "2027-04-30T09:30",
+    "activityCount": 28,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   },
+   {
+    "key": "entrega",
+    "label": "Entrega operacional",
+    "kind": "milestone",
+    "group": "PÓS-PARADA",
+    "segments": [
+     {
+      "uid": 3420,
+      "id": 2607,
+      "name": "Término da Pós-Parada",
+      "start": "2027-04-30T09:30",
+      "finish": "2027-04-30T09:30",
+      "duration": "0 h",
+      "milestone": true,
+      "critical": false
+     }
+    ],
+    "start": "2027-04-30T09:30",
+    "finish": "2027-04-30T09:30",
+    "activityCount": 1,
+    "criticalCount": 0,
+    "criticality": "nenhuma",
+    "criticalIntervals": []
+   }
+  ],
+  "fields": {
+   "empresaExecutante": null,
+   "faseAtual": null,
+   "status": null,
+   "previsto": null,
+   "realizado": null,
+   "orcamento": null,
+   "realizadoFinanceiro": null
+  },
+  "ajuste": {
+   "terminoMpp": "2027-06-25T09:30",
+   "entregaMpp": "2027-06-25T09:30",
+   "duracaoMpp": "326,02 dias",
+   "ancora": "2026-11-30T08:30",
+   "motivo": "Correção informada pelo planejamento; MPP será atualizado.",
+   "responsavel": "Diogo Arthur — Planejamento",
+   "fator": 0.7295
+  }
+ }
+]
