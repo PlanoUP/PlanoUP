@@ -26,7 +26,7 @@ const dr=(a,b,ms)=>ms||!b||ds(a)===ds(b)?ds(a):`${dm(a)} – ${ds(b)}`;
 async function photosOf(tag){const F={all:[]};const own=FOTO.rows.filter(r=>r.tag===tag);const emb=EMB.filter(e=>e.tag===tag);const embTs=new Set(emb.map(e=>e.ts));const out=[];
  for(const e of emb){const o=META[mkey(e.tag,e.ts)]||{};out.push({src:e.data,caption:o.caption??e.caption??"",act:o.act??e.act??"",date:o.date||e.date||"",ts:e.ts})}
  for(const r of own){if(embTs.has(r.ts))continue;let src=r.src;try{if(!/^data:/.test(src))src=await toDataURL(await (await fetch(src)).blob())}catch(e){continue}out.push({src,caption:r.caption,act:r.act||"",date:r.date,ts:r.ts})}
- return out.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.ts-a.ts)}
+ const has=p=>(p.act||p.caption)?1:0;return out.sort((a,b)=>has(b)-has(a)||(b.date||"").localeCompare(a.date||"")||b.ts-a.ts)}
 function photoBox(k,p,x,y,w,h,id,big){const capH=big?86:74;k.rc(x,y,w,h,C.g50,{rx:14,stroke:C.g200});
  if(!p){k.tx(x+w/2,y+h/2,"Sem foto",{fs:16,fw:700,fill:C.g300,anchor:"middle"});return}
  k.img(p.src,x+8,y+8,w-16,h-16-capH,id,10);
