@@ -74,21 +74,23 @@ function totals(){return{prev:wavg(kt,"previsto","baselineWork"),real:rsum(kt)}}
 const C={navy:"#1A0572",lime:"#D2F51E",beige:"#F6F1E6",g50:"#F8F8F6",g100:"#EFEEEA",g200:"#E2E0DA",g300:"#C9C6BE",g400:"#A19D93",g500:"#77736A",g600:"#57534B",crit:"#D92D20",pre:"#A7A2CC",ink:"#1B1712",ok:"#0F7B4B"};
 const SANS="Manrope, 'Segoe UI', Arial, sans-serif",MONO="'JetBrains Mono', Consolas, monospace";
 /* ---------- observações editáveis (salvas no navegador, por data de status) ---------- */
-const OBK="bte-obs-v2-"+String(vt.statusDate).slice(0,10);
+const OBK="bte-obs-v3-"+String(vt.statusDate).slice(0,10);
 const sitOf=(f,bf)=>{const v=dd(f,bf);if(v==null)return{k:"na",v,l:"SEM LB",c:C.g500,bg:C.g100};if(v>0)return{k:"late",v,l:`ATRASADO +${v} d`,c:C.crit,bg:"#FDECEA"};if(v<0)return{k:"ahead",v,l:`ADIANTADO ${-v} d`,c:C.ok,bg:"#E3F3EA"};return{k:"ok",v,l:"NO PRAZO",c:C.navy,bg:"#ECEAF6"}};
-const hpTxt=t=>t.holdPoint&&T(t.holdPoint.date)>=T(vt.statusDate)?`Hold Point ${ds(t.holdPoint.date)}${t.holdPoint.critical?" (caminho crítico)":""}`:"";
+const hpTxt=t=>t.holdPoint&&T(t.holdPoint.date)>=T(vt.statusDate)?`Hold Point ${ds(t.holdPoint.date)}${t.holdPoint.critical?" (crítico)":""}`:"";
 function avVerdict(p){if(!p||p.realizado==null||p.previsto==null)return null;const d=p.realizado-p.previsto;return d<=-3?{k:"below",l:"abaixo do previsto",c:C.crit}:d>=3?{k:"above",l:"acima do previsto",c:C.ok}:{k:"inline",l:"em linha com o previsto",c:C.g600}}
-function autoObs(t){const f=t.fields||{},a=[];
- if(f.faseAtual){const ph=f.faseAtual.split(" · ").map(x=>x.replace(/ \(\+\d+\)$/,"")),extra=ph.length-1+((f.faseAtual.match(/\(\+(\d+)\)/)||[0,0])[1]|0);a.push(`Fase atual: ${ph[0]}${extra>0?` e mais ${extra} frente${extra>1?"s":""}`:""}.`)}
- const hp=hpTxt(t);a.push(hp?`Próximo marco: ${hp}.`:`Próximo marco: entrega em ${ds(t.delivery&&t.delivery.date||t.finish)}.`);
- return a.join("\n")}
-function autoGeneral(){const S=kt.map(t=>({t,s:sitOf(t.finish,t.baselineFinish)})),late=S.filter(x=>x.s.k==="late"),ahead=S.filter(x=>x.s.k==="ahead"),ok=S.filter(x=>x.s.k==="ok"),TT=totals(),a=[];
- a.push(`Prazo: ${late.length?`${late.length} tanque${late.length>1?"s":""} com término após a linha de base — ${late.map(x=>`${x.t.tag} (+${x.s.v} d)`).join(", ")}`:"nenhum tanque com término após a linha de base"}; ${ahead.length} adiantado${ahead.length===1?"":"s"} e ${ok.length} no prazo.`);
- const below=kt.filter(t=>{const v=avVerdict(t.progress);return v&&v.k==="below"}).sort((x,y)=>(x.progress.realizado-x.progress.previsto)-(y.progress.realizado-y.progress.previsto));
- a.push(`Avanço: carteira com ${pc(TT.real)} realizado para ${pc(TT.prev)} previsto${below.length?`; abaixo do previsto: ${below.map(t=>`${t.tag} (${pc(t.progress.realizado)} × ${pc(t.progress.previsto)})`).join(", ")}`:""}.`);
- const st=T(vt.statusDate),hz=st+30*864e5,mk=kt.filter(t=>t.holdPoint&&T(t.holdPoint.date)>=st&&T(t.holdPoint.date)<=hz).sort((x,y)=>T(x.holdPoint.date)-T(y.holdPoint.date));
- if(mk.length)a.push(`Próximos 30 dias: ${mk.map(t=>`Hold Point ${t.tag} em ${ds(t.holdPoint.date)}${t.holdPoint.critical?" (caminho crítico)":""}`).join("; ")}.`);
- return a.join("\n")}
+const CONTRATADA="Norteng";
+function nextMk(t){const hp=hpTxt(t);return hp?`Próximo marco: ${hp}.`:`Próximo marco: entrega em ${ds(t.delivery&&t.delivery.date||t.finish)}.`}
+function autoObs(t){const s=sitOf(t.finish,t.baselineFinish),v=avVerdict(t.progress),d=s.v==null?null:Math.abs(s.v);
+ if(s.k==="late")return `Término ${d} d após a LB. Plano de ação com a ${CONTRATADA}: concentrar o efetivo neste tanque para recuperar o prazo. ${nextMk(t)}`;
+ const pz=s.k==="ahead"?`${d} d adiantado`:"no prazo";
+ if(v&&v.k==="below")return `Percentual abaixo do previsto, mas ${pz}: críticas antecipadas, atividades de menor impacto em aberto. ${nextMk(t)}`;
+ if(v&&v.k==="above")return `Avanço acima do previsto e ${pz} em relação à LB. ${nextMk(t)}`;
+ return `Avanço em linha com o previsto e ${pz} em relação à LB. ${nextMk(t)}`}
+function autoGeneral(){const S=kt.map(t=>({t,s:sitOf(t.finish,t.baselineFinish)})),late=S.filter(x=>x.s.k==="late"),okn=S.length-late.length,TT=totals();
+ let txt=`A carteira está com ${pc(TT.real)} realizado para ${pc(TT.prev)} previsto, mas ${okn} dos ${kt.length} tanques estão no prazo ou adiantados em relação à linha de base. `+
+  `A diferença nos percentuais não representa atraso: a execução foi priorizada pelas atividades críticas, que definem o prazo e foram antecipadas, enquanto atividades de menor impacto no cronograma ficaram em aberto e ainda não foram realizadas conforme o previsto. Por isso o percentual medido fica abaixo do previsto, sem afetar a data de término.`;
+ if(late.length)txt+=` Para ${late.length>1?"os tanques":"o tanque"} com término após a linha de base (${late.map(x=>`${x.t.tag}, +${x.s.v} d`).join("; ")}), será definido em conjunto com a ${CONTRATADA} um plano de ação, concentrando o efetivo ${late.length>1?"nesses tanques":"nesse tanque"} para recuperar o prazo.`;
+ return txt}
 function obsDefault(){const d={general:autoGeneral(),tanks:{}};for(const t of kt)d.tanks[t.tag]=autoObs(t);return d}
 function obsLoad(){const d=obsDefault();let s=null;try{s=JSON.parse(localStorage.getItem(OBK)||"null")}catch(e){}
  if(s&&typeof s==="object"){if(typeof s.general==="string")d.general=s.general;for(const k in(s.tanks||{}))if(k in d.tanks&&typeof s.tanks[k]==="string")d.tanks[k]=s.tanks[k]}return d}
@@ -125,7 +127,7 @@ function sheet(opt={}){
  // ---------- tabela ----------
  const ty=236,hh=52,gh=58;
  const cols={tag:{x:M,w:214},av:{x:M+214,w:268},ia:{x:M+482,w:122},ta:{x:M+604,w:122},il:{x:M+726,w:122},tlb:{x:M+848,w:122},sit:{x:M+970,w:176},obs:{x:M+1146,w:W-2*M-1146}};
- const nGen=Math.max(2,(OB.general||"").split(/\n/).filter(x=>x.trim()).length),obH=Math.min(190,70+nGen*24);
+ const bw1=(W-2*M)*0.7,genItems=(OB.general||"").split(/\n/).map(x=>x.trim()).filter(Boolean),genOne=genItems.length===1,genL=genItems.reduce((a,it)=>a+wrap(it,bw1-(genOne?52:70),15,6).length,0),obH=Math.min(214,62+Math.max(2,genL)*22);
  const rh=Math.floor((H-58-obH-20-ty-hh-G.length*gh)/kt.length),bodyH=G.length*gh+kt.length*rh;
  rc(M,ty,W-2*M,hh,C.navy,{rx:10});
  const hd=(c,a,b,al)=>{const k=cols[c],x=al==="l"?k.x+16:k.x+k.w/2;tx(x,ty+22,a,{fs:14.5,fw:800,fill:"#fff",anchor:al==="l"?void 0:"middle"});if(b)tx(x,ty+40,b,{fs:12.5,fw:600,fill:"#D9D5F0",anchor:al==="l"?void 0:"middle"})};
@@ -159,9 +161,9 @@ function sheet(opt={}){
    {const s=sitOf(t.finish,t.baselineFinish),k=cols.sit,w=k.w-22,cx=k.x+k.w/2;rc(cx-w/2,cy-17,w,34,s.bg,{rx:17});tx(cx,cy+6,s.l,{fs:14.5,fw:800,fill:s.c,anchor:"middle",ls:0.3})}
    // observações em tópicos
    {const k=cols.obs,fs=14,lh=18,maxL=Math.max(2,Math.floor((rh-14)/lh)),items=String(OB.tanks[t.tag]||"").split(/\n/).map(x=>x.trim()).filter(Boolean),L=[];
-    for(const it of items){wrap(it,k.w-46,fs,maxL).forEach((s_,j)=>L.push({s:s_,b:j===0}));if(L.length>=maxL)break}
+    for(const it of items){wrap(it,k.w-(items.length===1?32:46),fs,maxL).forEach((s_,j)=>L.push({s:s_,b:j===0}));if(L.length>=maxL)break}
     if(L.length>maxL){L.length=maxL;L[maxL-1].s=L[maxL-1].s.replace(/\s*\S{0,3}$/,"")+" …"}
-    const y0=cy-(L.length-1)*lh/2+5;L.forEach((l,j)=>{if(l.b)o.push(`<circle cx="${k.x+20}" cy="${y0+j*lh-5}" r="3" fill="${C.navy}"/>`);l.b?rich(k.x+30,y0+j*lh,l.s,fs):tx(k.x+30,y0+j*lh,l.s,{fs,fw:600,fill:C.ink})});
+    const one=items.length===1,ox=one?k.x+16:k.x+30,y0=cy-(L.length-1)*lh/2+5;L.forEach((l,j)=>{if(l.b&&!one)o.push(`<circle cx="${k.x+20}" cy="${y0+j*lh-5}" r="3" fill="${C.navy}"/>`);l.b?rich(ox,y0+j*lh,l.s,fs):tx(ox,y0+j*lh,l.s,{fs,fw:600,fill:C.ink})});
     if(!L.length)tx(k.x+16,cy+5,"—",{fs:14,fw:600,fill:C.g300})}
    y+=rh})});
  o.push(`<rect x="${M}" y="${ty}" width="${W-2*M}" height="${hh+bodyH}" rx="10" fill="none" stroke="${C.g300}"/>`);
@@ -170,10 +172,10 @@ function sheet(opt={}){
   for(const [a,b] of rowsY)["av","ia","ta","il","tlb","sit","obs"].forEach(k=>ln(cols[k].x,a,cols[k].x,b,C.g300,{sw:k==="il"?1.8:1}));
   ["av","ia","ta","il","tlb","sit","obs"].forEach(k=>ln(cols[k].x,ty+8,cols[k].x,ty+hh-8,"rgba(255,255,255,.28)",{sw:1}))}
  // ---------- observações gerais + como ler ----------
- const by=ty+hh+bodyH+20,bh=obH,bw1=(W-2*M)*0.7;
- rc(M,by,bw1,bh,C.g50,{rx:12,stroke:C.g200});rc(M,by,6,bh,C.lime);tx(M+24,by+30,"OBSERVAÇÕES GERAIS",{fs:13.5,fw:800,fill:C.navy,ls:1.6});
- {const items=(OB.general||"").split(/\n/).map(x=>x.trim()).filter(Boolean),fs=15,lh=22,maxL=Math.floor((bh-46)/lh);let j=0;
-  for(const it of items){for(const [q,s_] of wrap(it,bw1-70,fs,3).entries()){if(j>=maxL)break;const yy=by+58+j*lh;if(q===0){o.push(`<circle cx="${M+30}" cy="${yy-5}" r="3.5" fill="${C.navy}"/>`);rich(M+42,yy,s_,fs)}else tx(M+42,yy,s_,{fs,fw:600,fill:C.ink});j++}}
+ const by=ty+hh+bodyH+20,bh=obH;
+ rc(M,by,bw1,bh,C.g50,{rx:12,stroke:C.g200});rc(M,by,6,bh,C.lime);tx(M+24,by+30,"OBSERVAÇÕES GERAIS · COMENTÁRIO DA EQUIPE DE PLANEJAMENTO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});
+ {const items=genItems,fs=15,lh=22,maxL=Math.floor((bh-46)/lh),gx=genOne?M+24:M+42;let j=0;
+  for(const it of items){for(const [q,s_] of wrap(it,bw1-(genOne?52:70),fs,6).entries()){if(j>=maxL)break;const yy=by+58+j*lh;if(q===0&&!genOne)o.push(`<circle cx="${M+30}" cy="${yy-5}" r="3.5" fill="${C.navy}"/>`);(q===0&&!genOne)?rich(gx,yy,s_,fs):tx(gx,yy,s_,{fs,fw:600,fill:C.ink});j++}}
   if(!items.length)tx(M+24,by+58,"—",{fs:14,fw:600,fill:C.g300})}
  const x2=M+bw1+16,bw2=W-M-x2;rc(x2,by,bw2,bh,"#fff",{rx:12,stroke:C.g200});tx(x2+20,by+30,"COMO LER",{fs:13,fw:800,fill:C.g500,ls:1.6});
  ["Previsto: Boletim 01 – Curva S de cada tanque na semana do status.","Realizado: % do trabalho concluído no MS Project.","Barra = realizado · traço = previsto.","Status: término agendado − término da LB (dias corridos).","Totais ponderados pelo trabalho (h) de cada tanque."].slice(0,Math.floor((bh-40)/20)).forEach((s,j)=>tx(x2+20,by+56+j*20,"• "+s,{fs:12.5,fw:600,fill:C.g600}));
