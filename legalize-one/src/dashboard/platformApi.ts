@@ -1,5 +1,6 @@
 import { requireSupabase } from '@/lib/supabase'
 import { PanelError } from './propertiesApi'
+import { exclusiveSite } from './publicLinks'
 
 /** Painel da plataforma: imobiliárias clientes (RPCs `platform_*`, só admin da plataforma). */
 
@@ -22,6 +23,8 @@ export interface PlatformTenant {
   kind?: 'agency' | 'solo'
   /** Endereço da página do corretor (`/corretor/<profileSlug>`), só em contas de corretor (migration 0020). */
   profileSlug?: string | null
+  /** Site exclusivo do corretor (campo "Site" em Meu site), quando preenchido. */
+  site?: string | null
   /** Assinatura (migration 0018). */
   subscription?: {
     status: SubscriptionStatus
@@ -68,7 +71,17 @@ export async function listTenants(): Promise<PlatformTenant[]> {
   const supabase = await requireSupabase()
   const { data, error } = await supabase.rpc('platform_list_tenants')
   if (error) fail(error)
-  return (data ?? []) as PlatformTenant[]
+  const tenants = (data ?? []) as PlatformTenant[]
+  const solo = tenants.filter((t) => t.kind === 'solo').map((t) => t.id)
+  if (!solo.length) return tenants
+  // Site exclusivo do corretor; se a leitura falhar, o "Ver site" segue com a página /corretor/.
+  const { data: brokers } = await supabase.from('brokers').select('tenant_id, social_links').in('tenant_id', solo)
+  const sites = new Map<string, string>()
+  for (const b of brokers ?? []) {
+    const site = exclusiveSite((b.social_links as { site?: unknown } | null)?.site)
+    if (site && !sites.has(b.tenant_id as string)) sites.set(b.tenant_id as string, site)
+  }
+  return tenants.map((t) => (sites.has(t.id) ? { ...t, site: sites.get(t.id) } : t))
 }
 
 export async function listPlans(): Promise<PlanOption[]> {
@@ -119,14 +132,15 @@ export function suggestSlug(name: string): string {
     .replace(/-+$/, '')
 }
 
-type SiteTarget = Pick<PlatformTenant, 'slug' | 'domains'> & Partial<Pick<PlatformTenant, 'kind' | 'profileSlug'>>
+type SiteTarget = Pick<PlatformTenant, 'slug' | 'domains'> & Partial<Pick<PlatformTenant, 'kind' | 'profileSlug' | 'site'>>
 
 /**
- * Site da conta: domínio próprio; sem domínio, conta de corretor abre a página `/corretor/<endereço>`
+ * Site da conta: domínio próprio; senão o site exclusivo do corretor; senão a página `/corretor/<endereço>`
  * e imobiliária abre a pré-visualização `?previa=` (que só existe para imobiliária).
  */
 export function siteUrl(tenant: SiteTarget, origin = window.location.origin): string {
   if (tenant.domains[0]) return `https://${tenant.domains[0]}`
+  if (tenant.kind === 'solo' && tenant.site) return tenant.site
   if (tenant.kind === 'solo') return `${origin}/corretor/${tenant.profileSlug || tenant.slug}`
   return `${origin}/?previa=${tenant.slug}`
 }

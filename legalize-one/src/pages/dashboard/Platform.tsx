@@ -309,7 +309,9 @@ function TenantCard({
             Domínios
           </p>
           <p className="mt-1 text-[13.5px] break-all text-slate">
-            {tenant.domains.length ? tenant.domains.join(', ') : tenant.kind === 'solo'
+            {tenant.domains.length ? tenant.domains.join(', ') : tenant.kind === 'solo' && tenant.site
+                ? `Nenhum: "Ver site" abre o site exclusivo ${tenant.site}.`
+                : tenant.kind === 'solo'
                 ? `Nenhum: a página do corretor abre em ${siteUrl(tenant)}.`
                 : `Nenhum: o site abre pela pré-visualização (${siteUrl(tenant)}).`}
           </p>
