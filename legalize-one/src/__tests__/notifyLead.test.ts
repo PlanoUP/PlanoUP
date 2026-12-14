@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildLeadEmail, deliveryTargets, recipients, shouldNotify, type LeadForNotice } from '../../supabase/functions/notify-lead/core'
+import { buildLeadEmail, panelOrigin, recipients, senderAddress, shouldNotify, type LeadForNotice } from '../../supabase/functions/notify-lead/core'
 
 const now = new Date('2026-10-05T12:00:00Z')
 const lead = (over: Partial<LeadForNotice> = {}): LeadForNotice => ({
@@ -40,15 +40,27 @@ describe('aviso de contato novo (notify-lead)', () => {
   })
 })
 
-describe('destinatários conforme o remetente', () => {
-  const to = ['dono@hotmail.com', 'corretor@x.com']
-  it('com domínio próprio, envia para todos', () => {
-    expect(deliveryTargets(to, { from: 'Impulsigo <avisos@impulsigo.com.br>', testTo: 'eu@gmail.com' })).toEqual(to)
+describe('remetente do domínio próprio', () => {
+  it('aceita nome e endereço de um domínio próprio', () => {
+    expect(senderAddress(' Impulsigo <avisos@impulsigo.com.br> ')).toBe('Impulsigo <avisos@impulsigo.com.br>')
+    expect(senderAddress('avisos@impulsigo.com.br')).toBe('avisos@impulsigo.com.br')
   })
-  it('no remetente de teste, envia só para o e-mail da conta do Resend', () => {
-    expect(deliveryTargets(to, { from: null, testTo: ' Eu@Gmail.com ' })).toEqual(['eu@gmail.com'])
+  it('recusa o remetente de teste do Resend e valores vazios ou malformados', () => {
+    expect(senderAddress('Impulsigo <onboarding@resend.dev>')).toBeNull()
+    expect(senderAddress('onboarding@resend.dev')).toBeNull()
+    expect(senderAddress('')).toBeNull()
+    expect(senderAddress(null)).toBeNull()
+    expect(senderAddress('Impulsigo')).toBeNull()
   })
-  it('sem e-mail de teste, mantém os destinatários', () => {
-    expect(deliveryTargets(to, { from: null, testTo: null })).toEqual(to)
+})
+
+describe('link do painel no e-mail', () => {
+  it('usa o domínio do cliente quando existe', () => {
+    expect(panelOrigin('www.corretor.com.br', 'https://impulsigo.com.br')).toBe('https://www.corretor.com.br')
+  })
+  it('sem domínio do cliente, usa PANEL_URL ou o endereço da Impulsigo', () => {
+    expect(panelOrigin(null, 'https://impulsigo.com.br/')).toBe('https://impulsigo.com.br')
+    expect(panelOrigin(null, 'http://inseguro.com')).toBe('https://impulsigo.vercel.app')
+    expect(panelOrigin(null, null)).toBe('https://impulsigo.vercel.app')
   })
 })

@@ -28,14 +28,23 @@ export function recipients(emails: (string | null | undefined)[]): string[] {
 }
 
 /**
- * Para quem enviar de fato. Com remetente próprio (RESEND_FROM, domínio verificado): todos os destinatários.
- * Sem ele, o Resend usa o remetente de teste (onboarding@resend.dev), que só entrega para o e-mail da conta
- * do Resend: nesse caso os avisos vão só para RESEND_TEST_TO (quando definido e válido).
+ * Remetente do aviso (segredo RESEND_FROM), no formato `Nome <avisos@seudominio.com.br>` ou só o endereço.
+ * Precisa ser de um domínio verificado no Resend: o remetente de teste (resend.dev) não é aceito, porque só
+ * entrega para o dono da conta do Resend. Sem remetente válido, nada é enviado.
  */
-export function deliveryTargets(to: string[], opts: { from?: string | null; testTo?: string | null }): string[] {
-  if (opts.from?.trim()) return to
-  const test = recipients([opts.testTo])
-  return test.length ? test : to
+export function senderAddress(from: string | null | undefined): string | null {
+  const value = (from ?? '').trim()
+  const match = /^(?:[^<>]{1,80}<([^<>\s]+@[^<>\s]+\.[^<>\s]+)>|([^<>\s]+@[^<>\s]+\.[^<>\s]+))$/.exec(value)
+  const address = (match?.[1] ?? match?.[2] ?? '').toLowerCase()
+  if (!address || address.endsWith('@resend.dev')) return null
+  return value
+}
+
+/** Endereço do painel no link do e-mail: domínio do cliente, senão PANEL_URL, senão o endereço da Impulsigo. */
+export function panelOrigin(hostname: string | null | undefined, panelUrl: string | null | undefined): string {
+  if (hostname?.trim()) return `https://${hostname.trim()}`
+  const fallback = (panelUrl ?? '').trim().replace(/\/+$/, '')
+  return /^https:\/\/[^/\s]+$/.test(fallback) ? fallback : 'https://impulsigo.vercel.app'
 }
 
 const CHANNELS: Record<string, string> = {
