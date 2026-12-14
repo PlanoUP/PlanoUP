@@ -17,6 +17,28 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.com.br"
+        }
+      ],
+      "destination": "/inicio",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.impulsigo.com.br"
+        }
+      ],
+      "destination": "/inicio",
+      "permanent": false
+    },
+    {
       "source": "/impulsigo",
       "destination": "/impulsigo/",
       "permanent": false
@@ -37,6 +59,26 @@
         {
           "type": "host",
           "value": "impulsigo.vercel.app"
+        }
+      ],
+      "destination": "/impulsigo/imobiliarias.html"
+    },
+    {
+      "source": "/imobiliarias",
+      "has": [
+        {
+          "type": "host",
+          "value": "impulsigo.com.br"
+        }
+      ],
+      "destination": "/impulsigo/imobiliarias.html"
+    },
+    {
+      "source": "/imobiliarias",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.impulsigo.com.br"
         }
       ],
       "destination": "/impulsigo/imobiliarias.html"

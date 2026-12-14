@@ -3,11 +3,14 @@ import { useEffect } from 'react'
 /** Endereço próprio da Impulsigo: login e painel usam a marca da plataforma, não a da imobiliária padrão. */
 export const IMPULSIGO_HOST = 'impulsigo.vercel.app'
 
+/** Todos os endereços da Impulsigo: o atual e o domínio próprio (impulsigo.com.br), já reconhecido antes de ir ao ar. */
+export const IMPULSIGO_HOSTS: ReadonlyArray<string> = [IMPULSIGO_HOST, 'impulsigo.com.br', 'www.impulsigo.com.br']
+
 /** Ícone da aba igual ao símbolo do ImpulsigoLogo (quadrado azul com as setas). */
 export const IMPULSIGO_FAVICON = '/impulsigo/favicon.svg'
 
 export function isImpulsigoHost(hostname: string = typeof window !== 'undefined' ? window.location.hostname : ''): boolean {
-  return hostname === IMPULSIGO_HOST
+  return IMPULSIGO_HOSTS.includes(hostname.toLowerCase())
 }
 
 /** Troca o ícone da aba. */

@@ -1,4 +1,6 @@
-/** Página das imobiliárias (HTML estático): `/imobiliarias` em impulsigo.vercel.app, `/impulsigo/imobiliarias` nos outros endereços. */
+import { isImpulsigoHost } from '@/tenant/platformBrand'
+
+/** Página das imobiliárias (HTML estático): `/imobiliarias` nos endereços da Impulsigo, `/impulsigo/imobiliarias` nos outros. */
 export function imobiliariasHref(): string {
-  return typeof window !== 'undefined' && window.location.hostname === 'impulsigo.vercel.app' ? '/imobiliarias' : '/impulsigo/imobiliarias'
+  return typeof window !== 'undefined' && isImpulsigoHost() ? '/imobiliarias' : '/impulsigo/imobiliarias'
 }
