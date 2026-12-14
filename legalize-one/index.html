@@ -5,7 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       // No endereço da Impulsigo a aba já abre com o ícone da plataforma (sem piscar o da Legalize).
-      if (location.hostname === 'impulsigo.vercel.app') document.querySelector('link[rel="icon"]').href = '/impulsigo/favicon.svg'
+      // O título também: páginas que não definem o próprio (ex.: "perfil não encontrado") não mostram "Legalize One".
+      if (location.hostname === 'impulsigo.vercel.app') {
+        document.querySelector('link[rel="icon"]').href = '/impulsigo/favicon.svg'
+        document.title = 'Impulsigo'
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#071B2E" />
