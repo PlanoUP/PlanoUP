@@ -8,7 +8,7 @@ export const SITE = {
   brokerSlug: 'legalize-solucoes-imobiliaria',
   brand: 'Legalize',
   legalName: 'Legalize Soluções Imobiliárias',
-  ceoName: 'Gleudson',
+  ceoName: 'Gleudson Vasconcelos',
   ceoRole: 'CEO e fundador da Legalize',
   yearsInMarket: 10,
   dreamsDelivered: 300,

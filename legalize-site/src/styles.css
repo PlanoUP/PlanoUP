@@ -6,8 +6,9 @@
   --paper: #fff;
   --mist: #eef0ec;
   --line: #d9dcd6;
-  --pen: #2340c8;
-  --pen-soft: #e7ebfb;
+  /* Azul-marinho escuro: só links, foco e detalhes. */
+  --pen: #1f2d44;
+  --pen-soft: #e9edf3;
   --wa: #168a49;
   --danger: #b42318;
   --ok: #157347;
