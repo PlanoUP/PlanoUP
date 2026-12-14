@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## 14/12/2026 — Prontidão para o primeiro cliente pagante (commitado, ainda não publicado)
+
+- Aviso de novo lead (`notify-lead`): exige remetente de domínio próprio (`RESEND_FROM`), sem o remetente de teste;
+  link do painel cai em impulsigo.vercel.app (antes, legalize-one).
+- Oferta Fundadores atualizada: Pro com implantação de R$ 597 + R$ 119,90/mês (continua desligada).
+- Página comercial sem o selo "Mais escolhido" e sem "suporte prioritário" (ainda não há SLA definido).
+- `impulsigo.com.br` e `www` reconhecidos como endereços da Impulsigo; aba com o título "Impulsigo".
+- Migration 0019 (não aplicada): fecha a função legada que criava imobiliária ativa sem pagamento.
+- Teste de fumaça em `docs/TESTE-FUMACA-2026-12-14.md`.
+
 ## 02/12/2026 — Publicação comercial
 
 - Banco de produção atualizado (0013 a 0018): funil de 8 etapas, agenda, propostas, histórico, planos Start/Pro/360°, CRM Essencial,
