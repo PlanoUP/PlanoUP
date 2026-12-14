@@ -156,3 +156,11 @@ imobiliária ativa pela função legada. Só `revoke`; reversão em `supabase/ro
 - Produção: `dpl_3GrNa3EgyS4Qys8UJJjjBJDr57N1` (commit `de4cd1e`), com o alias `impulsigo.vercel.app` reapontado.
   Para reverter o site: reapontar o alias para `dpl_4EemGW2fDNngyrrA5NtxfBWa7gy9`. Para reverter o banco: `supabase/rollback/0019_fecha_cadastro_legado_down.sql`.
 - A função `notify-lead` **não** foi republicada; fica para quando o Resend tiver domínio verificado (seções D e E).
+
+## Publicação de 14/12/2026, tarde — "Ver site" de conta de corretor (autorizada pelo Diogo: "Levar ao ar")
+
+- Migration **0020** aplicada no banco de produção (`platform_list_tenants` devolve `profileSlug`; só acrescenta um campo).
+  O texto do commit `512b465` cita "0019" por engano: o arquivo é `0020_platform_profile_slug.sql`.
+- Produção: `dpl_4ne99GCUUjEHXDabZrgN78oxmbod` (commit `512b465`), com o alias `impulsigo.vercel.app` reapontado.
+  Para reverter o site: reapontar o alias para `dpl_3GrNa3EgyS4Qys8UJJjjBJDr57N1`. Para reverter o banco:
+  `supabase/rollback/0020_platform_profile_slug_down.sql`.
