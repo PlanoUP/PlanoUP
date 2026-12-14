@@ -57,23 +57,24 @@ function pageCurve(n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k,LAV="#5B54A6
  const first=pts.find(q=>q.all>=0.5)||pts[0],t0=T(first.d)-21*DAY,t1=T(pts[pts.length-1].d),X=s_=>X0+(T(s_)-t0)/(t1-t0)*(X1-X0),Y=v=>Y1-(v/100)*(Y1-Y0);
  // legenda
  {let lx=X0;const it=(lab,draw)=>{draw(lx,200);tx(lx+34,205,lab,{fs:14,fw:700,fill:C.g600});lx+=34+lab.length*7.8+34};
-  it("Carteira · previsto",(a,b)=>rc(a,b-3,26,6,LAV,{rx:3}));it("ATI · previsto",(a,b)=>rc(a,b-2,26,4,cATI,{rx:2}));it("TAG · previsto",(a,b)=>rc(a,b-2,26,4,cTAG,{rx:2}));
-  it("Realizado na data de status",(a,b)=>ci(a+13,b,7.5,C.navy,{stroke:"#fff",sw:2}))}
+  it("Previsto · Boletins 01 (LB0)",(a,b)=>rc(a,b-3,26,6,LAV,{rx:3}));it("Realizado · MS Project",(a,b)=>rc(a,b-3,26,6,C.navy,{rx:3}));it("Hoje (data de status)",(a,b)=>ln(a+13,b-10,a+13,b+10,C.navy,{sw:2.5}))}
  [0,25,50,75,100].forEach(v=>{ln(X0,Y(v),X1,Y(v),v?C.g100:C.g300,{sw:v?1:1.4});tx(X0-12,Y(v)+5,v+"%",{fs:14,fw:700,fill:C.g500,anchor:"end"})});
  {let d=new Date(t0);d=new Date(d.getFullYear(),d.getMonth()+1,1);while(d.getTime()<=t1){const xx=X(d),m=d.getMonth();if(m===0)ln(xx,Y0,xx,Y1,C.g200);if(m%2===0){ln(xx,Y1,xx,Y1+6,C.g400);tx(xx,Y1+24,MES[m],{fs:13,fw:600,fill:C.g500,anchor:"middle"})}if(m===0)tx(xx,Y1+44,String(d.getFullYear()),{fs:14,fw:800,fill:C.navy,anchor:"middle"});d=new Date(d.getFullYear(),m+1,1)}}
  const path=key=>pts.filter(q=>T(q.d)>=t0-7*DAY).map((q,i)=>`${i?"L":"M"}${Math.max(X0,X(q.d)).toFixed(1)},${Y(q[key]).toFixed(1)}`).join("");
  raw(`<path d="${path("all")} L${X1},${Y1} L${X0},${Y1} Z" fill="${C.pre}" opacity=".14"/>`);
- raw(`<path d="${path("ATI")}" fill="none" stroke="${cATI}" stroke-width="2.4" stroke-dasharray="7 5"/><path d="${path("TAG")}" fill="none" stroke="${cTAG}" stroke-width="2.4" stroke-dasharray="7 5"/><path d="${path("all")}" fill="none" stroke="${LAV}" stroke-width="5" stroke-linejoin="round"/>`);
+ raw(`<path d="${path("all")}" fill="none" stroke="${LAV}" stroke-width="5" stroke-linejoin="round"/>`);
+ {const rs=SC.realSeries||[];if(rs.length){const f=rs[rs.length-1].all?SC.real.all/rs[rs.length-1].all:1,q=[[new Date(T(rs[0].d)-7*DAY).toISOString().slice(0,10),0],...rs.map(z=>[z.d,z.all*f])];q[q.length-1]=[st,SC.real.all];
+  raw(`<path d="${q.filter(z=>T(z[0])>=t0).map((z,i)=>`${i?"L":"M"}${X(z[0]).toFixed(1)},${Y(z[1]).toFixed(1)}`).join("")}" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`)}}
  const sx=X(st);raw(`<line x1="${sx}" y1="${Y0-8}" x2="${sx}" y2="${Y1}" stroke="${C.navy}" stroke-width="2.4"/>`);rc(sx-56,Y1+56,112,26,C.navy,{rx:13});tx(sx,Y1+74,`hoje · ${dm(st)}`,{fs:13.5,fw:800,fill:"#fff",anchor:"middle"});
  const pv=SC.prev.all,rv=SC.real.all;let yp=Y(pv),yr=Y(rv);if(Math.abs(yp-yr)<40){const m=(yp+yr)/2,up=yp<yr;yp=m+(up?-20:20);yr=m+(up?20:-20)}
  const chip=(cy,txt,bg,fg)=>{const w_=txt.length*9.6+30,cx=sx-22-w_;rc(cx,cy-17,w_,34,bg,{rx:17});tx(cx+w_/2,cy+6,txt,{fs:17,fw:800,fill:fg,anchor:"middle"});ln(cx+w_,cy,sx,cy,bg,{sw:1.5})};
  chip(yp,`Previsto ${pc(pv)}`,"#E7E5F4",LAV);chip(yr,`Realizado ${pc(rv)}`,C.navy,"#fff");ci(sx,Y(pv),9,"#fff",{stroke:LAV,sw:4});ci(sx,Y(rv),11,C.navy,{stroke:"#fff",sw:3});
  // cartões previsto × realizado
- [["all","Carteira",LAV,"6 tanques"],["ATI","ATI",cATI,"4 tanques"],["TAG","TAG",cTAG,"2 tanques"]].forEach(([key,l,c,sub],i)=>{const y=200+i*236,x=1210,w=PW-PM-x,h=216,p=SC.prev[key],r=SC.real[key],v=avVerdict({previsto:p,realizado:r});
+ [["all","Carteira",C.navy,"6 tanques"],["ATI","ATI",C.navy,"4 tanques"],["TAG","TAG",C.lime,"2 tanques"]].forEach(([key,l,c,sub],i)=>{const y=200+i*236,x=1210,w=PW-PM-x,h=216,p=SC.prev[key],r=SC.real[key],v=avVerdict({previsto:p,realizado:r});
   rc(x,y,w,h,C.g50,{rx:16,stroke:C.g200});rc(x+22,y+26,28,6,c,{rx:3});tx(x+60,y+34,l,{fs:19,fw:800,fill:C.navy});tx(x+w-22,y+34,sub,{fs:13.5,fw:700,fill:C.g500,anchor:"end"});
   const hw=(w-44)/2;[["PREVISTO",p,LAV],["REALIZADO",r,C.navy]].forEach(([lab,val,col],j)=>{const xx=x+22+j*hw;tx(xx,y+72,lab,{fs:12.5,fw:800,fill:C.g500,ls:1.6});tx(xx,y+128,pc(val),{fs:50,fw:800,fill:col,ls:-1})});
   if(v){const ww=v.l.length*8.2+44;rc(x+22,y+152,ww,32,v.k==="below"?"#FDECEA":v.k==="above"?"#E3F3EA":C.g100,{rx:16});tx(x+22+ww/2,y+173,(v.k==="below"?"▼ ":v.k==="above"?"▲ ":"● ")+v.l,{fs:14.5,fw:800,fill:v.c,anchor:"middle"})}});
- tx(1210,930,"Previsto e realizado ponderados pelo Hh de",{fs:13.5,fw:600,fill:C.g500});tx(1210,950,"cada tanque (Boletim 01 – LB0).",{fs:13.5,fw:600,fill:C.g500});
+ ["Previsto e realizado ponderados pelo Hh de cada","tanque (Boletim 01 – LB0). Realizado acumulado","pelas datas reais e trabalho real do MS Project."].forEach((l,i)=>tx(1210,930+i*20,l,{fs:13.5,fw:600,fill:C.g500}));
  return k}
 function photoTile(k,p,x,y,w,h,id,capH){k.rc(x,y,w,h,C.g50,{rx:12,stroke:C.g200});
  k.img(p.src,x+6,y+6,w-12,h-12-capH,id,9);
@@ -92,8 +93,8 @@ function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.
  // legenda
  {let lx=x+w-22;const it=(lab,draw,lw)=>{lx-=lw;draw(lx,y+27);tx(lx+30,y+32,lab,{fs:12.5,fw:700,fill:C.g600});lx-=24};
   it("Hoje (data de status)",(a,b)=>ln(a+4,b-9,a+4,b+9,C.navy,{sw:2.5}),164);
-  it("Realizado · MS Project",(a,b)=>ci(a+12,b,7,C.navy,{stroke:"#fff",sw:2}),170);
-  it("Previsto · Boletim 01 (LB0)",(a,b)=>{rc(a,b-2,24,5,LAV,{rx:2.5})},196)}
+  it("Realizado · MS Project",(a,b)=>{rc(a,b-2.5,24,5,C.navy,{rx:2.5})},170);
+  it("Previsto · Boletim 01 (LB0)",(a,b)=>{rc(a,b-2.5,24,5,LAV,{rx:2.5})},196)}
  if(!cur.length){tx(x+w/2,y+h/2,"Curva do boletim indisponível",{fs:16,fw:700,fill:C.g400,anchor:"middle"});return}
  const first=cur.find(q=>q[1]>=0.5)||cur[0],last=[...cur].reverse().find(q=>q[1]<99.5)||cur[cur.length-1],DAY=864e5;
  const t0=Math.min(T(first[0])-21*DAY,T(st)-60*DAY),t1=Math.max(T(last[0])+28*DAY,T(t.finish)+21*DAY,T(t.baselineFinish)+21*DAY,T(st)+60*DAY);
@@ -105,9 +106,11 @@ function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.
  if(pts.length){const pth=pts.map((q,i)=>`${i?"L":"M"}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("");const lastX=pts[pts.length-1][0];
   raw(`<path d="${pth} L${lastX.toFixed(1)},${Y1} L${pts[0][0].toFixed(1)},${Y1} Z" fill="${C.pre}" opacity=".18"/><path d="${pth}" fill="none" stroke="${LAV}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`);
   if(lastX<X1)ln(lastX,Y(100),X1,Y(100),LAV,{sw:4})}
+ {const rr=(SC&&SC.tanksReal&&SC.tanksReal[t.tag])||[];if(rr.length&&p.realizado!=null){const f=rr[rr.length-1][1]?p.realizado/rr[rr.length-1][1]:1,q=[[new Date(T(rr[0][0])-7*DAY).toISOString().slice(0,10),0],...rr.map(([d,v])=>[d,v*f])];q[q.length-1]=[st,p.realizado];
+  const pr=q.filter(z=>T(z[0])>=t0).map((z,i)=>`${i?"L":"M"}${X(z[0]).toFixed(1)},${Y(z[1]).toFixed(1)}`).join("");raw(`<path d="${pr}" fill="none" stroke="${C.navy}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`)}}
  // hoje
  const sx=X(st);raw(`<line x1="${sx}" y1="${Y0-6}" x2="${sx}" y2="${Y1}" stroke="${C.navy}" stroke-width="2.2"/>`);
- rc(sx-52,Y1+42,104,22,C.navy,{rx:11});tx(sx,Y1+57,`hoje · ${dm(st)}`,{fs:12,fw:800,fill:"#fff",anchor:"middle"});
+ rc(sx-52,Y1+48,104,22,C.navy,{rx:11});tx(sx,Y1+63,`hoje · ${dm(st)}`,{fs:12,fw:800,fill:"#fff",anchor:"middle"});
  // pontos + etiquetas
  const pv=p.previsto,rv=p.realizado,left=sx>X0+(X1-X0)*0.5;
  const chip=(cy,txt,bg,fg)=>{const w_=txt.length*8.6+26,cx=left?sx-18-w_:sx+18;rc(cx,cy-15,w_,30,bg,{rx:15});tx(cx+w_/2,cy+5,txt,{fs:15,fw:800,fill:fg,anchor:"middle"});ln(left?cx+w_:cx,cy,sx,cy,bg,{sw:1.5})};
