@@ -40,7 +40,7 @@ export function Authority() {
     <section className="authority" id="sobre" aria-labelledby="sobre-titulo">
       <div ref={ref} className={`wrap authority-grid${seen ? ' is-in' : ''}`}>
         <div className="authority-photo">
-          <img src="/ceo-retrato.webp" alt={`${SITE.ceoName}, ${SITE.ceoRole}`} width="880" height="998" loading="lazy" />
+          <img src="/ceo-retrato.webp" alt={`${SITE.ceoName}, ${SITE.ceoRole}`} width="960" height="1186" loading="lazy" />
         </div>
         <div className="authority-text">
           <p className="authority-kicker">Quem cuida do seu sonho</p>

@@ -986,7 +986,7 @@ html.menu-open .top {
     background: linear-gradient(90deg, #44413e 0%, #2a2826 45%, var(--graphite) 100%);
   }
   .authority-grid {
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
     gap: 72px;
     align-items: center;
   }
@@ -995,6 +995,9 @@ html.menu-open .top {
   }
   .authority-photo img {
     border-radius: 8px;
+  }
+  .signature-name {
+    font-size: clamp(44px, 3.8vw, 60px);
   }
 }
 
@@ -1005,10 +1008,10 @@ html.menu-open .top {
 .signature-name {
   display: inline-block;
   font-family: var(--script);
-  font-size: clamp(46px, 11.5vw, 84px);
+  font-size: clamp(40px, 10.5vw, 72px);
   line-height: 1.05;
   color: #ece6da;
-  white-space: nowrap;
+  max-width: 100%;
   padding: 0 0.3em 0.1em 0.05em;
   clip-path: inset(0 100% 0 0);
 }
