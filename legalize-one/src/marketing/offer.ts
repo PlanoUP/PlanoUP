@@ -85,23 +85,25 @@ export const PLANS: Plan[] = [
 ]
 
 /**
- * Programa Fundadores Impulsigo — HIPÓTESE comercial, desligada.
- * Só aparece em produção depois de aprovação (troque `enabled` para true). Para revisar internamente,
- * abra a página com `?previa=fundadores`: a oferta aparece marcada como "prévia interna".
+ * Programa Fundadores Impulsigo — condição decidida em 14/12/2026: plano Pro com implantação de
+ * R$ 597 (em vez de R$ 1.197) e a mensalidade normal do Pro. Continua desligada na página pública:
+ * só aparece com `enabled: true` ou, para revisão interna, com `?previa=fundadores` ("prévia interna").
  * Sem contador falso nem escassez artificial: o limite é informativo e não há contagem regressiva.
  */
 export const FOUNDERS_OFFER = {
   enabled: false,
   name: 'Programa Fundadores Impulsigo',
-  setup: 497,
-  monthly: 99,
+  plan: 'corretor_premium' as const,
+  setup: 597,
+  monthly: ENTITLEMENTS.corretor_premium.price!.monthly,
   limit: 10,
   terms: [
-    'Implantação com valor de fundador e mensalidade reduzida',
+    'Plano Impulsigo Pro completo',
+    'Implantação de fundador: R$ 597, em vez de R$ 1.197',
     'Participação nas decisões das próximas funcionalidades',
     'Vagas limitadas a 10 corretores nesta primeira turma',
   ],
-} as const
+}
 
 export function foundersPreviewRequested(search: string): boolean {
   return new URLSearchParams(search).get('previa') === 'fundadores'

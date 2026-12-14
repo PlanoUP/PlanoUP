@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { canAdd, parseEntitlements, PLANS } from '@/lib/entitlements'
-import { CRM_PLANS, PLANS as OFFER } from '@/marketing/offer'
+import { CRM_PLANS, FOUNDERS_OFFER, PLANS as OFFER } from '@/marketing/offer'
 import migration from '../../supabase/migrations/0017_tabela_comercial_2026.sql?raw'
 import migration18 from '../../supabase/migrations/0018_crm_saas.sql?raw'
 
@@ -41,6 +41,12 @@ describe('planos do corretor: banco, painel e página iguais', () => {
       ['corretor_premium', 119.9, 1197, 150, 30],
       ['corretor_360', 1197, 1797, 150, 30],
     ])
+  })
+
+  it('oferta Fundadores: Pro com implantação de R$ 597 e mensalidade normal, ainda desligada', () => {
+    const pro = OFFER.find((p) => p.id === 'corretor_premium')!
+    expect(FOUNDERS_OFFER).toMatchObject({ enabled: false, plan: 'corretor_premium', setup: 597, monthly: pro.monthly })
+    expect(FOUNDERS_OFFER.setup).toBeLessThan(pro.setup)
   })
 
   it('limite de fotos lido do banco e checado no painel', () => {
