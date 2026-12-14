@@ -309,7 +309,9 @@ function TenantCard({
             Domínios
           </p>
           <p className="mt-1 text-[13.5px] break-all text-slate">
-            {tenant.domains.length ? tenant.domains.join(', ') : `Nenhum: o site abre pela pré-visualização (${siteUrl(tenant)}).`}
+            {tenant.domains.length ? tenant.domains.join(', ') : tenant.kind === 'solo'
+                ? `Nenhum: a página do corretor abre em ${siteUrl(tenant)}.`
+                : `Nenhum: o site abre pela pré-visualização (${siteUrl(tenant)}).`}
           </p>
           <form
             className="mt-2 flex gap-2"

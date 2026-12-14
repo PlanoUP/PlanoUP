@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 14/12/2026 — Central Impulsigo: "Ver site" de conta de corretor
+
+- O botão "Ver site" (e o link de entrada) de conta de corretor sem domínio abre a página `/corretor/<endereço>`;
+  antes usava a pré-visualização `?previa=`, que só existe para imobiliária, e caía no site da Impulsigo.
+- Migration 0020: `platform_list_tenants` devolve `profileSlug` nas contas de corretor (só acrescenta um campo).
+
 ## 14/12/2026 — Prontidão para o primeiro cliente pagante (commitado, ainda não publicado)
 
 - Aviso de novo lead (`notify-lead`): exige remetente de domínio próprio (`RESEND_FROM`), sem o remetente de teste;

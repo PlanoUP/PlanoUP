@@ -20,6 +20,8 @@ export interface PlatformTenant {
   owner: { name: string; email: string } | null
   domains: string[]
   kind?: 'agency' | 'solo'
+  /** Endereço da página do corretor (`/corretor/<profileSlug>`), só em contas de corretor (migration 0020). */
+  profileSlug?: string | null
   /** Assinatura (migration 0018). */
   subscription?: {
     status: SubscriptionStatus
@@ -117,14 +119,23 @@ export function suggestSlug(name: string): string {
     .replace(/-+$/, '')
 }
 
-/** Site da imobiliária: domínio próprio ou, sem domínio, a pré-visualização pelo endereço curto. */
-export function siteUrl(tenant: Pick<PlatformTenant, 'slug' | 'domains'>, origin = window.location.origin): string {
-  return tenant.domains[0] ? `https://${tenant.domains[0]}` : `${origin}/?previa=${tenant.slug}`
+type SiteTarget = Pick<PlatformTenant, 'slug' | 'domains'> & Partial<Pick<PlatformTenant, 'kind' | 'profileSlug'>>
+
+/**
+ * Site da conta: domínio próprio; sem domínio, conta de corretor abre a página `/corretor/<endereço>`
+ * e imobiliária abre a pré-visualização `?previa=` (que só existe para imobiliária).
+ */
+export function siteUrl(tenant: SiteTarget, origin = window.location.origin): string {
+  if (tenant.domains[0]) return `https://${tenant.domains[0]}`
+  if (tenant.kind === 'solo') return `${origin}/corretor/${tenant.profileSlug || tenant.slug}`
+  return `${origin}/?previa=${tenant.slug}`
 }
 
 /** Link de entrada no painel (com a marca da imobiliária quando ainda não há domínio). */
-export function loginUrl(tenant: Pick<PlatformTenant, 'slug' | 'domains'>, origin = window.location.origin): string {
-  return tenant.domains[0] ? `https://${tenant.domains[0]}/entrar` : `${origin}/entrar?previa=${tenant.slug}`
+export function loginUrl(tenant: SiteTarget, origin = window.location.origin): string {
+  if (tenant.domains[0]) return `https://${tenant.domains[0]}/entrar`
+  if (tenant.kind === 'solo') return `${origin}/entrar`
+  return `${origin}/entrar?previa=${tenant.slug}`
 }
 
 // ---------------------------------------------------------------------------------------------
