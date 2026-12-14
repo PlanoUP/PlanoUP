@@ -29,6 +29,7 @@ def wprev(tags):
 out={'points':pts,'status':st.strftime('%Y-%m-%dT%H:%M'),
  'real':{'all':wreal(list(B)),'ATI':wreal([t for t in B if unit[t]=='ATI']),'TAG':wreal([t for t in B if unit[t]=='TAG'])},
  'prev':{'all':wprev(list(B)),'ATI':wprev([t for t in B if unit[t]=='ATI']),'TAG':wprev([t for t in B if unit[t]=='TAG'])},
- 'hh':{t:round(B[t]['rows'][0]['hh'],1) for t in B}}
+ 'hh':{t:round(B[t]['rows'][0]['hh'],1) for t in B},
+ 'tanks':{t:[[w[:10],round(100*x,2)] for w,x in zip(B[t]['weeks'],B[t]['rows'][0]['cum']) if x is not None] for t in B}}
 json.dump(out,open(BASE+'/app/new/SC.json','w'))
 print(len(pts),pts[0],pts[-1],out['real'],out['prev'])

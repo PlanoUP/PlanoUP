@@ -64,40 +64,62 @@ function pageCurve(n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k;pHeader(k,"P
   const r=SC.real[key],p=SC.prev[key],d=r-p;tx(x+20,y+92,pc(r),{fs:44,fw:800,fill:C.navy});tx(x+130,y+82,`previsto ${pc(p)}`,{fs:16,fw:700,fill:C.g500});tx(x+130,y+104,pp(d),{fs:16,fw:800,fill:d<0?C.crit:C.ok})});
  tx(1240,700,"Realizado = % do trabalho concluído nos MPPs,",{fs:14,fw:600,fill:C.g500});tx(1240,720,"com os mesmos pesos (Hh dos boletins).",{fs:14,fw:600,fill:C.g500});
  return k}
-function pageTank(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k;const p=t.progress||{},s=sitOf(t.finish,t.baselineFinish),f=t.fields||{},OB=getObs();
- pHeader(k,`DETALHAMENTO DO TANQUE · ${t.unit}`,"",(wrap(`Revitalização · ${f.faseAtual?"em andamento: "+f.faseAtual:"fase não identificada"}`,1000,16,1)[0]||""),n,tot);
+function photoTile(k,p,x,y,w,h,id,capH){k.rc(x,y,w,h,C.g50,{rx:12,stroke:C.g200});
+ k.img(p.src,x+6,y+6,w-12,h-12-capH,id,9);
+ const act=(p.act||"").replace(/^\d+\s·\s/,""),fs1=capH>60?14:12.5,fs2=capH>60?12.5:11.5,L1=wrap(act||"Atividade não informada",w-(p.date?110:28),fs1,1),L2=wrap(p.caption||"",w-28,fs2,capH>60?2:1);
+ k.tx(x+14,y+h-capH+16,L1[0]||"",{fs:fs1,fw:800,fill:act?C.navy:C.g400});L2.forEach((s_,i)=>k.tx(x+14,y+h-capH+33+i*16,s_,{fs:fs2,fw:600,fill:C.g600}));
+ if(p.date)k.tx(x+w-14,y+h-capH+16,dBR(p.date),{fs:11.5,fw:700,fill:C.g400,anchor:"end"})}
+function mosaic(k,ph,x,y,w,h){const n=Math.min(ph.length,9),g=12;if(!n){k.rc(x,y,w,h,C.g50,{rx:14,stroke:C.g200,dash:"8 6"});k.tx(x+w/2,y+h/2,"Sem fotos nesta semana",{fs:20,fw:800,fill:C.g400,anchor:"middle"});return}
+ let cells=[];const grid=(c,r,y0,h0,list)=>{const cw=(w-(c-1)*g)/c,rh=(h0-(r-1)*g)/r;list.forEach((p,i)=>cells.push([p,x+(i%c)*(cw+g),y0+Math.floor(i/c)*(rh+g),cw,rh]))};
+ if(n===1)grid(1,1,y,h,ph.slice(0,1));else if(n===2)grid(1,2,y,h,ph.slice(0,2));
+ else if(n===3){const hb=(h-g)*0.56;grid(1,1,y,hb,ph.slice(0,1));grid(2,1,y+hb+g,h-hb-g,ph.slice(1,3))}
+ else if(n===4)grid(2,2,y,h,ph.slice(0,4));else if(n<=6)grid(2,3,y,h,ph.slice(0,n));else if(n<=8)grid(2,4,y,h,ph.slice(0,n));else grid(3,3,y,h,ph.slice(0,9));
+ cells.forEach(([p,cx,cy,cw,chh],i)=>photoTile(k,p,cx,cy,cw,chh,"mz"+i,chh>300?70:52));
+ if(ph.length>9){const c=cells[8];k.rc(c[1]+6,c[2]+6,c[3]-12,c[4]-64,"rgba(11,3,53,.55)",{rx:9});k.tx(c[1]+c[3]/2,c[2]+c[4]/2-20,`+${ph.length-8}`,{fs:40,fw:800,fill:"#fff",anchor:"middle"})}}
+function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.tanks[t.tag])||[],p=t.progress||{},st=vt.statusDate;
+ rc(x,y,w,h,"#fff",{rx:14,stroke:C.g200});tx(x+22,y+32,"CURVA S DO TANQUE · PREVISTO (BOLETIM 01 – LB0) × REALIZADO",{fs:13.5,fw:800,fill:C.navy,ls:1.4});
+ if(!cur.length){tx(x+w/2,y+h/2,"Curva do boletim indisponível",{fs:16,fw:700,fill:C.g400,anchor:"middle"});return}
+ const X0=x+62,X1=x+w-28,Y0=y+86,Y1=y+h-46,dl=[cur[0][0],cur[cur.length-1][0],st,t.finish,t.baselineFinish].filter(Boolean).map(T),t0=Math.min(...dl),t1=Math.max(...dl)+7*864e5,
+  X=s=>X0+(T(s)-t0)/(t1-t0)*(X1-X0),Y=v=>Y1-(v/100)*(Y1-Y0);
+ [0,25,50,75,100].forEach(v=>{ln(X0,Y(v),X1,Y(v),v?C.g100:C.g300);tx(X0-10,Y(v)+5,v+"%",{fs:12.5,fw:700,fill:C.g500,anchor:"end"})});
+ {let d=new Date(t0);d=new Date(d.getFullYear(),d.getMonth()+1,1);while(d.getTime()<=t1){const xx=X(d);if(d.getMonth()%3===0){ln(xx,Y0,xx,Y1,d.getMonth()===0?C.g300:C.g100);tx(xx,Y1+22,d.getMonth()===0?String(d.getFullYear()):MES[d.getMonth()],{fs:12.5,fw:d.getMonth()===0?800:600,fill:d.getMonth()===0?C.navy:C.g500,anchor:"middle"})}d=new Date(d.getFullYear(),d.getMonth()+1,1)}}
+ const pth=cur.map((q,i)=>`${i?"L":"M"}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join("");
+ raw(`<path d="${pth} L${X(cur[cur.length-1][0]).toFixed(1)},${Y1} L${X(cur[0][0]).toFixed(1)},${Y1} Z" fill="${C.pre}" opacity=".16"/><path d="${pth}" fill="none" stroke="${C.pre}" stroke-width="4.5" stroke-linejoin="round"/>`);
+ const mk=(d,lab,col,ly)=>{if(!d)return;const xx=X(d),an=xx>X1-110?"end":xx<X0+110?"start":"middle";raw(`<line x1="${xx}" y1="${ly+4}" x2="${xx}" y2="${Y1}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 5"/>`);tx(xx+(an==="end"?4:an==="start"?-4:0),ly,lab,{fs:11.5,fw:800,fill:col,anchor:an})};
+ mk(t.baselineFinish,`término LB ${ds(t.baselineFinish)}`,C.g500,Y0-8);if(ds(t.finish)!==ds(t.baselineFinish))mk(t.finish,`término agendado ${ds(t.finish)}`,dd(t.finish,t.baselineFinish)>0?C.crit:C.ok,Y0-24);
+ const sx=X(st);ln(sx,Y0,sx,Y1,C.navy,{sw:2});
+ const rHi=(p.realizado||0)>(p.previsto||0);
+ if(p.previsto!=null){ci(sx,Y(p.previsto),8,"#fff",{stroke:C.pre,sw:3.5});tx(sx-14,Y(p.previsto)+(rHi?22:-10),`previsto ${pc(p.previsto)}`,{fs:15,fw:800,fill:"#6B64A8",anchor:"end"})}
+ if(p.realizado!=null){ci(sx,Y(p.realizado),10,C.navy,{stroke:"#fff",sw:3});tx(sx+16,Y(p.realizado)+(rHi?-10:22),`realizado ${pc(p.realizado)}`,{fs:15,fw:800,fill:C.navy})}
+ tx(sx,Y1+40,`status ${ds(st)}`,{fs:12,fw:800,fill:C.navy,anchor:"middle"})}
+function pageTank(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,ln,raw}=k;const p=t.progress||{},s=sitOf(t.finish,t.baselineFinish),f=t.fields||{},OB=getObs(),wk=isoWeek(vt.statusDate),vd=avVerdict(p);
+ pHeader(k,`DETALHAMENTO DO TANQUE · ${t.unit}`,"",(wrap(`Fase atual: ${f.faseAtual||"—"}`,820,16,1)[0]||""),n,tot);
  tx(PM,110,t.tag,{fs:46,fw:700,fill:C.navy,mono:!0});
- // indicadores
- const ky=170,kh=104,cards=[["REALIZADO",pc(p.realizado),`previsto ${pc(p.previsto)}`,C.navy],["DESVIO",pp(p.realizado-p.previsto),"realizado − previsto",(p.realizado-p.previsto)<0?C.crit:C.ok],["INÍCIO",ds(t.start),`LB ${ds(t.baselineStart)}`,C.navy],["TÉRMINO",ds(t.finish),`LB ${ds(t.baselineFinish)}`,C.navy],["STATUS",s.l,"término × linha de base",s.c]];
- const cw=(PW-2*PM-4*14)/5;cards.forEach(([l,v,sub,col],i)=>{const x=PM+i*(cw+14);rc(x,ky,cw,kh,i===4?s.bg:C.g50,{rx:14,stroke:C.g200});tx(x+18,ky+28,l,{fs:13,fw:800,fill:C.g500,ls:1.6});tx(x+18,ky+70,v,{fs:i===4?26:34,fw:800,fill:col});tx(x+18,ky+92,sub,{fs:13,fw:600,fill:C.g500})});
- // etapas LB × atual
- const L=stepsOf(t),cx1=930,gy1=392,gy2=470,st=T(vt.statusDate);tx(PM,318,"ETAPAS · LINHA DE BASE × ATUAL",{fs:13.5,fw:800,fill:C.navy,ls:1.6});
- rc(PM,gy1-12,92,24,C.g200,{rx:12});tx(PM+46,gy1+5,"LB",{fs:12.5,fw:800,fill:C.g600,anchor:"middle"});rc(PM,gy2-12,92,24,C.navy,{rx:12});tx(PM+46,gy2+5,"ATUAL",{fs:12.5,fw:800,fill:"#fff",anchor:"middle"});
- const x0=PM+190,sxp=i=>x0+i*((cx1-x0)/Math.max(1,L.length-1)),lw=(cx1-x0)/Math.max(1,L.length-1);
- ln(sxp(0),gy1,sxp(L.length-1),gy1,C.g300,{sw:6,cap:1});ln(sxp(0),gy2,sxp(L.length-1),gy2,C.g200,{sw:6,cap:1});
- L.forEach((e,i)=>{const x=sxp(i);ci(x,gy1,13,C.g400,{stroke:"#fff",sw:3});
-  const done=e.pct>=99.5,doing=!done&&T(e.s)<=st;ci(x,gy2,18,done?C.lime:doing?C.navy:"#fff",{stroke:C.navy,sw:3});
-  if(done)raw(`<path d="M${x-7},${gy2} l5,5 l9,-10" fill="none" stroke="${C.navy}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);else if(doing)tx(x,gy2+5,Math.round(e.pct)+"%",{fs:10.5,fw:800,fill:"#fff",anchor:"middle"});
-  wrap(e.label,lw-4,12.5,2).forEach((s_,j)=>tx(x,346+j*15,s_,{fs:12.5,fw:800,fill:C.navy,anchor:"middle"}));
-  tx(x,gy1+34,dr(e.bs,e.bf,e.ms),{fs:12,fw:600,fill:C.g500,anchor:"middle"});tx(x,gy2+40,dr(e.s,e.f,e.ms),{fs:12.5,fw:800,fill:C.navy,anchor:"middle"});
-  const dv=dd(e.ms?e.s:e.f,e.ms?e.bs:e.bf);if(dv)tx(x,gy2+57,(dv>0?"+":"−")+Math.abs(dv)+" d vs LB",{fs:11.5,fw:800,fill:dv>0?C.crit:C.ok,anchor:"middle"})});
- // listas
- const Ls=tankLists(t);const lx=PM,ly=566,lw2=(1000-PM-20)/2;
- const list=(x,y,w,title,arr,fmt,max,empty)=>{rc(x,y,w,418,C.g50,{rx:14,stroke:C.g200});tx(x+18,y+30,title,{fs:13.5,fw:800,fill:C.navy,ls:1.4});tx(x+w-18,y+30,String(arr.length),{fs:13.5,fw:800,fill:C.g400,anchor:"end"});
-  let yy=y+60;if(!arr.length){tx(x+18,yy,empty,{fs:14,fw:600,fill:C.g400});return}
-  for(const n_ of arr.slice(0,max)){const W_=wrap(n_.name,w-200,14,2);ci(x+24,yy-5,4,C.navy);W_.forEach((s_,j)=>tx(x+36,yy+j*18,s_,{fs:14,fw:600,fill:C.ink}));tx(x+w-18,yy,fmt(n_),{fs:12.5,fw:800,fill:C.g500,anchor:"end"});yy+=W_.length*18+12;if(yy>y+396)break}
-  if(arr.length>max)tx(x+18,y+404,`+ ${arr.length-max} atividade(s)`,{fs:12.5,fw:700,fill:C.g400})};
- list(lx,ly,lw2,"EM ANDAMENTO",Ls.doing,n_=>`${Math.round(n_.realizado||0)}% · até ${dm(n_.finish)}`,10,"Nenhuma atividade em andamento no MPP.");
- list(lx+lw2+20,ly,lw2,"PRÓXIMAS 2 SEMANAS",Ls.next,n_=>`início ${dm(n_.start)}`,10,"Nenhuma atividade programada para iniciar.");
- // pontos de atenção
- const ay=1004;rc(PM,ay,1000-PM,128,"#FFF6F4",{rx:14,stroke:"#F5C6BF"});tx(PM+18,ay+30,"PONTOS DE ATENÇÃO / OBSERVAÇÕES",{fs:13.5,fw:800,fill:C.crit,ls:1.4});
- {const extra=[];if(Ls.late.length)extra.push(`${Ls.late.length} atividade(s) em andamento com término programado vencido.`);if(Ls.done.length)extra.push(`${Ls.done.length} atividade(s) concluída(s) nos últimos 7 dias.`);
-  const W_=wrap([OB.tanks[t.tag]||"",...extra].filter(Boolean).join(" "),1000-PM-40,14.5,4);W_.forEach((s_,j)=>tx(PM+18,ay+56+j*19,s_,{fs:14.5,fw:600,fill:C.ink}))}
- // fotos em destaque
- const px=1040,pw=PW-PM-px;tx(px,320,"REGISTRO FOTOGRÁFICO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});tx(PW-PM,320,ph.length?`${ph.length} foto(s)`:"",{fs:13.5,fw:800,fill:C.g400,anchor:"end"});
- if(ph.length>=2){photoBox(k,ph[0],px,338,pw,420,"tp0",!0);photoBox(k,ph[1],px,772,pw,360,"tp1",!0)}
- else if(ph.length===1)photoBox(k,ph[0],px,338,pw,794,"tp0",!0);
- else{rc(px,338,pw,794,C.g50,{rx:14,stroke:C.g200,dash:"8 6"});tx(px+pw/2,730,"Sem fotos nesta semana",{fs:20,fw:800,fill:C.g400,anchor:"middle"});tx(px+pw/2,760,"Adicione pela galeria do tanque na apresentação",{fs:15,fw:600,fill:C.g400,anchor:"middle"})}
+ {const w=s.l.length*10.5+40,x=PM+t.tag.length*28+30;rc(x,78,w,40,s.bg,{rx:20});tx(x+w/2,104,s.l,{fs:17,fw:800,fill:s.c,anchor:"middle"})}
+ const LW=860,RX=PM+LW+28,RW=PW-PM-RX;
+ // ---- par previsto × realizado ----
+ {const y=168,h=196,hw=LW/2;rc(PM,y,LW,h,C.g50,{rx:16,stroke:C.g200});ln(PM+hw,y+22,PM+hw,y+h-22,C.g200,{sw:1.4});
+  const half=(x0,lab,sub,v,col,barCol)=>{tx(x0+28,y+38,lab,{fs:15,fw:800,fill:C.g500,ls:2});tx(x0+28,y+58,sub,{fs:13,fw:600,fill:C.g400});
+   tx(x0+28,y+138,pc(v),{fs:86,fw:800,fill:col,ls:-2});rc(x0+28,y+158,hw-56,14,C.g200,{rx:7});rc(x0+28,y+158,(hw-56)*Math.max(0,Math.min(1,(v||0)/100)),14,barCol,{rx:7})};
+  half(PM,"PREVISTO",`Boletim 01 – Curva S · semana ${wk.w}`,p.previsto,"#6B64A8",C.pre);half(PM+hw,"REALIZADO","% trabalho concluído · MS Project",p.realizado,C.navy,C.navy);
+  if(vd){const w=vd.l.length*8.4+44,x=PM+LW-w-24;rc(x,y+86,w,32,vd.k==="below"?"#FDECEA":vd.k==="above"?"#E3F3EA":C.g100,{rx:16});tx(x+w/2,y+107,(vd.k==="below"?"▼ ":vd.k==="above"?"▲ ":"● ")+vd.l,{fs:14.5,fw:800,fill:vd.c,anchor:"middle"})}}
+ // ---- início, término e duração × LB ----
+ {const y=384,rH=44,hH=40,cx=[PM,PM+240,PM+460,PM+680],cw=[240,220,220,LW-680];const root=(so[t.tag]||{})[String(t.uid)]||{},aS=root.actualStart,aF=root.actualFinish;
+  rc(PM,y,LW,hH+3*rH,"#fff",{rx:14,stroke:C.g200});rc(PM,y,LW,hH,C.navy,{rx:14});rc(PM,y+hH-14,LW,14,C.navy);
+  ["","Atual","Linha de base","Diferença"].forEach((h_,i)=>tx(i?cx[i]+cw[i]/2:cx[0]+22,y+26,h_,{fs:14,fw:800,fill:"#fff",anchor:i?"middle":void 0}));
+  rc(cx[2],y+hH,cw[2],3*rH,"#F4F3F0");
+  const dS=dd(t.start,t.baselineStart),dF=dd(t.finish,t.baselineFinish),du=dd(t.finish,t.start),duL=dd(t.baselineFinish,t.baselineStart),dD=du!=null&&duL!=null?du-duL:null;
+  const fmt=v=>v==null?"—":v===0?"igual à LB":`${v>0?"+":"−"}${Math.abs(v)} d`,col=v=>v==null||v===0?C.g500:v>0?C.crit:C.ok;
+  const rows=[[aS?"Início real":"Início agendado",d10(aS||t.start),d10(t.baselineStart),dd(aS||t.start,t.baselineStart)],[aF?"Término real":"Término agendado",d10(aF||t.finish),d10(t.baselineFinish),dF],["Duração (dias corridos)",du!=null?`${du} d`:"—",duL!=null?`${duL} d`:"—",dD]];
+  rows.forEach((r,i)=>{const yy=y+hH+i*rH+rH/2+6;if(i)ln(PM,y+hH+i*rH,PM+LW,y+hH+i*rH,C.g200);tx(cx[0]+22,yy,r[0],{fs:15.5,fw:800,fill:C.navy});tx(cx[1]+cw[1]/2,yy,r[1],{fs:18,fw:800,fill:C.navy,anchor:"middle"});tx(cx[2]+cw[2]/2,yy,r[2],{fs:18,fw:700,fill:C.g600,anchor:"middle"});tx(cx[3]+cw[3]/2,yy,fmt(r[3]),{fs:17,fw:800,fill:col(r[3]),anchor:"middle"})})}
+ // ---- curva S ----
+ tankCurve(k,t,PM,588,LW,360);
+ // ---- observações do planejamento ----
+ {const y=966,h=PH-60-y;rc(PM,y,LW,h,C.g50,{rx:14,stroke:C.g200});rc(PM,y,6,h,C.lime);tx(PM+24,y+32,"OBSERVAÇÕES DO PLANEJAMENTO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});
+  const L=wrap(OB.tanks[t.tag]||"—",LW-56,16,Math.floor((h-50)/22));L.forEach((s_,j)=>tx(PM+24,y+62+j*22,s_,{fs:16,fw:600,fill:C.ink}))}
+ // ---- fotos ----
+ tx(RX,190,"REGISTRO FOTOGRÁFICO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});tx(PW-PM,190,ph.length?`${ph.length} foto${ph.length>1?"s":""} · semana ${wk.w}`:"",{fs:13.5,fw:800,fill:C.g400,anchor:"end"});
+ mosaic(k,ph,RX,208,RW,PH-60-208);
  return k}
 function pagePhotos(t,ph,part,parts,n,tot){const k=svgKit(PW,PH);pHeader(k,`REGISTRO FOTOGRÁFICO · ${t.unit}${parts>1?` · ${part}/${parts}`:""}`,`${t.tag} — fotos da semana`,"Cada foto com a atividade do cronograma e o descritivo do que foi executado",n,tot);
  const gx=PM,gy=172,gw=PW-2*PM,gh=PH-60-gy,c=ph.length<=2?ph.length||1:2,r=ph.length<=2?1:2,w=(gw-(c-1)*20)/c,h=(gh-(r-1)*20)/r;
@@ -116,7 +138,7 @@ function pdfMulti(pages,title){const pw=1190.55,ph=841.89,enc=new TextEncoder(),
  const xo=len;let x=`xref\n0 ${info+1}\n0000000000 65535 f \n`;for(let i=1;i<=info;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";push(x);push(`trailer\n<< /Size ${info+1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
  const out=new Uint8Array(len);let q=0;for(const b of parts){out.set(b,q);q+=b.length}return out}
 async function fullReport(onStep){await fotoInit();const css=fontCss(),wk=isoWeek(vt.statusDate);const PH_={};for(const t of kt)PH_[t.tag]=await photosOf(t.tag);
- const plan=[{k:"cover"},{k:"report"},{k:"curve"}];for(const t of kt){plan.push({k:"tank",t});const ph=PH_[t.tag];const per=4,parts=Math.ceil(ph.length/per);for(let i=0;i<parts;i++)plan.push({k:"photos",t,ph:ph.slice(i*per,i*per+per),part:i+1,parts})}
+ const plan=[{k:"cover"},{k:"report"},{k:"curve"}];for(const t of kt)plan.push({k:"tank",t});
  const tot=plan.length,thumbs={};for(const t of kt)if(PH_[t.tag][0])thumbs[t.tag]=PH_[t.tag][0].src;const out=[];
  for(let i=0;i<tot;i++){const p=plan[i];onStep&&onStep(i+1,tot);let svg;
   if(p.k==="cover")svg=pageCover(i+1,tot,thumbs).out(css);else if(p.k==="report"){svg=sheet({obs:getObs(),fontCss:css}).svg}else if(p.k==="curve")svg=pageCurve(i+1,tot).out(css);
