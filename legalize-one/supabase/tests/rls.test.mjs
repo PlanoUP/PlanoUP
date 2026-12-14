@@ -41,6 +41,12 @@ async function as(who, fn, aal = who === 'platform' ? 'aal2' : 'aal1') {
   }
 }
 const q = async (text, params = []) => (await db.query(text, params)).rows
+/** Imobiliária de teste criada pelo servidor (a função legada não é mais executável pela API, ver 0019). */
+async function agencyFor(who, slug, name) {
+  const claims = JSON.stringify({ sub: U[who], aal: 'aal1' })
+  await db.exec(`select set_config('request.jwt.claim.sub', '${U[who]}', false), set_config('request.jwt.claims', '${claims}', false); reset role;`)
+  return (await q(`select public.create_tenant_with_owner($1, $2) as id`, [slug, name]))[0].id
+}
 async function rejects(promise, pattern) {
   await assert.rejects(promise, (err) => {
     assert.match(String(err.message), pattern)
@@ -66,8 +72,8 @@ before(async () => {
   // Plano de teste com limite baixo.
   await q(`insert into public.plans (code, name, limits, features) values ('tiny', 'Tiny', '{"max_properties": 2}', '{"model3d": false}')`)
 
-  tenantA = await as('ownerA', async () => (await q(`select public.create_tenant_with_owner('imob-a', 'Imobiliária A') as id`))[0].id)
-  tenantB = await as('ownerB', async () => (await q(`select public.create_tenant_with_owner('imob-b', 'Imobiliária B') as id`))[0].id)
+  tenantA = await agencyFor('ownerA', 'imob-a', 'Imobiliária A')
+  tenantB = await agencyFor('ownerB', 'imob-b', 'Imobiliária B')
 })
 
 after(async () => {
@@ -84,6 +90,10 @@ describe('onboarding e papéis', () => {
 
   test('anônimo não cria imobiliária', async () => {
     await as('anon', () => rejects(q(`select public.create_tenant_with_owner('imob-x', 'X')`), /permission denied/))
+  })
+
+  test('usuário logado não cria imobiliária ativa pela função legada (só create_account, que nasce pendente)', async () => {
+    await as('outsider', () => rejects(q(`select public.create_tenant_with_owner('imob-y', 'Y')`), /permission denied/))
   })
 
   test('usuário não se promove a admin da plataforma', async () => {
@@ -500,7 +510,6 @@ describe('salvaguardas do schema', () => {
     assert.deepEqual(rows, [
       { proname: 'create_account', anon: false },
       { proname: 'create_solo_account', anon: false },
-      { proname: 'create_tenant_with_owner', anon: false },
       { proname: 'get_broker_media', anon: true },
       { proname: 'get_broker_profile', anon: true },
       { proname: 'get_broker_properties', anon: true },

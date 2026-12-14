@@ -1,0 +1,11 @@
+-- =====================================================================================
+-- Impulsigo · Fecha o cadastro legado de imobiliária pela API.
+--
+-- `create_tenant_with_owner` (0001) cria uma imobiliária JÁ ATIVA para qualquer usuário logado.
+-- O app não usa mais essa função (o cadastro do site usa `create_account`, que nasce pendente, e o
+-- admin usa `platform_create_tenant`). Com o cadastro aberto, ela permitiria usar o sistema sem
+-- pagar. Aqui só tiramos a permissão de execução pela API: a função, as contas e os dados ficam.
+--
+-- Idempotente. Reversão: supabase/rollback/0019_fecha_cadastro_legado_down.sql
+-- =====================================================================================
+revoke execute on function public.create_tenant_with_owner(text, text) from public, anon, authenticated;
