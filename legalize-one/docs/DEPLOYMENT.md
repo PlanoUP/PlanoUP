@@ -164,3 +164,8 @@ imobiliária ativa pela função legada. Só `revoke`; reversão em `supabase/ro
 - Produção: `dpl_4ne99GCUUjEHXDabZrgN78oxmbod` (commit `512b465`), com o alias `impulsigo.vercel.app` reapontado.
   Para reverter o site: reapontar o alias para `dpl_3GrNa3EgyS4Qys8UJJjjBJDr57N1`. Para reverter o banco:
   `supabase/rollback/0020_platform_profile_slug_down.sql`.
+
+### 14/12/2026 15:35 — Site exclusivo da Legalize ligado ao painel
+- Impulsigo publicado em produção: `dpl_7XbE1hkHhy5QkAZ476xaAmFXt3yQ` (commit fda7251, inclui b596ff7). Alias `impulsigo.vercel.app` reatribuído (antes `dpl_4ne99GCU…`, disponível para rollback).
+- Broker Legalize (`legalize-solucoes-imobiliaria`): `social_links.site = https://legalize-imoveis.vercel.app` (antes `{}`). Para desfazer, apagar o campo Site em Meu site.
+- Site da Legalize em produção: `dpl_CCnyMh9rR6cp3cM5eQR2FttkfUuH` (capa em vídeo, nova paleta, retrato do CEO).
