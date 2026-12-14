@@ -50,7 +50,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
         q: 'Quanto tempo leva a implantação?',
         a: 'O prazo é combinado na proposta e depende do envio dos seus materiais (foto, logo e imóveis). A página só vai ao ar depois da sua aprovação.',
       },
-      { q: 'Que suporte eu tenho?', a: 'Suporte técnico e treinamento na implantação em todos os planos. No Pro e no 360°, atendimento prioritário; no 360°, também acompanhamento comercial. O canal de atendimento é combinado na proposta.' },
+      { q: 'Que suporte eu tenho?', a: 'Suporte técnico e treinamento na implantação em todos os planos. No 360°, também acompanhamento comercial. O canal e o horário de atendimento são combinados na proposta.' },
       {
         q: 'A plataforma recebe atualizações?',
         a: 'Sim, melhorias e correções entram sem você precisar reinstalar nada. Itens marcados como “em breve” ainda não fazem parte dos planos; avisamos os clientes quando estiverem prontos.',

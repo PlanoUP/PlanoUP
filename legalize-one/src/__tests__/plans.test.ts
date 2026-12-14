@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { canAdd, parseEntitlements, PLANS } from '@/lib/entitlements'
-import { CRM_PLANS, FOUNDERS_OFFER, PLANS as OFFER } from '@/marketing/offer'
+import { COMPARISON, CRM_PLANS, FOUNDERS_OFFER, PLANS as OFFER } from '@/marketing/offer'
 import migration from '../../supabase/migrations/0017_tabela_comercial_2026.sql?raw'
 import migration18 from '../../supabase/migrations/0018_crm_saas.sql?raw'
 
@@ -57,9 +57,12 @@ describe('planos do corretor: banco, painel e página iguais', () => {
     expect(parseEntitlements({ plan: 'premium' }).limits.max_photos_per_property).toBeNull()
   })
 
-  it('página de planos: nomes e selo da tabela comercial', () => {
+  it('página de planos: nomes, sem selo de popularidade nem suporte prioritário sem prazo definido', () => {
     expect(OFFER.map((p) => p.name)).toEqual(['Impulsigo Start', 'Impulsigo Pro', 'Impulsigo 360°'])
-    expect(OFFER.find((p) => p.featured)?.badge).toBe('Mais escolhido')
+    // Sem clientes ainda: nada de "Mais escolhido". Sem SLA: nada de "suporte prioritário".
+    expect(OFFER.some((p) => p.badge)).toBe(false)
+    const texts = [...OFFER.flatMap((p) => p.items.map((i) => i.text)), ...COMPARISON.map((c) => c.label)].join(' ')
+    expect(texts).not.toMatch(/prioritári/i)
   })
 
   for (const code of ['crm_essencial', 'crm_connect', 'crm_intelligence'] as const) {

@@ -53,7 +53,6 @@ export const PLANS: Plan[] = [
     maxPhotos: ENTITLEMENTS.corretor_premium.limits.max_photos_per_property ?? 0,
     pitch: 'Estrutura completa para vender mais.',
     featured: true,
-    badge: 'Mais escolhido',
     items: [
       { text: 'Site imobiliário completo, com domínio próprio' },
       { text: 'Catálogo interativo: até 150 imóveis, 30 fotos cada, vídeos, tour 360° e 3D' },
@@ -61,7 +60,7 @@ export const PLANS: Plan[] = [
       { text: 'CRM integrado' },
       { text: 'Funil de vendas e agenda de visitas' },
       { text: 'Dashboard gerencial' },
-      { text: 'Hospedagem e suporte prioritário' },
+      { text: 'Hospedagem e suporte técnico' },
     ],
   },
   {
@@ -181,7 +180,6 @@ export const COMPARISON: { label: string; start: Included; pro: Included; p360: 
   { label: 'CRM integrado e funil de vendas', start: false, pro: true, p360: true },
   { label: 'Agenda de visitas e retornos', start: false, pro: true, p360: true },
   { label: 'Dashboard gerencial', start: false, pro: true, p360: true },
-  { label: 'Suporte prioritário', start: false, pro: true, p360: true },
   { label: 'Gestão de tráfego pago (verba à parte)', start: false, pro: false, p360: true },
   { label: '8 criativos e 4 vídeos por mês', start: false, pro: false, p360: true },
   { label: 'Estratégia de marketing e relatório de desempenho', start: false, pro: false, p360: true },
