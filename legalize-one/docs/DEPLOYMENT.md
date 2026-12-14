@@ -148,3 +148,11 @@ Reversão: devolver o domínio ao projeto `impulsigo`, que segue intacto.
 
 `supabase/migrations/0019_fecha_cadastro_legado.sql`: tira a permissão de usuários logados de criar
 imobiliária ativa pela função legada. Só `revoke`; reversão em `supabase/rollback/0019_..._down.sql`.
+
+## Publicação de 14/12/2026 (autorizada pelo Diogo: "Pode subir, publicar")
+
+- Migration **0019** aplicada no banco de produção. Conferido depois: `create_tenant_with_owner` não é mais executável
+  por `anon` nem por `authenticated`; o cadastro normal (`create_account`) continua liberado; 5 contas, nenhuma alterada.
+- Produção: `dpl_3GrNa3EgyS4Qys8UJJjjBJDr57N1` (commit `de4cd1e`), com o alias `impulsigo.vercel.app` reapontado.
+  Para reverter o site: reapontar o alias para `dpl_4EemGW2fDNngyrrA5NtxfBWa7gy9`. Para reverter o banco: `supabase/rollback/0019_fecha_cadastro_legado_down.sql`.
+- A função `notify-lead` **não** foi republicada; fica para quando o Resend tiver domínio verificado (seções D e E).
