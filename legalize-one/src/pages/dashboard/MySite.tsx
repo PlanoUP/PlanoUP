@@ -1,3 +1,4 @@
+import { exclusiveSite } from '@/dashboard/publicLinks'
 import { Check, ExternalLink, Globe, ImagePlus, Loader2, Save, Trash2 } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { ACCENT_COLORS } from '@/broker/profile'
@@ -26,7 +27,7 @@ type TextKey = Exclude<keyof SiteForm, 'public_profile' | 'social' | 'accent_col
 function Editor({ initial }: { initial: MySiteData }) {
   const ws = useWorkspace()
   const [form, setForm] = useState<SiteForm>(() => toSiteForm(initial.site))
-  const [saved, setSaved] = useState({ slug: initial.site.profile_slug, published: initial.site.public_profile })
+  const [saved, setSaved] = useState({ slug: initial.site.profile_slug, published: initial.site.public_profile, site: exclusiveSite(initial.site.social_links?.site) })
   const [errors, setErrors] = useState<SiteErrors>({})
   const [busy, setBusy] = useState<'save' | 'photo' | 'cover' | null>(null)
   const [msg, setMsg] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
@@ -54,7 +55,11 @@ function Editor({ initial }: { initial: MySiteData }) {
     setMsg(null)
     try {
       await saveMySite(ws.tenantId, initial.site.id, r.patch)
-      setSaved({ slug: r.patch.profile_slug, published: r.patch.public_profile })
+      setSaved({
+        slug: r.patch.profile_slug,
+        published: r.patch.public_profile,
+        site: initial.extended ? exclusiveSite((r.patch.social_links as { site?: string } | undefined)?.site) : saved.site,
+      })
       setMsg({ tone: 'ok', text: r.patch.public_profile ? 'Salvo. Sua página já mostra as mudanças.' : 'Salvo. A página continua fora do ar até você publicar.' })
     } catch (err) {
       setMsg({ tone: 'error', text: err instanceof Error ? err.message : 'Não foi possível salvar.' })
@@ -79,7 +84,8 @@ function Editor({ initial }: { initial: MySiteData }) {
   }
 
   const accentHex = form.accent_color ? ACCENT_COLORS[form.accent_color].hex : ACCENT_COLORS.navy.hex
-  const pageUrl = saved.slug ? `/corretor/${saved.slug}` : null
+  // Cliente com site exclusivo (campo "Site" das redes): o botão abre o site dele, não a página padrão.
+  const pageUrl = saved.site ?? (saved.slug ? `/corretor/${saved.slug}` : null)
   const pending = initial.accountStatus === 'pending'
   const err = (k: keyof SiteErrors) => errors[k]
 
@@ -92,7 +98,7 @@ function Editor({ initial }: { initial: MySiteData }) {
         </div>
         {pageUrl && saved.published && !pending && (
           <a href={pageUrl} {...(isDemoMode() ? {} : { target: '_blank', rel: 'noreferrer' })} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-navy-800">
-            Ver minha página <ExternalLink className="size-3.5" aria-hidden="true" />
+            {saved.site ? 'Ver meu site' : 'Ver minha página'} <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
         )}
       </div>
