@@ -29,7 +29,7 @@ if [ $# -ge 1 ]; then
 fi
 
 cd "$BASE/app"
-cat bte_head.js bte_sheet_v3.js bte_mid.js bte_fotos.js bte_pdf.js bte_tail_v2.js > bte_report.js
+cat bte_head.js bte_sheet_v4.js bte_mid.js bte_fotos.js bte_pdf.js bte_tail_v2.js > bte_report.js
 node inject.mjs out/index.html
 mkdir -p "$REPO/public/brava-report"
 cp out/index.html "$REPO/public/brava-report/index.html"
