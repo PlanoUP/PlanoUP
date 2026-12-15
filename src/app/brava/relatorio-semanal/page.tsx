@@ -23,9 +23,9 @@ type Bte = {
 };
 
 const VIEWS = [
+  { key: "bol-cover", label: "Boletim", icon: Presentation },
   { key: "reportview", label: "Report da semana", icon: FileDown },
   { key: "report", label: "Observações", icon: PencilLine },
-  { key: "consolidated", label: "Apresentação", icon: Presentation },
 ] as const;
 
 function fmtDate(iso?: string) {
@@ -36,7 +36,7 @@ function fmtDate(iso?: string) {
 
 export default function RelatorioSemanalPage() {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [view, setView] = useState<(typeof VIEWS)[number]["key"]>("reportview");
+  const [view, setView] = useState<(typeof VIEWS)[number]["key"]>("bol-cover");
   const [meta, setMeta] = useState<BteMeta | null>(null);
   const [status, setStatus] = useState<string>("");
   const [busy, setBusy] = useState(false);
@@ -157,7 +157,7 @@ export default function RelatorioSemanalPage() {
         <div className="overflow-hidden rounded-brava-md border border-brava-border bg-brava-white shadow-brava-sm">
           <iframe
             ref={frame}
-            src={`${REPORT_SRC}#reportview`}
+            src={`${REPORT_SRC}#bol-cover`}
             title="BRAVA Tank Experience — relatório semanal"
             onLoad={readMeta}
             className="block h-[calc(100vh-210px)] min-h-[560px] w-full"

@@ -21,20 +21,20 @@ function ReportView({onClose}){const svg=V.useMemo(()=>sheet({obs:getObs()}).svg
    h.jsxs("div",{style:{color:"#fff",fontSize:20,fontWeight:800},children:["Report semanal · status ",d10(vt.statusDate),h.jsx("span",{style:{fontSize:14,fontWeight:600,color:"#D9D5F0",marginLeft:14},children:"observações editáveis no slide Avanço Semanal · Esc para fechar"})]}),
    h.jsxs("div",{style:{display:"flex",gap:10,alignItems:"center",background:"#fff",borderRadius:14,padding:"6px 8px 6px 14px"},children:[h.jsx(Buttons,{inModal:!0}),h.jsx("button",{onClick:e=>{e.stopPropagation();onClose()},style:{border:"none",background:"var(--g100)",borderRadius:10,width:42,height:42,fontSize:22,fontWeight:800,color:"var(--navy)",cursor:"pointer"},children:"×"})]})]}),
   h.jsx("div",{onClick:stopK,style:{width:w,height:hh,borderRadius:14,overflow:"hidden",background:"#fff",boxShadow:"0 30px 80px rgba(0,0,0,.45)",cursor:"default"},dangerouslySetInnerHTML:{__html:svg.replace(/width="1680" height="1188"/,`width="${w}" height="${hh}"`)}})]})}
-function ReportSlide(){const svg=V.useMemo(()=>sheet({obs:getObs()}).svg,[]);const sc=1000/H0,w=W0*sc,hh=H0*sc;const wk=isoWeek(vt.statusDate);
+function ReportSlide(){const svg=V.useMemo(()=>sheet({obs:getObs()}).svg,[]);const sc=960/H0,w=W0*sc,hh=H0*sc;const wk=isoWeek(vt.statusDate);
  return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[
-  h.jsx("div",{style:{position:"absolute",left:60,top:40,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:"#fff"},dangerouslySetInnerHTML:{__html:svg.replace(/width="1680" height="1188"/,`width="${w}" height="${hh}"`)}}),
+  h.jsx("div",{style:{position:"absolute",left:60,top:30,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:"#fff"},dangerouslySetInnerHTML:{__html:svg.replace(/width="1680" height="1188"/,`width="${w}" height="${hh}"`)}}),
   h.jsxs("div",{style:{position:"absolute",left:60+w+36,right:48,top:48,display:"flex",flexDirection:"column",gap:18},children:[
-   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:"CAPÍTULO 05 · GESTÃO"}),
+   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`BOLETIM SEMANAL · PÁGINA 2 DE ${3+kt.length}`}),
    h.jsx("div",{style:{fontSize:30,fontWeight:800,color:"var(--navy)",lineHeight:1.1},children:"Report semanal"}),
    h.jsx("div",{style:{fontSize:15,fontWeight:600,color:"var(--g600)",lineHeight:1.4},children:`Semana ${wk.w}/${wk.y} · status ${d10(vt.statusDate)}`}),
    h.jsx(Buttons,{col:!0}),
    h.jsx("div",{style:{height:1,background:"var(--g200)",margin:"4px 0"}}),
    h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:"PARA ENVIO POR E-MAIL"}),
    h.jsx(FullButton,{}),
-   h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:"Capa, report, curva S e, para cada tanque, a página de detalhe e o registro fotográfico com a atividade e o descritivo de cada foto. Observações editáveis no próximo slide (Avanço semanal)."})]})]})}
+   h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:"Capa, report, curva S e, para cada tanque, a página de detalhe e o registro fotográfico com a atividade e o descritivo de cada foto. Observações editáveis no slide “Observações do planejamento”."})]})]})}
 function Slide(){const[obs,setObs]=V.useState(()=>{const o=getObs();return{general:o.general,tanks:{...o.tanks}}});const s=V.useMemo(()=>sheet({obs}).svg,[obs]);const sc=1135/W0;const[view,setView]=V.useState(!1);
- return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[h.jsx(Ln,{eyebrow:"Capítulo 05 · Gestão",title:"Avanço semanal — report",right:h.jsx(Buttons,{})}),
+ return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[h.jsx(Ln,{eyebrow:"Boletim semanal · Observações",title:"Observações do planejamento",right:h.jsx(Buttons,{})}),
   h.jsx("div",{title:"Clique para ampliar",onMouseDown:stopK,onClick:e=>{e.stopPropagation();setView(!0)},style:{position:"absolute",left:96,top:205,width:W0*sc,height:H0*sc,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:"#fff",cursor:"zoom-in"},dangerouslySetInnerHTML:{__html:s.replace(/width="1680" height="1188"/,`width="${W0*sc}" height="${H0*sc}"`)}}),
   h.jsx(Editor,{obs,setObs}),view&&h.jsx(ReportView,{onClose:()=>setView(!1)}),
   h.jsx(jc,{})]})}
@@ -64,5 +64,5 @@ function SCurve(){const[sel,setSel]=V.useState("all");if(!SC)return null;
     h.jsxs("div",{style:{display:"flex",alignItems:"baseline",gap:10,marginTop:6},children:[h.jsx("span",{style:{fontSize:32,fontWeight:800,color:"var(--navy)"},children:pc(r)}),h.jsxs("span",{style:{fontSize:15,fontWeight:700,color:"var(--g500)"},children:["prev. ",pc(p)]}),h.jsx("span",{style:{fontSize:15,fontWeight:800,color:d<0?"var(--crit)":"#0F7B4B"},children:pp(d)})]})]},k)}),
    h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.4},children:"Clique para destacar a curva. Realizado = % do trabalho concluído nos MPPs, com os mesmos pesos (Hh dos boletins)."})]}),
   h.jsx(jc,{})]})}
-return{meta:()=>({statusDate:vt.statusDate,baselineDate:vt.baselineDate,week:isoWeek(vt.statusDate),tanks:kt.length}),sheet,notes,png,pdf,fullReport,FullButton,Buttons,Chip,SheetPanel,Slide,SCurve,StatusPill,Phase,SheetStatus,PhotoCard,Gallery,ReportSlide,ds,d10,groups,totals}})();
+return{BolPage,pagesSvg,meta:()=>({statusDate:vt.statusDate,baselineDate:vt.baselineDate,week:isoWeek(vt.statusDate),tanks:kt.length}),sheet,notes,png,pdf,fullReport,FullButton,Buttons,Chip,SheetPanel,Slide,SCurve,StatusPill,Phase,SheetStatus,PhotoCard,Gallery,ReportSlide,ds,d10,groups,totals}})();
 try{window.BTE=BTE;window.dispatchEvent(new Event('bte-ready'))}catch(e){}
