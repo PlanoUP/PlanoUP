@@ -25,7 +25,7 @@ function ReportSlide(){const svg=V.useMemo(()=>sheet({obs:getObs()}).svg,[]);con
  return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[
   h.jsx("div",{style:{position:"absolute",left:60,top:30,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:"#fff"},dangerouslySetInnerHTML:{__html:svg.replace(/width="1680" height="1188"/,`width="${w}" height="${hh}"`)}}),
   h.jsxs("div",{style:{position:"absolute",left:60+w+36,right:48,top:48,display:"flex",flexDirection:"column",gap:18},children:[
-   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`BOLETIM SEMANAL · PÁGINA 2 DE ${3+kt.length}`}),
+   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`BOLETIM SEMANAL · PÁGINA 2 DE ${3+2*kt.length}`}),
    h.jsx("div",{style:{fontSize:30,fontWeight:800,color:"var(--navy)",lineHeight:1.1},children:"Report semanal"}),
    h.jsx("div",{style:{fontSize:15,fontWeight:600,color:"var(--g600)",lineHeight:1.4},children:`Semana ${wk.w}/${wk.y} · status ${d10(vt.statusDate)}`}),
    h.jsx(Buttons,{col:!0}),

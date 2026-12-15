@@ -5,12 +5,12 @@
 "StartDate": "2026-12-02T09:00",
 "FinishDate": "2027-08-13T15:00",
 "StatusDate": null,
-"CurrentDate": "2026-12-14T09:41:01.651650933",
+"CurrentDate": "2026-12-15T18:09:14.500145447",
 "MinutesPerDay": "480",
 "MinutesPerWeek": "2400",
 "DaysPerMonth": "20",
-"LastSaved": "2026-12-10T09:23",
-"Revision": "1",
+"LastSaved": "2026-12-15T12:51",
+"Revision": "2",
 "Author": "RCS-029950",
 "BaselineDate": null,
 "DefaultCalendar": "[ProjectCalendar\n   ID=3\n   name=24 Horas\n   baseCalendarName=\n   [Day MONDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day TUESDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day WEDNESDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day THURSDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day FRIDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day SATURDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n   [Day SUNDAY\n      type=WORKING\n      hours=[ProjectCalendarHours [LocalTimeRange start=00:00 end=00:00]]\n   ]\n]\n",
@@ -41,9 +41,9 @@
 },
 "astart": "2025-10-30T07:00",
 "afinish": null,
-"pct": "39.0",
+"pct": "40.0",
 "ppct": "0",
-"wpct": "35.0",
+"wpct": "37.0",
 "work": {
 "v": 108674.115,
 "u": "h"
@@ -53,84 +53,12 @@
 "u": "h"
 },
 "awork": {
-"v": 38336.541666666664,
+"v": 40315.29,
 "u": "h"
 },
 "critical": true,
 "tslack": {
 "v": 0.0,
-"u": "d"
-},
-"external": false,
-"subproj": null,
-"notes": null,
-"bcost": "0.0",
-"cost": "0.0",
-"bcws": null,
-"bcwp": null,
-"cf": {
-"TEXT10": "38%",
-"FLAG1": "False",
-"FLAG2": "False",
-"FLAG3": "False",
-"FLAG4": "False",
-"FLAG5": "False",
-"FLAG6": "False",
-"FLAG7": "False",
-"FLAG8": "False",
-"FLAG9": "False",
-"FLAG10": "False",
-"FLAG11": "False",
-"FLAG12": "False",
-"FLAG13": "False",
-"FLAG14": "False",
-"FLAG15": "False",
-"FLAG16": "False",
-"FLAG17": "False",
-"FLAG18": "False",
-"FLAG19": "False",
-"FLAG20": "False"
-}
-},
-{
-"id": 1,
-"uid": 10,
-"lvl": 1,
-"name": "TANQUES ATI",
-"wbs": "1",
-"outline": "1",
-"summary": true,
-"milestone": false,
-"active": true,
-"start": "2025-10-30T07:00",
-"finish": "2027-07-28T07:40",
-"bstart": null,
-"bfinish": null,
-"bdur": null,
-"dur": {
-"v": 1908.0833333333333,
-"u": "d"
-},
-"astart": "2025-10-30T07:00",
-"afinish": null,
-"pct": "44.0",
-"ppct": "0",
-"wpct": "39.0",
-"work": {
-"v": 74553.68,
-"u": "h"
-},
-"bwork": {
-"v": 0.0,
-"u": "h"
-},
-"awork": {
-"v": 29230.52666666667,
-"u": "h"
-},
-"critical": false,
-"tslack": {
-"v": 48.916666666666664,
 "u": "d"
 },
 "external": false,
@@ -165,6 +93,78 @@
 }
 },
 {
+"id": 1,
+"uid": 10,
+"lvl": 1,
+"name": "TANQUES ATI",
+"wbs": "1",
+"outline": "1",
+"summary": true,
+"milestone": false,
+"active": true,
+"start": "2025-10-30T07:00",
+"finish": "2027-07-27T08:28",
+"bstart": null,
+"bfinish": null,
+"bdur": null,
+"dur": {
+"v": 1905.1833333333334,
+"u": "d"
+},
+"astart": "2025-10-30T07:00",
+"afinish": null,
+"pct": "44.0",
+"ppct": "0",
+"wpct": "41.0",
+"work": {
+"v": 74553.68,
+"u": "h"
+},
+"bwork": {
+"v": 0.0,
+"u": "h"
+},
+"awork": {
+"v": 30716.876666666667,
+"u": "h"
+},
+"critical": false,
+"tslack": {
+"v": 51.81666666666667,
+"u": "d"
+},
+"external": false,
+"subproj": null,
+"notes": null,
+"bcost": "0.0",
+"cost": "0.0",
+"bcws": null,
+"bcwp": null,
+"cf": {
+"TEXT10": "41%",
+"FLAG1": "False",
+"FLAG2": "False",
+"FLAG3": "False",
+"FLAG4": "False",
+"FLAG5": "False",
+"FLAG6": "False",
+"FLAG7": "False",
+"FLAG8": "False",
+"FLAG9": "False",
+"FLAG10": "False",
+"FLAG11": "False",
+"FLAG12": "False",
+"FLAG13": "False",
+"FLAG14": "False",
+"FLAG15": "False",
+"FLAG16": "False",
+"FLAG17": "False",
+"FLAG18": "False",
+"FLAG19": "False",
+"FLAG20": "False"
+}
+},
+{
 "id": 2,
 "uid": 1,
 "lvl": 2,
@@ -175,19 +175,19 @@
 "milestone": false,
 "active": true,
 "start": "2025-10-30T07:00",
-"finish": "2027-06-07T09:00",
+"finish": "2027-06-09T15:00",
 "bstart": null,
 "bfinish": null,
 "bdur": null,
 "dur": {
-"v": 14042.0,
+"v": 14096.0,
 "u": "h"
 },
 "astart": "2025-10-30T07:00",
 "afinish": null,
-"pct": "83.0",
+"pct": "84.0",
 "ppct": "0",
-"wpct": "55.0",
+"wpct": "59.0",
 "work": {
 "v": 10764.813333333334,
 "u": "h"
@@ -197,12 +197,12 @@
 "u": "h"
 },
 "awork": {
-"v": 5891.92,
+"v": 6385.67,
 "u": "h"
 },
 "critical": false,
 "tslack": {
-"v": 1614.0,
+"v": 1560.0,
 "u": "h"
 },
 "external": false,
@@ -213,7 +213,7 @@
 "bcws": null,
 "bcwp": null,
 "cf": {
-"TEXT10": "79%",
+"TEXT10": "82%",
 "FLAG1": "False",
 "FLAG2": "False",
 "FLAG3": "False",
@@ -329,9 +329,9 @@
 },
 "astart": "2026-05-11T07:30",
 "afinish": null,
-"pct": "41.0",
+"pct": "43.0",
 "ppct": "0",
-"wpct": "52.0",
+"wpct": "54.0",
 "work": {
 "v": 39058.5,
 "u": "h"
@@ -341,7 +341,7 @@
 "u": "h"
 },
 "awork": {
-"v": 20245.04,
+"v": 21165.64,
 "u": "h"
 },
 "critical": false,
@@ -391,17 +391,17 @@
 "milestone": false,
 "active": true,
 "start": "2026-10-01T09:00",
-"finish": "2027-07-28T07:40",
+"finish": "2027-07-27T08:28",
 "bstart": null,
 "bfinish": null,
 "bdur": null,
 "dur": {
-"v": 7198.666666666667,
+"v": 7175.466666666666,
 "u": "h"
 },
 "astart": "2026-10-01T09:00",
 "afinish": null,
-"pct": "15.0",
+"pct": "14.0",
 "ppct": "0",
 "wpct": "9.0",
 "work": {
@@ -413,12 +413,12 @@
 "u": "h"
 },
 "awork": {
-"v": 863.7666666666667,
+"v": 935.7666666666667,
 "u": "h"
 },
 "critical": false,
 "tslack": {
-"v": 391.3333333333333,
+"v": 414.53333333333336,
 "u": "h"
 },
 "external": false,
@@ -429,7 +429,7 @@
 "bcws": null,
 "bcwp": null,
 "cf": {
-"TEXT10": "18%",
+"TEXT10": "22%",
 "FLAG1": "False",
 "FLAG2": "False",
 "FLAG3": "False",
@@ -473,9 +473,9 @@
 },
 "astart": "2026-08-03T09:00",
 "afinish": null,
-"pct": "24.0",
+"pct": "26.0",
 "ppct": "0",
-"wpct": "27.0",
+"wpct": "28.0",
 "work": {
 "v": 34120.435,
 "u": "h"
@@ -485,7 +485,7 @@
 "u": "h"
 },
 "awork": {
-"v": 9106.015,
+"v": 9598.413333333334,
 "u": "h"
 },
 "critical": true,
@@ -501,7 +501,7 @@
 "bcws": null,
 "bcwp": null,
 "cf": {
-"TEXT10": "34%",
+"TEXT10": "36%",
 "FLAG1": "False",
 "FLAG2": "False",
 "FLAG3": "False",
@@ -573,7 +573,7 @@
 "bcws": null,
 "bcwp": null,
 "cf": {
-"TEXT10": "6%",
+"TEXT10": "8%",
 "FLAG1": "False",
 "FLAG2": "False",
 "FLAG3": "False",
@@ -617,9 +617,9 @@
 },
 "astart": "2026-08-03T09:00",
 "afinish": null,
-"pct": "43.0",
+"pct": "46.0",
 "ppct": "0",
-"wpct": "48.0",
+"wpct": "51.0",
 "work": {
 "v": 16226.435,
 "u": "h"
@@ -629,7 +629,7 @@
 "u": "h"
 },
 "awork": {
-"v": 7747.015,
+"v": 8239.413333333334,
 "u": "h"
 },
 "critical": false,
@@ -645,7 +645,7 @@
 "bcws": null,
 "bcwp": null,
 "cf": {
-"TEXT10": "64%",
+"TEXT10": "65%",
 "FLAG1": "False",
 "FLAG2": "False",
 "FLAG3": "False",

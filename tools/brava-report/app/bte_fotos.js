@@ -8,7 +8,7 @@ const EMB=/*__FOTOS_EMB__*/[];
 const META={};const mkey=(tag,ts)=>`${tag}_${ts}`;const MLK="bte-fotos-meta-v1";
 function metaLocalLoad(){try{const o=JSON.parse(localStorage.getItem(MLK)||"{}");for(const k in o)META[k]=o[k]}catch(e){}}
 async function metaSave(row,patch){const k=mkey(row.tag,row.ts),v={...(META[k]||{}),...patch};META[k]=v;
- if(FOTO.mode==="shared")await FOTO.db.doc("fotosmeta/"+k).set({tag:row.tag,ts:row.ts,caption:v.caption??row.caption??"",act:v.act??row.act??"",date:v.date??row.date??""});
+ if(FOTO.mode==="shared")await FOTO.db.doc("fotosmeta/"+k).set({tag:row.tag,ts:row.ts,caption:v.caption??row.caption??"",act:v.act??row.act??"",date:v.date??row.date??"",slot:v.slot??0});
  else{try{const o=JSON.parse(localStorage.getItem(MLK)||"{}");o[k]=v;localStorage.setItem(MLK,JSON.stringify(o))}catch(e){}}fotoEmit()}
 const FOTO={mode:null,db:null,as:null,canAdd:!1,rows:[],ready:!1,msg:""};const fotoL=new Set();
 const fotoEmit=()=>{for(const f of fotoL)try{f()}catch(e){}};
@@ -17,7 +17,7 @@ const idbAll=async()=>{const d=await idbOpen();return new Promise((ok,er)=>{cons
 const idbPut=async v=>{const d=await idbOpen();return new Promise((ok,er)=>{const t=d.transaction("fotos","readwrite");t.objectStore("fotos").put(v);t.oncomplete=ok;t.onerror=()=>er(t.error)})};
 const idbDel=async id=>{const d=await idbOpen();return new Promise((ok,er)=>{const t=d.transaction("fotos","readwrite");t.objectStore("fotos").delete(id);t.oncomplete=ok;t.onerror=()=>er(t.error)})};
 const urlCache=new Map();const blobUrl=(id,b)=>{if(!urlCache.has(id))urlCache.set(id,URL.createObjectURL(b));return urlCache.get(id)};
-async function idbReload(){try{const all=await idbAll();FOTO.rows=all.map(r=>({id:r.id,tag:r.tag,caption:r.caption||"",act:r.act||"",date:r.date||"",ts:r.ts||0,src:blobUrl(r.id,r.blob)}))}catch(e){FOTO.msg="Não foi possível abrir o armazenamento de fotos deste navegador."}FOTO.ready=!0;fotoEmit()}
+async function idbReload(){try{const all=await idbAll();FOTO.rows=all.map(r=>({id:r.id,tag:r.tag,caption:r.caption||"",act:r.act||"",date:r.date||"",ts:r.ts||0,slot:r.slot|0,src:blobUrl(r.id,r.blob)}))}catch(e){FOTO.msg="Não foi possível abrir o armazenamento de fotos deste navegador."}FOTO.ready=!0;fotoEmit()}
 let fotoStarted=!1;
 async function fotoInit(){if(fotoStarted)return;fotoStarted=!0;const c=window.claude;
  if(!c||typeof c.use!=="function"){FOTO.mode="local";FOTO.canAdd=typeof indexedDB!=="undefined";metaLocalLoad();await idbReload();return}
@@ -26,14 +26,14 @@ async function fotoInit(){if(fotoStarted)return;fotoStarted=!0;const c=window.cl
  if(!db){FOTO.mode="none";FOTO.ready=!0;fotoEmit();return}
  FOTO.mode="shared";FOTO.db=db;FOTO.as=as;FOTO.canAdd=!!as;fotoEmit();
  const tm=setTimeout(()=>{if(!FOTO.ready){FOTO.ready=!0;FOTO.msg="As fotos compartilhadas ainda não carregaram.";fotoEmit()}},10000);
- db.collection("fotosmeta").onSnapshot(s=>{for(const d of s.docs){const v=d.data()||{};META[d.id]={caption:String(v.caption||""),act:String(v.act||""),date:String(v.date||"")}}fotoEmit()},()=>{});
- db.collection("fotos").onSnapshot(s=>{FOTO.rows=s.docs.map(d=>{const v=d.data()||{};return{id:d.id,tag:String(v.tag||""),caption:String(v.caption||""),act:String(v.act||""),date:String(v.date||""),ts:+v.ts||0,asset:String(v.asset||""),src:"/_blob/"+encodeURIComponent(String(v.asset||""))}});if(!s.metadata.fromCache){clearTimeout(tm);FOTO.msg=""}FOTO.ready=!0;fotoEmit()},e=>{clearTimeout(tm);FOTO.ready=!0;FOTO.msg="Não foi possível carregar as fotos compartilhadas.";fotoEmit()})}
+ db.collection("fotosmeta").onSnapshot(s=>{for(const d of s.docs){const v=d.data()||{};META[d.id]={caption:String(v.caption||""),act:String(v.act||""),date:String(v.date||""),slot:+v.slot||0}}fotoEmit()},()=>{});
+ db.collection("fotos").onSnapshot(s=>{FOTO.rows=s.docs.map(d=>{const v=d.data()||{};return{id:d.id,tag:String(v.tag||""),caption:String(v.caption||""),act:String(v.act||""),date:String(v.date||""),ts:+v.ts||0,slot:+v.slot||0,asset:String(v.asset||""),src:"/_blob/"+encodeURIComponent(String(v.asset||""))}});if(!s.metadata.fromCache){clearTimeout(tm);FOTO.msg=""}FOTO.ready=!0;fotoEmit()},e=>{clearTimeout(tm);FOTO.ready=!0;FOTO.msg="Não foi possível carregar as fotos compartilhadas.";fotoEmit()})}
 async function shrink(file){const bmp=await createImageBitmap(file);const k=Math.min(1,2200/Math.max(bmp.width,bmp.height));const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);bmp.close&&bmp.close();return await new Promise(r=>cv.toBlob(r,"image/jpeg",.86))}
 const dISO=t=>{const d=new Date(t);return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
-async function fotoAdd(tag,files){for(const f of files){if(!/^image\//.test(f.type))continue;const blob=await shrink(f);const date=dISO(f.lastModified||Date.now()),ts=Date.now();
-  if(FOTO.mode==="shared"){const up=await FOTO.as.upload(blob,{type:"image/jpeg"});await FOTO.db.collection("fotos").doc().set({tag,asset:up.id,caption:"",act:"",date,ts})}
-  else if(FOTO.mode==="local"){await idbPut({id:"f"+ts+Math.random().toString(36).slice(2,7),tag,blob,caption:"",date,ts})}}
- if(FOTO.mode==="local")await idbReload()}
+async function fotoAdd(tag,files,slot=0){let last=null;for(const f of files){if(!/^image\//.test(f.type))continue;const blob=await shrink(f);const date=dISO(f.lastModified||Date.now()),ts=Date.now();last=ts;
+  if(FOTO.mode==="shared"){const up=await FOTO.as.upload(blob,{type:"image/jpeg"});await FOTO.db.collection("fotos").doc().set({tag,asset:up.id,caption:"",act:"",date,ts,slot})}
+  else if(FOTO.mode==="local"){await idbPut({id:"f"+ts+Math.random().toString(36).slice(2,7),tag,blob,caption:"",date,ts,slot})}}
+ if(FOTO.mode==="local")await idbReload();return last}
 const fdeb={};function saveSoon(row,patch,k){clearTimeout(fdeb[k]);fdeb[k]=setTimeout(()=>{delete fdeb[k];fotoSave(row,patch).catch(()=>{})},500)}
 async function fotoSave(row,patch){if(row.emb)return metaSave(row,patch);if(FOTO.mode==="shared")await FOTO.db.doc("fotos/"+row.id).update(patch);
  else if(FOTO.mode==="local"){const all=await idbAll();const r=all.find(x=>x.id===row.id);if(r){await idbPut({...r,...patch});await idbReload()}}}
@@ -100,3 +100,16 @@ function PhotoCard({tag}){const F=useFotos(tag);const[open,setOpen]=V.useState(n
   h.jsxs("div",{style:{position:"relative",borderRadius:10,overflow:"hidden"},children:[cell(side[1],{position:"absolute",inset:0}),extra>0&&h.jsx("div",{style:{position:"absolute",inset:0,background:"rgba(26,5,114,.62)",display:"grid",placeItems:"center",color:"#fff",fontSize:20,fontWeight:800},children:`+${extra}`})]}),
   h.jsxs("div",{style:{position:"absolute",left:18,bottom:18,background:"rgba(26,5,114,.88)",color:"#fff",borderRadius:9,padding:"5px 10px",fontSize:13.5,fontWeight:800,pointerEvents:"none"},children:[F.n?`${F.n} foto${F.n===1?"":"s"} · abrir galeria`:"Registro fotográfico"]}),
   open!=null&&h.jsx(Gallery,{tag,start:open,onClose:()=>setOpen(null)})]})}
+
+/* ---------- 8 espaços de foto por tanque ---------- */
+const NSLOT=8;
+function tankPhotos(tag){const embT=EMB.filter(e=>e.tag===tag),embTs=new Set(embT.map(e=>e.ts));
+ const own=FOTO.rows.filter(r=>r.tag===tag&&!embTs.has(r.ts)).map(r=>({...r,own:!0}));
+ const emb=embT.map(e=>{const o=META[mkey(e.tag,e.ts)]||{};return{id:"e"+e.ts,tag:e.tag,src:e.data,caption:o.caption??e.caption??"",act:o.act??e.act??"",date:o.date||e.date||"",ts:e.ts,slot:o.slot??e.slot??0,emb:!0}});
+ return[...own,...emb]}
+function slotsOf(list){const S=Array(NSLOT).fill(null),has=p=>(p.act||p.caption)?1:0;
+ const fixed=list.filter(p=>p.slot>=1&&p.slot<=NSLOT).sort((a,b)=>a.ts-b.ts);for(const p of fixed)S[p.slot-1]=p;
+ const placed=new Set(S.filter(Boolean).map(p=>p.id||p.ts));
+ const free=list.filter(p=>!(p.slot>=1&&p.slot<=NSLOT)&&p.slot!==-1&&!placed.has(p.id||p.ts)).sort((a,b)=>has(b)-has(a)||(b.date||"").localeCompare(a.date||"")||b.ts-a.ts);
+ for(const p of free){const i=S.indexOf(null);if(i<0)break;S[i]=p}return S}
+const slotSet=(row,slot)=>fotoSave(row,{slot});
