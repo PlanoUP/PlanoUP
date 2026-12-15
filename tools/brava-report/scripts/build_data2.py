@@ -135,7 +135,8 @@ for ti, (tag, fname, unit) in enumerate(TANKS):
     real = root["pctWork"]
     b = BOL[tag]
     wks = [datetime.fromisoformat(w) for w in b["weeks"]]
-    k = max(i for i, w in enumerate(wks) if w <= status)
+    # semana do boletim mais próxima da data de status: é a regra do campo "% Previsto" (Texto10) do MPP
+    k = min(range(len(wks)), key=lambda i: (abs((wks[i] - status).total_seconds()), -i))
     BWEEK = wks[k]
     bprev = {}
     for r in b["rows"]:
@@ -145,7 +146,7 @@ for ti, (tag, fname, unit) in enumerate(TANKS):
     PREV = lambda t: bprev.get(t["uid"], pct(t["cf"].get("TEXT10")))
     prev = bprev.get(root["uid"])
     text10 = pct(root["cf"].get("TEXT10"))
-    prev_src = f"Boletim 01 - Curva S (curva acumulada da LB0), semana iniciada em {BWEEK.strftime('%d/%m/%Y')}"
+    prev_src = f"Boletim 01 - Curva S (curva acumulada da LB0), semana de {BWEEK.strftime('%d/%m/%Y')}"
     real_src = "% trabalho concluído do MPP"
     print(tag, "boletim casou", len(bprev), "de", len(tasks), "| prev", prev, "| Texto10", text10, "| semana", BWEEK.date())
     if False:
