@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Boxes, GanttChartSquare, LayoutList, Package, Map, Wallet, Lock, Unlock, KeyRound, ClipboardCheck, FileText, FileDown, Users } from "lucide-react";
+import { LayoutGrid, Boxes, GanttChartSquare, LayoutList, Package, Map, Wallet, Lock, Unlock, KeyRound, ClipboardCheck, FileText, FileDown, Users, Milestone } from "lucide-react";
 import { useBravaData } from "@/lib/brava/context";
 import { useEditAuth } from "@/lib/brava/editAuthContext";
 import { formatShort } from "@/lib/brava/date-utils";
@@ -12,6 +12,7 @@ const TANQUES_NAV_ITEMS = [
   { href: "/brava", label: "Visão Geral", icon: LayoutGrid, matchExact: true },
   { href: "/brava/mapa", label: "Mapa", icon: Map, matchExact: true },
   { href: "/brava/campo", label: "Campo", icon: ClipboardCheck, matchExact: true },
+  { href: "/brava/paradas", label: "Paradas", icon: Milestone, matchExact: true, matchPrefix: true },
   { href: "/brava/consolidado", label: "Consolidado", icon: GanttChartSquare, matchExact: true },
   { href: "/brava/reports", label: "Relatório Executivo", icon: FileText, matchExact: true },
   { href: "/brava/relatorio-semanal", label: "Relatório Semanal (PDF)", icon: FileDown, matchExact: true },
@@ -22,6 +23,7 @@ const UNIDADES_NAV_ITEMS = [
   { href: "/brava/unidades", label: "Visão Geral", icon: LayoutGrid, matchExact: true },
   { href: "/brava/unidades#equipment-control", label: "Equipment Control", icon: Boxes, matchExact: false },
   { href: "/brava/unidades#cronograma", label: "Cronograma", icon: LayoutList, matchExact: false },
+  { href: "/brava/paradas", label: "Paradas", icon: Milestone, matchExact: true, matchPrefix: true },
   { href: "/brava/unidades/mapa", label: "Mapa", icon: Map, matchExact: true },
   { href: "/brava/unidades/custos", label: "Custos", icon: Wallet, matchExact: true },
   { href: "/brava/unidades/materiais", label: "Materiais", icon: Package, matchExact: true },
@@ -82,7 +84,11 @@ export default function Sidebar() {
 
       <nav className="flex-1 space-y-0.5 px-4 py-5">
         {navItems.map((item) => {
-          const active = item.matchExact ? pathname === item.href : false;
+          const active = "matchPrefix" in item && item.matchPrefix
+            ? pathname.startsWith(item.href)
+            : item.matchExact
+              ? pathname === item.href
+              : false;
           const Icon = item.icon;
           return (
             <Link
