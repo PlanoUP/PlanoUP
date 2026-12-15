@@ -245,6 +245,7 @@
     var plan = d.plan, order = Object.assign({}, d, { whatsapp: phone(d.whatsapp), code: code(), createdAt: new Date().toISOString(), utms: Object.assign({}, get("l", K_UTM, {}), get("s", K_UTM, {})) });
     set("l", K_ORDER, order);
     trackOnce("lead", "Lead", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
+    trackOnce("ic:" + plan, "InitiateCheckout", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
     track("GoToCheckout", { plan: plan, value: PRICE[plan], currency: "BRL" });
     setTimeout(function () {
       setTimeout(function () { sending = false; btn.disabled = false; renderAll(); $("submitErr").textContent = "O pagamento não abriu? Seu pedido está salvo. Toque em finalizar de novo."; $("submitErr").classList.add("on"); }, 8000);
