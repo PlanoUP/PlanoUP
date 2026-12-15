@@ -23,10 +23,10 @@ function stepsOf(t){const keys=["lib","plano","hold","atend","rri","endpar","ent
  const N=so[t.tag]||{};return keys.map(k=>(t.macro||[]).find(m=>m.key===k)).filter(Boolean).map(m=>{const segs=(m.segments||[]).map(s=>N[String(s.uid)]).filter(Boolean);
   const pct=segs.length?segs.reduce((a,s)=>a+(s.realizado||0),0)/segs.length:0;return{key:m.key,label:lab[m.key]||m.label,ms:m.kind==="milestone",s:m.start,f:m.finish,bs:m.baselineStart,bf:m.baselineFinish,pct}})}
 const dr=(a,b,ms)=>ms||!b||ds(a)===ds(b)?ds(a):`${dm(a)} – ${ds(b)}`;
-async function photosOf(tag){const F={all:[]};const own=FOTO.rows.filter(r=>r.tag===tag);const emb=EMB.filter(e=>e.tag===tag);const embTs=new Set(emb.map(e=>e.ts));const out=[];
- for(const e of emb){const o=META[mkey(e.tag,e.ts)]||{};out.push({src:e.data,caption:o.caption??e.caption??"",act:o.act??e.act??"",date:o.date||e.date||"",ts:e.ts})}
- for(const r of own){if(embTs.has(r.ts))continue;let src=r.src;try{if(!/^data:/.test(src))src=await toDataURL(await (await fetch(src)).blob())}catch(e){continue}out.push({src,caption:r.caption,act:r.act||"",date:r.date,ts:r.ts})}
- const has=p=>(p.act||p.caption)?1:0;return out.sort((a,b)=>has(b)-has(a)||(b.date||"").localeCompare(a.date||"")||b.ts-a.ts)}
+async function photosOf(tag){const S=slotsOf(tankPhotos(tag)),out=[];
+ for(const p of S){if(!p){out.push(null);continue}let src=p.src;try{if(!/^data:/.test(src))src=await toDataURL(await (await fetch(src)).blob())}catch(e){out.push(null);continue}out.push({src,caption:p.caption,act:p.act||"",date:p.date,ts:p.ts})}
+ return out}
+const firstPh=ph=>(ph||[]).find(Boolean);
 function photoBox(k,p,x,y,w,h,id,big){const capH=big?86:74;k.rc(x,y,w,h,C.g50,{rx:14,stroke:C.g200});
  if(!p){k.tx(x+w/2,y+h/2,"Sem foto",{fs:16,fw:700,fill:C.g300,anchor:"middle"});return}
  k.img(p.src,x+8,y+8,w-16,h-16-capH,id,10);
@@ -81,13 +81,10 @@ function photoTile(k,p,x,y,w,h,id,capH){k.rc(x,y,w,h,C.g50,{rx:12,stroke:C.g200}
  const act=(p.act||"").replace(/^\d+\s·\s/,""),fs1=capH>60?14:12.5,fs2=capH>60?12.5:11.5,L1=wrap(act||"Atividade não informada",w-(p.date?110:28),fs1,1),L2=wrap(p.caption||"",w-28,fs2,capH>60?2:1);
  k.tx(x+14,y+h-capH+16,L1[0]||"",{fs:fs1,fw:800,fill:act?C.navy:C.g400});L2.forEach((s_,i)=>k.tx(x+14,y+h-capH+33+i*16,s_,{fs:fs2,fw:600,fill:C.g600}));
  if(p.date)k.tx(x+w-14,y+h-capH+16,dBR(p.date),{fs:11.5,fw:700,fill:C.g400,anchor:"end"})}
-function mosaic(k,ph,x,y,w,h){const n=Math.min(ph.length,9),g=12;if(!n){k.rc(x,y,w,h,C.g50,{rx:14,stroke:C.g200,dash:"8 6"});k.tx(x+w/2,y+h/2,"Sem fotos nesta semana",{fs:20,fw:800,fill:C.g400,anchor:"middle"});return}
- let cells=[];const grid=(c,r,y0,h0,list)=>{const cw=(w-(c-1)*g)/c,rh=(h0-(r-1)*g)/r;list.forEach((p,i)=>cells.push([p,x+(i%c)*(cw+g),y0+Math.floor(i/c)*(rh+g),cw,rh]))};
- if(n===1)grid(1,1,y,h,ph.slice(0,1));else if(n===2)grid(1,2,y,h,ph.slice(0,2));
- else if(n===3){const hb=(h-g)*0.56;grid(1,1,y,hb,ph.slice(0,1));grid(2,1,y+hb+g,h-hb-g,ph.slice(1,3))}
- else if(n===4)grid(2,2,y,h,ph.slice(0,4));else if(n<=6)grid(2,3,y,h,ph.slice(0,n));else if(n<=8)grid(2,4,y,h,ph.slice(0,n));else grid(3,3,y,h,ph.slice(0,9));
- cells.forEach(([p,cx,cy,cw,chh],i)=>photoTile(k,p,cx,cy,cw,chh,"mz"+i,chh>300?70:52));
- if(ph.length>9){const c=cells[8];k.rc(c[1]+6,c[2]+6,c[3]-12,c[4]-64,"rgba(11,3,53,.55)",{rx:9});k.tx(c[1]+c[3]/2,c[2]+c[4]/2-20,`+${ph.length-8}`,{fs:40,fw:800,fill:"#fff",anchor:"middle"})}}
+function mosaic(k,ph,x,y,w,h){const g=12,c=2,r=4,cw=(w-g)/c,rh=(h-(r-1)*g)/r;
+ for(let i=0;i<NSLOT;i++){const p=ph[i],cx=x+(i%c)*(cw+g),cy=y+Math.floor(i/c)*(rh+g);
+  if(p)photoTile(k,p,cx,cy,cw,rh,"mz"+i,52);else{k.rc(cx,cy,cw,rh,"#FAFAF8",{rx:12,stroke:C.g200,dash:"7 6"});k.tx(cx+cw/2,cy+rh/2+5,`Foto ${i+1}`,{fs:14,fw:700,fill:C.g300,anchor:"middle"})}}}
+const SLOTGEO=(()=>{const RX=PM+860+28,RW=PW-PM-RX,y=208,h=PH-60-208,g=12,cw=(RW-g)/2,rh=(h-3*g)/4;return Array.from({length:8},(_,i)=>({x:RX+(i%2)*(cw+g),y:y+Math.floor(i/2)*(rh+g),w:cw,h:rh}))})();
 function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.tanks[t.tag])||[],p=t.progress||{},st=vt.statusDate,LAV="#5B54A6";
  rc(x,y,w,h,"#fff",{rx:14,stroke:C.g200});tx(x+22,y+32,"CURVA S DO TANQUE",{fs:14,fw:800,fill:C.navy,ls:1.6});
  // legenda
@@ -124,6 +121,20 @@ function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.
  {const items=[[`Término LB ${ds(t.baselineFinish)}`,C.g500]];if(ds(t.finish)!==ds(t.baselineFinish))items.push([`Término agendado ${ds(t.finish)}`,colF]);
   const wd=items.reduce((a_,[l])=>a_+l.length*7.4+40,0);let lx=X1-wd+20;const ly=Y1+82;
   items.forEach(([l,c_])=>{raw(`<path d="M${lx+7},${ly-12} l7,8 l-7,8 l-7,-8 z" fill="${c_}"/>`);tx(lx+20,ly,l,{fs:12.5,fw:800,fill:c_});lx+=l.length*7.4+40})}}
+function pageDivider(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,raw,ln}=k,p=t.progress||{},s_=sitOf(t.finish,t.baselineFinish),f=t.fields||{},ti=kt.indexOf(t),img=(firstPh(ph)||{}).src||Mt.tank(t.tag);
+ raw(`<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140452"/><stop offset=".55" stop-color="#1A0572" stop-opacity=".94"/><stop offset="1" stop-color="#1A0572" stop-opacity=".15"/></linearGradient><filter id="wht" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></defs>`);
+ raw(`<image href="${img}" x="0" y="0" width="${PW}" height="${PH}" preserveAspectRatio="xMidYMid slice"/>`);rc(0,0,PW,PH,"url(#dg)");
+ raw(`<image href="${Mt.logo}" x="${PM+4}" y="38" width="220" height="64" preserveAspectRatio="xMinYMid meet" filter="url(#wht)"/>`);
+ tx(PW-PM,78,`Tanque ${ti+1} de ${kt.length}`,{fs:20,fw:800,fill:"#fff",anchor:"end",ls:1});
+ rc(PM+8,330,70,6,C.lime);tx(PM+8,388,"PRÓXIMO TANQUE",{fs:26,fw:800,fill:C.lime,ls:5});
+ tx(PM,520,t.tag,{fs:150,fw:700,fill:"#fff",mono:!0,ls:-4});
+ {const bw=t.unit==="ATI"?92:96;rc(PM+8,568,bw,46,t.unit==="ATI"?"#fff":C.lime,{rx:12});tx(PM+8+bw/2,601,t.unit,{fs:26,fw:800,fill:C.navy,anchor:"middle"});
+  const w=s_.l.length*14+48;rc(PM+8+bw+16,568,w,46,s_.bg,{rx:23});tx(PM+8+bw+16+w/2,600,s_.l,{fs:22,fw:800,fill:s_.c,anchor:"middle"})}
+ tx(PM+8,670,(wrap(`Fase atual: ${f.faseAtual||"—"}`,900,24,1)[0]||""),{fs:24,fw:600,fill:"#E6E2F6"});
+ const st=[["PREVISTO",pc(p.previsto),C.pre],["REALIZADO",pc(p.realizado),"#fff"],["TÉRMINO AGENDADO",ds(t.finish),"#fff"],["TÉRMINO LB",ds(t.baselineFinish),"#C9C4E6"]];
+ st.forEach(([l,v,c],i)=>{const x=PM+8+i*250;ln(x,770,x,880,"rgba(255,255,255,.25)",{sw:2});tx(x+22,800,l,{fs:15,fw:800,fill:"#C9C4E6",ls:1.6});tx(x+22,862,v,{fs:i<2?58:40,fw:800,fill:c})});
+ tx(PM,PH-50,"BRAVA ENERGIA · Planejamento de Paradas e Tanques · Polo Guamaré",{fs:15,fw:700,fill:"#D9D5F0"});tx(PW-PM,PH-50,`Boletim semanal · página ${n} de ${tot}`,{fs:15,fw:600,fill:"#D9D5F0",anchor:"end"});
+ return k}
 function pageTank(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,ln,raw}=k;const p=t.progress||{},s=sitOf(t.finish,t.baselineFinish),f=t.fields||{},OB=getObs(),wk=isoWeek(vt.statusDate),vd=avVerdict(p);
  pHeader(k,`DETALHAMENTO DO TANQUE · ${t.unit}`,"",(wrap(`Fase atual: ${f.faseAtual||"—"}`,820,16,1)[0]||""),n,tot);
  tx(PM,110,t.tag,{fs:46,fw:700,fill:C.navy,mono:!0});
@@ -151,7 +162,7 @@ function pageTank(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,ln,raw}=k;const p=t.p
  {const y=966,h=PH-60-y;rc(PM,y,LW,h,C.g50,{rx:14,stroke:C.g200});rc(PM,y,6,h,C.lime);tx(PM+24,y+32,"OBSERVAÇÕES DO PLANEJAMENTO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});
   const L=wrap(OB.tanks[t.tag]||"—",LW-56,16,Math.floor((h-50)/22));L.forEach((s_,j)=>tx(PM+24,y+62+j*22,s_,{fs:16,fw:600,fill:C.ink}))}
  // ---- fotos ----
- tx(RX,190,"REGISTRO FOTOGRÁFICO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});tx(PW-PM,190,ph.length?`${ph.length} foto${ph.length>1?"s":""} · semana ${wk.w}`:"",{fs:13.5,fw:800,fill:C.g400,anchor:"end"});
+ tx(RX,190,"REGISTRO FOTOGRÁFICO",{fs:13.5,fw:800,fill:C.navy,ls:1.6});{const nf=ph.filter(Boolean).length;tx(PW-PM,190,`${nf} de ${NSLOT} fotos · semana ${wk.w}`,{fs:13.5,fw:800,fill:C.g400,anchor:"end"})}
  mosaic(k,ph,RX,208,RW,PH-60-208);
  return k}
 function pagePhotos(t,ph,part,parts,n,tot){const k=svgKit(PW,PH);pHeader(k,`REGISTRO FOTOGRÁFICO · ${t.unit}${parts>1?` · ${part}/${parts}`:""}`,`${t.tag} — fotos da semana`,"Cada foto com a atividade do cronograma e o descritivo do que foi executado",n,tot);
@@ -171,11 +182,11 @@ function pdfMulti(pages,title){const pw=1190.55,ph=841.89,enc=new TextEncoder(),
  const xo=len;let x=`xref\n0 ${info+1}\n0000000000 65535 f \n`;for(let i=1;i<=info;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";push(x);push(`trailer\n<< /Size ${info+1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
  const out=new Uint8Array(len);let q=0;for(const b of parts){out.set(b,q);q+=b.length}return out}
 async function fullReport(onStep){await fotoInit();const css=fontCss(),wk=isoWeek(vt.statusDate);const PH_={};for(const t of kt)PH_[t.tag]=await photosOf(t.tag);
- const plan=[{k:"cover"},{k:"report"},{k:"curve"}];for(const t of kt)plan.push({k:"tank",t});
- const tot=plan.length,thumbs={};for(const t of kt)if(PH_[t.tag][0])thumbs[t.tag]=PH_[t.tag][0].src;const out=[];
+ const plan=[{k:"cover"},{k:"report"},{k:"curve"}];for(const t of kt){plan.push({k:"div",t});plan.push({k:"tank",t})}
+ const tot=plan.length,thumbs={};for(const t of kt){const f_=firstPh(PH_[t.tag]);if(f_)thumbs[t.tag]=f_.src}const out=[];
  for(let i=0;i<tot;i++){const p=plan[i];onStep&&onStep(i+1,tot);let svg;
   if(p.k==="cover")svg=pageCover(i+1,tot,thumbs).out(css);else if(p.k==="report"){svg=sheet({obs:getObs(),fontCss:css}).svg}else if(p.k==="curve")svg=pageCurve(i+1,tot).out(css);
-  else if(p.k==="tank")svg=pageTank(p.t,PH_[p.t.tag],i+1,tot).out(css);else svg=pagePhotos(p.t,p.ph,p.part,p.parts,i+1,tot).out(css);
+  else if(p.k==="div")svg=pageDivider(p.t,PH_[p.t.tag],i+1,tot).out(css);else if(p.k==="tank")svg=pageTank(p.t,PH_[p.t.tag],i+1,tot).out(css);else svg=pagePhotos(p.t,p.ph,p.part,p.parts,i+1,tot).out(css);
   out.push(await rasterSvg(svg,1.6))}
  const bytes=pdfMulti(out,`Relatório semanal ${wk.w}/${wk.y} - Tanques ATI e TAG`);const name=`BRAVA_Relatorio_Semanal_Tanques_Sem${p2(wk.w)}-${wk.y}_status_${String(vt.statusDate).slice(0,10)}.pdf`;
  await save(new Blob([bytes],{type:"application/pdf"}),name);return{pages:tot,bytes:bytes.length}}
@@ -183,22 +194,52 @@ function FullButton({big}){const[st,setSt]=V.useState("");const run=async e=>{e.
  return h.jsxs("div",{onMouseDown:stopK,onClick:stopK,style:{display:"flex",flexDirection:"column",gap:8},children:[h.jsx("button",{onClick:run,style:{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8,padding:big?"14px 18px":"9px 13px",borderRadius:12,border:"none",background:"var(--crit)",color:"#fff",fontFamily:"var(--sans)",fontSize:big?17:14.5,fontWeight:800,cursor:"pointer",whiteSpace:"normal",textAlign:"left",lineHeight:1.25},children:"⤓ Relatório semanal completo (PDF)"}),
   st&&h.jsx("span",{style:{fontSize:13.5,fontWeight:700,color:/^Falha/.test(st)?"var(--crit)":"var(--g600)"},children:st})]})}
 /* ---------- páginas do boletim como slides da apresentação ---------- */
-function BolPage({page,tag}){const[svg,setSvg]=V.useState(null);const tot=3+kt.length,ti=kt.findIndex(t=>t.tag===tag),pn=page==="cover"?1:page==="curve"?3:4+ti,key="bp"+(page==="tank"?ti:page);
- V.useEffect(()=>{let off=!1;(async()=>{try{await fotoInit()}catch(e){}let k;
-  if(page==="cover"){const th={};for(const t of kt){const ph=await photosOf(t.tag);if(ph[0])th[t.tag]=ph[0].src}k=pageCover(pn,tot,th)}
-  else if(page==="curve")k=pageCurve(pn,tot);else{const t=kt[ti];k=pageTank(t,await photosOf(t.tag),pn,tot)}
-  let s_=k.out("");s_=s_.replace(/id="([^"]+)"/g,`id="${key}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${key}$1)`);if(!off)setSvg(s_)})();return()=>{off=!0}},[page,tag]);
- const sc=960/PH,w=PW*sc,hh=PH*sc,t=kt[ti],wk=isoWeek(vt.statusDate);
- const title=page==="cover"?"Boletim semanal":page==="curve"?"Curva S da carteira":t.tag,sub=page==="cover"?`Semana ${wk.w}/${wk.y} · status ${d10(vt.statusDate)}`:page==="curve"?"Previsto (Boletins 01 – LB0) × realizado (MS Project)":`${t.unit} · previsto × realizado, datas × LB, curva S e fotos`;
+function BolPage({page,tag}){const[svg,setSvg]=V.useState(null),[ver,setVer]=V.useState(0),[ed,setEd]=V.useState(null),inp=V.useRef(null),pend=V.useRef(0);
+ const tot=3+2*kt.length,ti=kt.findIndex(t=>t.tag===tag),pn=page==="cover"?1:page==="curve"?3:page==="div"?4+2*ti:5+2*ti,key="bp"+(ti>=0?page+ti:page);
+ V.useEffect(()=>{const h_=()=>setVer(v=>v+1);fotoL.add(h_);fotoInit();return()=>{fotoL.delete(h_)}},[]);
+ V.useEffect(()=>{let off=!1;const tm=setTimeout(async()=>{let k;
+  if(page==="cover"){const th={};for(const t of kt){const f_=firstPh(await photosOf(t.tag));if(f_)th[t.tag]=f_.src}k=pageCover(pn,tot,th)}
+  else if(page==="curve")k=pageCurve(pn,tot);else{const t=kt[ti],ph=await photosOf(t.tag);k=page==="div"?pageDivider(t,ph,pn,tot):pageTank(t,ph,pn,tot)}
+  let s_=k.out("");s_=s_.replace(/id="([^"]+)"/g,`id="${key}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${key}$1)`);if(!off)setSvg(s_)},120);return()=>{off=!0;clearTimeout(tm)}},[page,tag,ver]);
+ const sc=960/PH,w=PW*sc,hh=PH*sc,t=kt[ti],wk=isoWeek(vt.statusDate),canEdit=FOTO.mode==="local"||FOTO.canAdd;
+ const S=page==="tank"?slotsOf(tankPhotos(tag)):[];
+ const pick=i=>{pend.current=i;if(inp.current){inp.current.value="";inp.current.click()}};
+ const onFile=async e=>{const fs_=Array.from(e.target.files||[]);if(!fs_.length)return;const i=pend.current,old=S[i];const ts=await fotoAdd(tag,fs_.slice(0,1),i+1);if(old)await slotSet(old,-1);
+  const nr=tankPhotos(tag).find(p=>p.ts===ts);if(nr)setEd({...nr})};
+ const title=page==="cover"?"Boletim semanal":page==="curve"?"Curva S da carteira":t.tag,sub=page==="cover"?`Semana ${wk.w}/${wk.y} · status ${d10(vt.statusDate)}`:page==="curve"?"Previsto (Boletins 01 – LB0) × realizado (MS Project)":page==="div"?`${t.unit} · capa do tanque ${ti+1} de ${kt.length}`:`${t.unit} · previsto × realizado, datas × LB, curva S e fotos`;
  return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[
-  h.jsx("div",{style:{position:"absolute",left:60,top:30,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:page==="cover"?"#2A2155":"#fff"},children:svg?h.jsx("div",{style:{width:w,height:hh},dangerouslySetInnerHTML:{__html:svg.replace(`width="${PW}" height="${PH}"`,`width="${w}" height="${hh}"`)}}):h.jsx("div",{style:{display:"grid",placeItems:"center",height:"100%",color:"var(--g500)",fontWeight:700},children:"Montando página…"})}),
+  h.jsxs("div",{style:{position:"absolute",left:60,top:30,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:page==="cover"||page==="div"?"#2A2155":"#fff"},children:[
+   svg?h.jsx("div",{style:{width:w,height:hh},dangerouslySetInnerHTML:{__html:svg.replace(`width="${PW}" height="${PH}"`,`width="${w}" height="${hh}"`)}}):h.jsx("div",{style:{display:"grid",placeItems:"center",height:"100%",color:"var(--g500)",fontWeight:700},children:"Montando página…"}),
+   page==="tank"?SLOTGEO.map((g,i)=>h.jsx("button",{onMouseDown:stopK,onClick:e=>{e.stopPropagation();if(S[i])setEd({...S[i]});else if(canEdit)pick(i)},title:S[i]?"Editar / trocar a foto "+(i+1):canEdit?"Anexar foto "+(i+1):"Foto "+(i+1),
+    style:{position:"absolute",left:g.x*sc,top:g.y*sc,width:g.w*sc,height:g.h*sc,border:0,borderRadius:10,cursor:S[i]||canEdit?"pointer":"default",background:"transparent",display:"grid",placeItems:"center",padding:0},
+    children:!S[i]&&canEdit?h.jsx("span",{style:{background:"var(--navy)",color:"#fff",fontSize:14,fontWeight:800,borderRadius:18,padding:"7px 14px"},children:`+ Anexar foto ${i+1}`}):null},i)):null,
+   h.jsx("input",{ref:inp,type:"file",accept:"image/*",style:{display:"none"},onChange:onFile})]}),
   h.jsxs("div",{style:{position:"absolute",left:60+w+36,right:48,top:48,display:"flex",flexDirection:"column",gap:18},children:[
    h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`BOLETIM SEMANAL · PÁGINA ${pn} DE ${tot}`}),
-   h.jsx("div",{style:{fontSize:30,fontWeight:800,color:"var(--navy)",lineHeight:1.1,fontFamily:page==="tank"?"var(--mono)":void 0},children:title}),
+   h.jsx("div",{style:{fontSize:30,fontWeight:800,color:"var(--navy)",lineHeight:1.1,fontFamily:page==="tank"||page==="div"?"var(--mono)":void 0},children:title}),
    h.jsx("div",{style:{fontSize:15,fontWeight:600,color:"var(--g600)",lineHeight:1.4},children:sub}),
    h.jsx("div",{style:{height:1,background:"var(--g200)",margin:"4px 0"}}),
    h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:"PARA ENVIO POR E-MAIL"}),
    h.jsx(FullButton,{}),
-   page==="tank"?h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:"Fotos: abra a galeria do tanque para incluir atividade e descritivo. Observações: slide “Observações do planejamento”."}):null]})]})}
-async function pagesSvg(){await fotoInit();const css=fontCss();const PH_={};for(const t of kt)PH_[t.tag]=await photosOf(t.tag);const tot=3+kt.length,th={};for(const t of kt)if(PH_[t.tag][0])th[t.tag]=PH_[t.tag][0].src;
- const out=[pageCover(1,tot,th).out(css),sheet({obs:getObs(),fontCss:css}).svg,pageCurve(3,tot).out(css)];kt.forEach((t,i)=>out.push(pageTank(t,PH_[t.tag],4+i,tot).out(css)));return out}
+   page==="tank"?h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:canEdit?"8 espaços de foto: clique num espaço vazio para anexar, ou numa foto para editar a atividade e o descritivo, trocar ou retirar.":"Fotos: somente leitura neste acesso."}):null]}),
+  ed?h.jsx(SlotEditor,{row:ed,tag,canEdit,onClose:()=>setEd(null),onSwap:()=>{const i=S.findIndex(p=>p&&p.ts===ed.ts);setEd(null);if(i>=0)pick(i)}}):null]})}
+function SlotEditor({row,tag,canEdit,onClose,onSwap}){const cur=tankPhotos(tag).find(p=>p.ts===row.ts)||row,acts=actsOf(tag),S=slotsOf(tankPhotos(tag)),idx=S.findIndex(p=>p&&p.ts===cur.ts);
+ V.useEffect(()=>{const k=e=>{if(e.key==="Escape"){e.stopPropagation();onClose()}else if(!/INPUT|TEXTAREA/.test((e.target||{}).tagName||""))e.stopPropagation()};window.addEventListener("keydown",k,!0);return()=>window.removeEventListener("keydown",k,!0)},[]);
+ const lab={fontSize:12.5,fontWeight:800,letterSpacing:".12em",color:"var(--g500)",marginBottom:6},inpS={width:"100%",boxSizing:"border-box",border:"1px solid var(--g300)",borderRadius:10,padding:"10px 12px",fontSize:16,fontFamily:"var(--sans)"},btn=(bg,fg)=>({border:bg==="#fff"?"1px solid var(--g300)":"none",background:bg,color:fg,borderRadius:10,padding:"10px 16px",fontSize:14.5,fontWeight:800,cursor:"pointer"});
+ return h.jsx(Stage,{children:h.jsx("div",{onMouseDown:stopK,onClick:e=>{e.stopPropagation();if(e.target===e.currentTarget)onClose()},style:{position:"absolute",inset:0,background:"rgba(13,8,56,.72)",display:"grid",placeItems:"center"},children:
+  h.jsxs("div",{onClick:stopK,style:{width:1240,background:"#fff",borderRadius:20,display:"grid",gridTemplateColumns:"700px 1fr",overflow:"hidden",boxShadow:"0 30px 80px rgba(0,0,0,.35)"},children:[
+   h.jsx("div",{style:{background:"#0D0838",display:"grid",placeItems:"center",height:620},children:h.jsx("img",{src:cur.src,alt:"",style:{maxWidth:"100%",maxHeight:620,objectFit:"contain"}})}),
+   h.jsxs("div",{style:{padding:28,display:"flex",flexDirection:"column",gap:16},children:[
+    h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`${tag} · FOTO ${idx+1} DE ${NSLOT}`}),
+    h.jsxs("div",{children:[h.jsx("div",{style:lab,children:"ATIVIDADE (cronograma)"}),h.jsx("input",{list:"sl-acts",defaultValue:cur.act,disabled:!canEdit,onChange:e=>saveSoon(cur,{act:e.target.value},"a"+tag+cur.ts),onBlur:e=>{if(e.target.value!==cur.act)fotoSave(cur,{act:e.target.value})},style:inpS}),h.jsx("datalist",{id:"sl-acts",children:acts.map(a=>h.jsx("option",{value:a},a))})]}),
+    h.jsxs("div",{children:[h.jsx("div",{style:lab,children:"DESCRITIVO DA FOTO"}),h.jsx("textarea",{defaultValue:cur.caption,disabled:!canEdit,rows:4,onChange:e=>saveSoon(cur,{caption:e.target.value},"c"+tag+cur.ts),onBlur:e=>{if(e.target.value!==cur.caption)fotoSave(cur,{caption:e.target.value})},style:{...inpS,resize:"vertical"}})]}),
+    h.jsxs("div",{children:[h.jsx("div",{style:lab,children:"DATA"}),h.jsx("input",{type:"date",defaultValue:cur.date,disabled:!canEdit,onChange:e=>fotoSave(cur,{date:e.target.value}),style:{...inpS,width:220}})]}),
+    h.jsx("div",{style:{flex:1}}),
+    h.jsxs("div",{style:{display:"flex",gap:10,flexWrap:"wrap"},children:[
+     canEdit?h.jsx("button",{onClick:onSwap,style:btn("var(--navy)","#fff"),children:"Trocar foto"}):null,
+     canEdit?h.jsx("button",{onClick:async()=>{await slotSet(cur,-1);onClose()},style:btn("#fff","var(--navy)"),children:"Retirar do card"}):null,
+     canEdit&&cur.own?h.jsx("button",{onClick:async()=>{if(confirm("Excluir esta foto?")){await fotoDel(cur);onClose()}},style:btn("#fff","var(--crit)"),children:"Excluir"}):null,
+     h.jsx("div",{style:{flex:1}}),h.jsx("button",{onClick:onClose,style:btn("var(--lime)","var(--navy)"),children:"Concluir"})]}),
+    canEdit?h.jsx("div",{style:{fontSize:12.5,color:"var(--g500)",fontWeight:600},children:"Salva automaticamente. “Retirar do card” mantém a foto na galeria, fora do boletim."}):null]})]})})})}
+async function pagesSvg(){await fotoInit();const css=fontCss();const PH_={};for(const t of kt)PH_[t.tag]=await photosOf(t.tag);const tot=3+2*kt.length,th={};for(const t of kt){const f_=firstPh(PH_[t.tag]);if(f_)th[t.tag]=f_.src}
+ const out=[pageCover(1,tot,th).out(css),sheet({obs:getObs(),fontCss:css}).svg,pageCurve(3,tot).out(css)];kt.forEach((t,i)=>{out.push(pageDivider(t,PH_[t.tag],4+2*i,tot).out(css));out.push(pageTank(t,PH_[t.tag],5+2*i,tot).out(css))});return out}
