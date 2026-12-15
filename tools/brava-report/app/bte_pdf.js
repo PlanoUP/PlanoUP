@@ -200,3 +200,5 @@ function BolPage({page,tag}){const[svg,setSvg]=V.useState(null);const tot=3+kt.l
    h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:"PARA ENVIO POR E-MAIL"}),
    h.jsx(FullButton,{}),
    page==="tank"?h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:"Fotos: abra a galeria do tanque para incluir atividade e descritivo. Observações: slide “Observações do planejamento”."}):null]})]})}
+async function pagesSvg(){await fotoInit();const css=fontCss();const PH_={};for(const t of kt)PH_[t.tag]=await photosOf(t.tag);const tot=3+kt.length,th={};for(const t of kt)if(PH_[t.tag][0])th[t.tag]=PH_[t.tag][0].src;
+ const out=[pageCover(1,tot,th).out(css),sheet({obs:getObs(),fontCss:css}).svg,pageCurve(3,tot).out(css)];kt.forEach((t,i)=>out.push(pageTank(t,PH_[t.tag],4+i,tot).out(css)));return out}

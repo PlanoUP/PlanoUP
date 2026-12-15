@@ -64,5 +64,5 @@ function SCurve(){const[sel,setSel]=V.useState("all");if(!SC)return null;
     h.jsxs("div",{style:{display:"flex",alignItems:"baseline",gap:10,marginTop:6},children:[h.jsx("span",{style:{fontSize:32,fontWeight:800,color:"var(--navy)"},children:pc(r)}),h.jsxs("span",{style:{fontSize:15,fontWeight:700,color:"var(--g500)"},children:["prev. ",pc(p)]}),h.jsx("span",{style:{fontSize:15,fontWeight:800,color:d<0?"var(--crit)":"#0F7B4B"},children:pp(d)})]})]},k)}),
    h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.4},children:"Clique para destacar a curva. Realizado = % do trabalho concluído nos MPPs, com os mesmos pesos (Hh dos boletins)."})]}),
   h.jsx(jc,{})]})}
-return{BolPage,meta:()=>({statusDate:vt.statusDate,baselineDate:vt.baselineDate,week:isoWeek(vt.statusDate),tanks:kt.length}),sheet,notes,png,pdf,fullReport,FullButton,Buttons,Chip,SheetPanel,Slide,SCurve,StatusPill,Phase,SheetStatus,PhotoCard,Gallery,ReportSlide,ds,d10,groups,totals}})();
+return{BolPage,pagesSvg,meta:()=>({statusDate:vt.statusDate,baselineDate:vt.baselineDate,week:isoWeek(vt.statusDate),tanks:kt.length}),sheet,notes,png,pdf,fullReport,FullButton,Buttons,Chip,SheetPanel,Slide,SCurve,StatusPill,Phase,SheetStatus,PhotoCard,Gallery,ReportSlide,ds,d10,groups,totals}})();
 try{window.BTE=BTE;window.dispatchEvent(new Event('bte-ready'))}catch(e){}
