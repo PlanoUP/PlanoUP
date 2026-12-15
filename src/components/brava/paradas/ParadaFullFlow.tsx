@@ -20,10 +20,10 @@ function ColumnWithMarcos({
 }) {
   const marcos = marcosAfterColumn(project, column.id);
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex w-[240px] shrink-0 flex-col items-center gap-2 sm:w-[260px]">
       <ParadaColumnBox column={column} items={itemsForColumn(project, column.id)} canEdit={canEdit} onSelectItem={onSelectNode} />
       {marcos.length > 0 && (
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-start justify-center gap-x-2 gap-y-3">
           {marcos.map((m) => (
             <ParadaMarcoDiamond key={m.id} marco={m} canEdit={canEdit} onClick={() => onSelectNode(m)} />
           ))}
