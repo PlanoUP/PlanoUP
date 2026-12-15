@@ -138,7 +138,7 @@
         <div class="field"><label for="aboutPerson" id="l-about">Como é essa pessoa?</label><textarea class="inp" id="aboutPerson" rows="3" maxlength="1000"></textarea></div>
         <div class="field"><label for="specialStory" id="l-story">Conte uma história especial para essa homenagem *</label><textarea class="inp" id="specialStory" rows="5" maxlength="2000" placeholder="Ex.: como vocês se conheceram, um momento marcante, o que essa pessoa representa…"></textarea><p class="err" data-err="specialStory"></p></div>
         <div class="field"><label for="feeling">Que mensagem você quer transmitir? (opcional)</label><textarea class="inp" id="feeling" rows="2" maxlength="500"></textarea></div>
-        <div class="field"><label for="word">Palavras importantes (opcional)</label><div class="words"><input class="inp" id="word" maxlength="80" placeholder="Digite uma palavra"><button type="button" class="btn btn-line" id="addWord" style="padding:12px 16px">Adicionar</button></div><div class="wlist" id="wlist"></div></div>
+        <div class="field"><label for="word">Palavras importantes (opcional)</label><div class="words"><input class="inp" id="word" maxlength="80" placeholder="Digite uma palavra"><button type="button" class="btn btn-line" id="addWord" style="padding:12px 16px">Adicionar</button></div><div class="wlist" id="wlist"></div><p class="hint">Ex.: um apelido, um versículo, uma frase que vocês sempre dizem.</p></div>
       </div>
 
       <div class="fstep" data-step="3">
@@ -156,6 +156,7 @@
         <div class="field"><span class="legend">Escolha seu plano</span><div class="opts" role="radiogroup" aria-label="Plano" id="o-plan"></div><p class="err" data-err="plan"></p></div>
         <div class="total" id="total" aria-live="polite"></div>
         <p class="hint">+ R$ 0,99 de taxa de serviço no checkout (pagamento à vista). Parcelamento no cartão pode alterar o total.</p>
+        <p class="note" style="margin-top:14px">No pagamento, a Cakto vai pedir seus dados de novo, incluindo CPF para a nota. Leva menos de um minuto.</p>
         <p class="hint" id="premiumNote" hidden>As informações das outras 4 letras do Premium são combinadas com a equipe pelo WhatsApp depois do pagamento.</p>
         <label class="consent"><input type="checkbox" id="consent"><span>Autorizo o uso das informações enviadas para criar e entregar minha música personalizada e concordo com a <a href="/privacidade" target="_blank">Política de Privacidade</a> e os <a href="/termos" target="_blank">Termos de Uso</a>.</span></label>
         <p class="err" data-err="consent"></p>
@@ -293,6 +294,6 @@
 
 <div class="sticky" id="sticky"><a class="btn btn-warm btn-block" href="#criar" data-cta="sticky">Personalizar • R$ 19,90</a></div>
 
-<script src="/assets/app.js?v=1" defer></script>
+<script src="/assets/app.js?v=2" defer></script>
 </body>
 </html>
