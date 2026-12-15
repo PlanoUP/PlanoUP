@@ -68,10 +68,10 @@ rep('style:{position:"absolute",left:840,right:96,top:700,display:"grid",gridTem
 // 6c) curva S
 rep('case"scurve":e=h.jsx(yI,{});', 'case"scurve":e=h.jsx(BTE.SCurve,{});', 'scurve');
 // 7) novo slide
-rep('e({key:"panel",kind:"panel"', 'e({key:"reportview",kind:"reportview",chapter:"Gestão",chapterNo:5,title:"Report Semanal"}),e({key:"report",kind:"report",chapter:"Gestão",chapterNo:5,title:"Avanço Semanal"}),e({key:"panel",kind:"panel"', 'reg');
-rep('case"closing":e=h.jsx(EI,{});break;', 'case"reportview":e=h.jsx(BTE.ReportSlide,{});break;case"report":e=h.jsx(BTE.Slide,{});break;case"closing":e=h.jsx(EI,{});break;', 'switch');
+rep('function II(){const t=[],e=n=>t.push({...n,note:n.note??aS[n.kind]});e({key:"opening"', 'function II(){const t=[],e=n=>t.push({...n,chapterNo:n.bol?0:n.chapterNo,note:n.note??aS[n.kind]});{const B="Boletim Semanal";e({key:"bol-cover",kind:"bolpage",page:"cover",bol:1,chapter:B,title:"Boletim Semanal · Capa"});e({key:"reportview",kind:"reportview",bol:1,chapter:B,title:"Report Semanal"});e({key:"bol-curve",kind:"bolpage",page:"curve",bol:1,chapter:B,title:"Curva S da carteira"});for(const x of kt)e({key:"bol-"+x.tag,kind:"bolpage",page:"tank",tag:x.tag,bol:1,chapter:B,title:x.tag+" · Boletim"});e({key:"report",kind:"report",bol:1,chapter:B,title:"Observações do planejamento"})}e({key:"opening"', 'reg');
+rep('case"closing":e=h.jsx(EI,{});break;', 'case"bolpage":e=h.jsx(BTE.BolPage,{page:t.page,tag:t.tag});break;case"reportview":e=h.jsx(BTE.ReportSlide,{});break;case"report":e=h.jsx(BTE.Slide,{});break;case"closing":e=h.jsx(EI,{});break;', 'switch');
 rep('{t:"Cronograma Consolidado",key:"consolidated",s:"Todos os tanques em uma linha do tempo"},',
-  '{t:"Cronograma Consolidado",key:"consolidated",s:"Todos os tanques em uma linha do tempo"},{t:"Report Semanal",key:"reportview",s:"Folha do report · exportar PNG / PDF"},{t:"Avanço Semanal",key:"report",s:"Observações editáveis do report"},', 'menu');
+  '{t:"Cronograma Consolidado",key:"consolidated",s:"Todos os tanques em uma linha do tempo"},{t:"Boletim Semanal",key:"bol-cover",s:"Capa · report · curva S · tanques"},{t:"Report Semanal",key:"reportview",s:"Folha do report · exportar PDF"},{t:"Observações do planejamento",key:"report",s:"Textos editáveis do boletim"},', 'menu');
 if (js.includes('</script')) throw new Error('</script dentro do JS');
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 fs.writeFileSync(OUT, html.slice(0, a) + js + html.slice(b));

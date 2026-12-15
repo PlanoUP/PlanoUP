@@ -182,3 +182,21 @@ async function fullReport(onStep){await fotoInit();const css=fontCss(),wk=isoWee
 function FullButton({big}){const[st,setSt]=V.useState("");const run=async e=>{e.stopPropagation();if(st&&!/^PDF|Falha/.test(st))return;setSt("Preparando…");try{const r=await fullReport((i,n)=>setSt(`Gerando página ${i} de ${n}…`));setSt(`PDF gerado · ${r.pages} páginas · ${(r.bytes/1e6).toFixed(1)} MB`)}catch(err){console.error(err);setSt("Falha: "+(err&&err.message||"erro"))}};
  return h.jsxs("div",{onMouseDown:stopK,onClick:stopK,style:{display:"flex",flexDirection:"column",gap:8},children:[h.jsx("button",{onClick:run,style:{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8,padding:big?"14px 18px":"9px 13px",borderRadius:12,border:"none",background:"var(--crit)",color:"#fff",fontFamily:"var(--sans)",fontSize:big?17:14.5,fontWeight:800,cursor:"pointer",whiteSpace:"normal",textAlign:"left",lineHeight:1.25},children:"⤓ Relatório semanal completo (PDF)"}),
   st&&h.jsx("span",{style:{fontSize:13.5,fontWeight:700,color:/^Falha/.test(st)?"var(--crit)":"var(--g600)"},children:st})]})}
+/* ---------- páginas do boletim como slides da apresentação ---------- */
+function BolPage({page,tag}){const[svg,setSvg]=V.useState(null);const tot=3+kt.length,ti=kt.findIndex(t=>t.tag===tag),pn=page==="cover"?1:page==="curve"?3:4+ti,key="bp"+(page==="tank"?ti:page);
+ V.useEffect(()=>{let off=!1;(async()=>{try{await fotoInit()}catch(e){}let k;
+  if(page==="cover"){const th={};for(const t of kt){const ph=await photosOf(t.tag);if(ph[0])th[t.tag]=ph[0].src}k=pageCover(pn,tot,th)}
+  else if(page==="curve")k=pageCurve(pn,tot);else{const t=kt[ti];k=pageTank(t,await photosOf(t.tag),pn,tot)}
+  let s_=k.out("");s_=s_.replace(/id="([^"]+)"/g,`id="${key}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${key}$1)`);if(!off)setSvg(s_)})();return()=>{off=!0}},[page,tag]);
+ const sc=960/PH,w=PW*sc,hh=PH*sc,t=kt[ti],wk=isoWeek(vt.statusDate);
+ const title=page==="cover"?"Boletim semanal":page==="curve"?"Curva S da carteira":t.tag,sub=page==="cover"?`Semana ${wk.w}/${wk.y} · status ${d10(vt.statusDate)}`:page==="curve"?"Previsto (Boletins 01 – LB0) × realizado (MS Project)":`${t.unit} · previsto × realizado, datas × LB, curva S e fotos`;
+ return h.jsxs("div",{style:{position:"absolute",inset:0,background:"linear-gradient(180deg,#fff 0%, var(--beige) 100%)"},children:[
+  h.jsx("div",{style:{position:"absolute",left:60,top:30,width:w,height:hh,borderRadius:14,overflow:"hidden",boxShadow:"0 24px 60px rgba(26,5,114,.18)",background:page==="cover"?"#2A2155":"#fff"},children:svg?h.jsx("div",{style:{width:w,height:hh},dangerouslySetInnerHTML:{__html:svg.replace(`width="${PW}" height="${PH}"`,`width="${w}" height="${hh}"`)}}):h.jsx("div",{style:{display:"grid",placeItems:"center",height:"100%",color:"var(--g500)",fontWeight:700},children:"Montando página…"})}),
+  h.jsxs("div",{style:{position:"absolute",left:60+w+36,right:48,top:48,display:"flex",flexDirection:"column",gap:18},children:[
+   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:`BOLETIM SEMANAL · PÁGINA ${pn} DE ${tot}`}),
+   h.jsx("div",{style:{fontSize:30,fontWeight:800,color:"var(--navy)",lineHeight:1.1,fontFamily:page==="tank"?"var(--mono)":void 0},children:title}),
+   h.jsx("div",{style:{fontSize:15,fontWeight:600,color:"var(--g600)",lineHeight:1.4},children:sub}),
+   h.jsx("div",{style:{height:1,background:"var(--g200)",margin:"4px 0"}}),
+   h.jsx("div",{style:{fontSize:13,fontWeight:800,letterSpacing:".14em",color:"var(--g500)"},children:"PARA ENVIO POR E-MAIL"}),
+   h.jsx(FullButton,{}),
+   page==="tank"?h.jsx("div",{style:{fontSize:13.5,fontWeight:600,color:"var(--g500)",lineHeight:1.45},children:"Fotos: abra a galeria do tanque para incluir atividade e descritivo. Observações: slide “Observações do planejamento”."}):null]})]})}
