@@ -161,7 +161,11 @@
       (p === "basico" ? " Se aceitar o upgrade Premium de " + brl(8) + " oferecido no checkout: " + brl(PRICE.basico + 8 + FEE) + "." : "");
   }
   function renderSummary() {
-    var rows = [["Experiência", d.experience === "kids" ? "Kids" : "Story"], ["Para", d.recipient], ["Nome", d.recipientName + (d.pronunciation ? " (" + d.pronunciation + ")" : "")], ["Ocasião", d.moment], ["História", d.specialStory], ["Palavras", d.words.join(", ") || "Não informadas"], ["Estilo", d.style], ["Comprador", d.fullName], ["WhatsApp", d.whatsapp]];
+    var rows = [["Experiência", d.experience === "kids" ? "Kids" : "Story"], ["Para", d.recipient], ["Nome", d.recipientName + (d.pronunciation ? " (" + d.pronunciation + ")" : "")], ["Ocasião", d.moment], ["História", d.specialStory]];
+    if ((d.aboutPerson || "").trim()) rows.push([d.experience === "kids" ? "Como é a criança" : "Como é a pessoa", d.aboutPerson]);
+    if ((d.feeling || "").trim()) rows.push(["Mensagem", d.feeling]);
+    if (d.words.length) rows.push(["Palavras importantes", d.words.join(", ")]);
+    rows.push(["Estilo", d.style], ["Comprador", d.fullName], ["WhatsApp", d.whatsapp]);
     var dl = $("summary"); dl.innerHTML = "";
     rows.forEach(function (r) { var w = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = r[0]; dd.textContent = r[1] || "—"; w.appendChild(dt); w.appendChild(dd); dl.appendChild(w); });
   }
@@ -219,6 +223,7 @@
   }
   var STEP_NAME = { 1: "destinatario", 2: "historia", 3: "estilo_e_contato" };
   $("next").addEventListener("click", function () {
+    if (step === 2 && $("word").value.trim()) addWord();
     var e = validate(step); showErrs(e);
     if (Object.keys(e).length) return;
     if (step < 4) {
