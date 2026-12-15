@@ -51,6 +51,7 @@ function pageCover(n,tot,thumbs){const k=svgKit(PW,PH),{tx,rc,raw}=k;const wk=is
  const tw=(PW-2*PM-5*16)/6,ty=800,th=250;kt.forEach((t,i)=>{const x_=PM+i*(tw+16);k.img(thumbs[t.tag]||Mt.tank(t.tag),x_,ty,tw,th,"cv"+i,14);rc(x_,ty+th-46,tw,46,"rgba(11,3,53,.78)");tx(x_+14,ty+th-16,t.tag,{fs:18,fw:700,fill:"#fff",mono:!0});tx(x_+tw-14,ty+th-16,t.unit,{fs:14,fw:800,fill:C.lime,anchor:"end"})});
  tx(PM,PH-50,"BRAVA ENERGIA · Planejamento de Paradas e Tanques · Polo Guamaré",{fs:16,fw:700,fill:"#D9D5F0"});tx(PW-PM,PH-50,`Gerado em ${d10(new Date())}`,{fs:15,fw:600,fill:"#B9B3E0",anchor:"end"});
  return k}
+function GV(key){if(key==="all"){const t_=totals();return{prev:t_.prev,real:t_.real}}const g=groups().find(x=>x.unit===key)||{};return{prev:g.prev,real:g.real}}
 function pageCurve(n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k,LAV="#5B54A6",cATI="#9A93D6",cTAG="#9CBB00";
  pHeader(k,"PANORAMA DA CARTEIRA","Curva S — previsto × realizado",`Previsto: Boletins 01 – Curva S (LB0) de cada tanque, ponderados pelo Hh · realizado: % trabalho concluído dos MPPs em ${d10(vt.statusDate)}`,n,tot);
  if(!SC)return k;const pts=SC.points,DAY=864e5,st=SC.status,X0=PM+70,X1=1150,Y0=230,Y1=1010;
@@ -63,14 +64,14 @@ function pageCurve(n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k,LAV="#5B54A6
  const path=key=>pts.filter(q=>T(q.d)>=t0-7*DAY).map((q,i)=>`${i?"L":"M"}${Math.max(X0,X(q.d)).toFixed(1)},${Y(q[key]).toFixed(1)}`).join("");
  raw(`<path d="${path("all")} L${X1},${Y1} L${X0},${Y1} Z" fill="${C.pre}" opacity=".14"/>`);
  raw(`<path d="${path("all")}" fill="none" stroke="${LAV}" stroke-width="5" stroke-linejoin="round"/>`);
- {const rs=SC.realSeries||[];if(rs.length){const f=rs[rs.length-1].all?SC.real.all/rs[rs.length-1].all:1,q=[[new Date(T(rs[0].d)-7*DAY).toISOString().slice(0,10),0],...rs.map(z=>[z.d,z.all*f])];q[q.length-1]=[st,SC.real.all];
+ {const rs=SC.realSeries||[];if(rs.length){const f=rs[rs.length-1].all?GV("all").real/rs[rs.length-1].all:1,q=[[new Date(T(rs[0].d)-7*DAY).toISOString().slice(0,10),0],...rs.map(z=>[z.d,z.all*f])];q[q.length-1]=[st,GV("all").real];
   raw(`<path d="${q.filter(z=>T(z[0])>=t0).map((z,i)=>`${i?"L":"M"}${X(z[0]).toFixed(1)},${Y(z[1]).toFixed(1)}`).join("")}" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`)}}
  const sx=X(st);raw(`<line x1="${sx}" y1="${Y0-8}" x2="${sx}" y2="${Y1}" stroke="${C.navy}" stroke-width="2.4"/>`);rc(sx-56,Y1+56,112,26,C.navy,{rx:13});tx(sx,Y1+74,`hoje · ${dm(st)}`,{fs:13.5,fw:800,fill:"#fff",anchor:"middle"});
- const pv=SC.prev.all,rv=SC.real.all;let yp=Y(pv),yr=Y(rv);if(Math.abs(yp-yr)<40){const m=(yp+yr)/2,up=yp<yr;yp=m+(up?-20:20);yr=m+(up?20:-20)}
+ const pv=GV("all").prev,rv=GV("all").real;let yp=Y(pv),yr=Y(rv);if(Math.abs(yp-yr)<40){const m=(yp+yr)/2,up=yp<yr;yp=m+(up?-20:20);yr=m+(up?20:-20)}
  const chip=(cy,txt,bg,fg)=>{const w_=txt.length*9.6+30,cx=sx-22-w_;rc(cx,cy-17,w_,34,bg,{rx:17});tx(cx+w_/2,cy+6,txt,{fs:17,fw:800,fill:fg,anchor:"middle"});ln(cx+w_,cy,sx,cy,bg,{sw:1.5})};
  chip(yp,`Previsto ${pc(pv)}`,"#E7E5F4",LAV);chip(yr,`Realizado ${pc(rv)}`,C.navy,"#fff");ci(sx,Y(pv),9,"#fff",{stroke:LAV,sw:4});ci(sx,Y(rv),11,C.navy,{stroke:"#fff",sw:3});
  // cartões previsto × realizado
- [["all","Carteira",C.navy,"6 tanques"],["ATI","ATI",C.navy,"4 tanques"],["TAG","TAG",C.lime,"2 tanques"]].forEach(([key,l,c,sub],i)=>{const y=200+i*236,x=1210,w=PW-PM-x,h=216,p=SC.prev[key],r=SC.real[key],v=avVerdict({previsto:p,realizado:r});
+ [["all","Carteira",C.navy,"6 tanques"],["ATI","ATI",C.navy,"4 tanques"],["TAG","TAG",C.lime,"2 tanques"]].forEach(([key,l,c,sub],i)=>{const y=200+i*236,x=1210,w=PW-PM-x,h=216,p=GV(key).prev,r=GV(key).real,v=avVerdict({previsto:p,realizado:r});
   rc(x,y,w,h,C.g50,{rx:16,stroke:C.g200});rc(x+22,y+26,28,6,c,{rx:3});tx(x+60,y+34,l,{fs:19,fw:800,fill:C.navy});tx(x+w-22,y+34,sub,{fs:13.5,fw:700,fill:C.g500,anchor:"end"});
   const hw=(w-44)/2;[["PREVISTO",p,LAV],["REALIZADO",r,C.navy]].forEach(([lab,val,col],j)=>{const xx=x+22+j*hw;tx(xx,y+72,lab,{fs:12.5,fw:800,fill:C.g500,ls:1.6});tx(xx,y+128,pc(val),{fs:50,fw:800,fill:col,ls:-1})});
   if(v){const ww=v.l.length*8.2+44;rc(x+22,y+152,ww,32,v.k==="below"?"#FDECEA":v.k==="above"?"#E3F3EA":C.g100,{rx:16});tx(x+22+ww/2,y+173,(v.k==="below"?"▼ ":v.k==="above"?"▲ ":"● ")+v.l,{fs:14.5,fw:800,fill:v.c,anchor:"middle"})}});
@@ -78,12 +79,13 @@ function pageCurve(n,tot){const k=svgKit(PW,PH),{tx,rc,ln,ci,raw}=k,LAV="#5B54A6
  return k}
 function photoTile(k,p,x,y,w,h,id,capH){k.rc(x,y,w,h,C.g50,{rx:12,stroke:C.g200});
  k.img(p.src,x+6,y+6,w-12,h-12-capH,id,9);
- const act=(p.act||"").replace(/^\d+\s·\s/,""),fs1=capH>60?14:12.5,fs2=capH>60?12.5:11.5,L1=wrap(act||"Atividade não informada",w-(p.date?110:28),fs1,1),L2=wrap(p.caption||"",w-28,fs2,capH>60?2:1);
- k.tx(x+14,y+h-capH+16,L1[0]||"",{fs:fs1,fw:800,fill:act?C.navy:C.g400});L2.forEach((s_,i)=>k.tx(x+14,y+h-capH+33+i*16,s_,{fs:fs2,fw:600,fill:C.g600}));
+ const act=(p.act||"").replace(/^\d+\s·\s/,""),big=capH>60,fs1=big?14:12.5,fs2=big?12.5:11.5,dW=p.date?84:0;
+ if(act){const L1=wrap(act,w-28-dW,fs1,1),L2=wrap(p.caption||"",w-28,fs2,big?2:1);k.tx(x+14,y+h-capH+16,L1[0]||"",{fs:fs1,fw:800,fill:C.navy});L2.forEach((s_,i)=>k.tx(x+14,y+h-capH+33+i*16,s_,{fs:fs2,fw:600,fill:C.g600}))}
+ else{const L=wrap(p.caption||"Sem descritivo",w-28-dW,fs1,big?3:2);L.forEach((s_,i)=>k.tx(x+14,y+h-capH+16+i*16,s_,{fs:fs1,fw:800,fill:p.caption?C.navy:C.g400}))}
  if(p.date)k.tx(x+w-14,y+h-capH+16,dBR(p.date),{fs:11.5,fw:700,fill:C.g400,anchor:"end"})}
 function mosaic(k,ph,x,y,w,h){const g=12,c=2,r=4,cw=(w-g)/c,rh=(h-(r-1)*g)/r;
  for(let i=0;i<NSLOT;i++){const p=ph[i],cx=x+(i%c)*(cw+g),cy=y+Math.floor(i/c)*(rh+g);
-  if(p)photoTile(k,p,cx,cy,cw,rh,"mz"+i,52);else{k.rc(cx,cy,cw,rh,"#FAFAF8",{rx:12,stroke:C.g200,dash:"7 6"});k.tx(cx+cw/2,cy+rh/2+5,`Foto ${i+1}`,{fs:14,fw:700,fill:C.g300,anchor:"middle"})}}}
+  if(p)photoTile(k,p,cx,cy,cw,rh,"mz"+i,52);else{k.rc(cx,cy,cw,rh,"#FAFAF8",{rx:12,stroke:C.g200,dash:"7 6"});k.tx(cx+cw/2,cy+rh/2+5,"SEM ATIVIDADE",{fs:13,fw:800,fill:C.g300,anchor:"middle",ls:1.6})}}}
 const SLOTGEO=(()=>{const RX=PM+860+28,RW=PW-PM-RX,y=208,h=PH-60-208,g=12,cw=(RW-g)/2,rh=(h-3*g)/4;return Array.from({length:8},(_,i)=>({x:RX+(i%2)*(cw+g),y:y+Math.floor(i/2)*(rh+g),w:cw,h:rh}))})();
 function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.tanks[t.tag])||[],p=t.progress||{},st=vt.statusDate,LAV="#5B54A6";
  rc(x,y,w,h,"#fff",{rx:14,stroke:C.g200});tx(x+22,y+32,"CURVA S DO TANQUE",{fs:14,fw:800,fill:C.navy,ls:1.6});
@@ -123,7 +125,7 @@ function tankCurve(k,t,x,y,w,h){const {tx,rc,ln,ci,raw}=k,cur=(SC&&SC.tanks&&SC.
   items.forEach(([l,c_])=>{raw(`<path d="M${lx+7},${ly-12} l7,8 l-7,8 l-7,-8 z" fill="${c_}"/>`);tx(lx+20,ly,l,{fs:12.5,fw:800,fill:c_});lx+=l.length*7.4+40})}}
 function pageDivider(t,ph,n,tot){const k=svgKit(PW,PH),{tx,rc,raw,ln}=k,p=t.progress||{},s_=sitOf(t.finish,t.baselineFinish),f=t.fields||{},ti=kt.indexOf(t),img=(firstPh(ph)||{}).src||Mt.tank(t.tag);
  raw(`<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140452"/><stop offset=".55" stop-color="#1A0572" stop-opacity=".94"/><stop offset="1" stop-color="#1A0572" stop-opacity=".15"/></linearGradient><filter id="wht" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></defs>`);
- raw(`<image href="${img}" x="0" y="0" width="${PW}" height="${PH}" preserveAspectRatio="xMidYMid slice"/>`);rc(0,0,PW,PH,"url(#dg)");
+ raw(`<image href="${img}" x="0" y="0" width="${PW}" height="${PH}" preserveAspectRatio="xMidYMid slice"/>`);rc(0,0,PW,PH,"url(#dg)");raw(`<linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140452" stop-opacity="0"/><stop offset=".45" stop-color="#140452" stop-opacity=".92"/><stop offset="1" stop-color="#140452"/></linearGradient>`);rc(0,PH-190,PW,190,"url(#db)");
  raw(`<image href="${Mt.logo}" x="${PM+4}" y="38" width="220" height="64" preserveAspectRatio="xMinYMid meet" filter="url(#wht)"/>`);
  tx(PW-PM,78,`Tanque ${ti+1} de ${kt.length}`,{fs:20,fw:800,fill:"#fff",anchor:"end",ls:1});
  rc(PM+8,330,70,6,C.lime);tx(PM+8,388,"PRÓXIMO TANQUE",{fs:26,fw:800,fill:C.lime,ls:5});
