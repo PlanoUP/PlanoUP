@@ -7,7 +7,7 @@ import { projectProgress } from "@/lib/brava/paradas/engine";
 import { useEditAuth } from "@/lib/brava/editAuthContext";
 import { useParada } from "./useParada";
 import ParadaOverviewRail from "./ParadaOverviewRail";
-import ParadaPhaseSection from "./ParadaPhaseSection";
+import ParadaFullFlow from "./ParadaFullFlow";
 import ParadaStatusLegend from "./ParadaStatusLegend";
 import ParadaGateTable from "./ParadaGateTable";
 import ParadaGlossary from "./ParadaGlossary";
@@ -25,7 +25,6 @@ export default function ParadaFlowDiagram({ paradaId }: { paradaId: string }) {
     return <p className="px-5 py-10 text-center text-[13px] text-brava-danger">{errorMessage ?? "Parada não encontrada."}</p>;
   }
 
-  const phases = [...parada.phases].sort((a, b) => a.order - b.order);
   const progress = projectProgress(parada);
   const marcos = parada.nodes.filter(isParadaMarco);
 
@@ -57,11 +56,7 @@ export default function ParadaFlowDiagram({ paradaId }: { paradaId: string }) {
       <ParadaStatusLegend />
       <ParadaOverviewRail project={parada} onSelectPhase={scrollToPhase} />
 
-      <div className="space-y-5">
-        {phases.map((phase) => (
-          <ParadaPhaseSection key={phase.id} project={parada} phase={phase} canEdit={isEditor} onSelectNode={handleSelectNode} />
-        ))}
-      </div>
+      <ParadaFullFlow project={parada} canEdit={isEditor} onSelectNode={handleSelectNode} />
 
       <ParadaGateTable marcos={marcos} onSelect={handleSelectNode} />
       <ParadaGlossary />

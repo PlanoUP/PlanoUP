@@ -13,7 +13,7 @@ export default function ParadaColumnBox({
   items,
   canEdit,
   onSelectItem,
-  defaultOpen = true,
+  defaultOpen = false,
 }: {
   column: ParadaColumn;
   items: ParadaItem[];
