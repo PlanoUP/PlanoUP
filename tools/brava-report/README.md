@@ -43,6 +43,6 @@ Esta pasta guarda o que gera a apresentação **BRAVA TANK EXPERIENCE**. A apres
 
 `app/orig.html` é o bundle original. `app/inject.mjs` troca os dados e aplica os patches. O módulo do report é montado nesta ordem:
 
-`bte_head.js` + `bte_sheet_v2.js` + `bte_mid.js` + `bte_fotos.js` + `bte_pdf.js` + `bte_tail_v2.js`
+`bte_head.js` + `bte_sheet_v4.js` + `bte_mid.js` + `bte_fotos.js` + `bte_pdf.js` + `bte_tail_v2.js`
 
 O módulo expõe `window.BTE` (`meta()`, `fullReport()` etc.), que a página do painel usa.
