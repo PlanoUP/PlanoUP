@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { checkoutHref, PRODUCT, type PlanId } from '../config.ts'
 
 /** Botão de compra do plano (link da Cakto com as UTMs da visita; sem link, WhatsApp de vendas). */
@@ -33,7 +33,7 @@ export function useUtmify() {
   }, [])
 }
 
-const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Elementos com data-reveal entram suavemente quando aparecem na tela (uma vez). */
 export function useReveal() {
@@ -73,9 +73,9 @@ export function useInView<T extends HTMLElement>(margin = '0px'): [React.RefObje
 }
 
 /** Número que conta até o valor quando aparece (uma vez; termina mesmo se a pessoa rolar adiante). */
-export function Count({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
+export function Count({ to, from = 0, prefix = '', suffix = '' }: { to: number; from?: number; prefix?: string; suffix?: string }) {
   const [ref, inView] = useInView<HTMLSpanElement>()
-  const [n, setN] = useState(() => (reduced() ? to : 0))
+  const [n, setN] = useState(() => (reduced() ? to : from))
   const started = useRef(false)
   const raf = useRef(0)
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
@@ -86,11 +86,11 @@ export function Count({ to, prefix = '', suffix = '' }: { to: number; prefix?: s
     const start = performance.now()
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / 900)
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
+      setN(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))))
       if (p < 1) raf.current = requestAnimationFrame(tick)
     }
     raf.current = requestAnimationFrame(tick)
-  }, [inView, to])
+  }, [inView, to, from])
   return (
     <span ref={ref} className="lp-count">
       {prefix}
@@ -100,14 +100,18 @@ export function Count({ to, prefix = '', suffix = '' }: { to: number; prefix?: s
   )
 }
 
+type Icon = ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' }>
+
 export interface Screen {
   src: string
   alt: string
   label: string
+  /** Aviso que aparece ao lado do celular junto com a tela. */
+  note?: { icon: Icon; text: string; tone?: 'amber' | 'green' }
 }
 
 /** Celular com telas reais alternando sozinhas (pausa fora da tela, ao passar o mouse ou com menos movimento). */
-export function PhoneShow({ screens, interval = 3400, eager }: { screens: Screen[]; interval?: number; eager?: boolean }) {
+export function PhoneShow({ screens, interval = 3400, eager, tilt }: { screens: Screen[]; interval?: number; eager?: boolean; tilt?: boolean }) {
   const [i, setI] = useState(0)
   const [hold, setHold] = useState(false)
   const [ref, inView] = useInView<HTMLDivElement>()
@@ -116,8 +120,30 @@ export function PhoneShow({ screens, interval = 3400, eager }: { screens: Screen
     const id = window.setTimeout(() => setI((x) => (x + 1) % screens.length), interval)
     return () => window.clearTimeout(id)
   }, [i, hold, inView, interval, screens.length])
+  const note = screens[i].note
+  const NoteIcon = note?.icon
+  // Inclina o celular de leve seguindo o mouse (só com mouse e sem "menos movimento")
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!tilt || e.pointerType !== 'mouse' || reduced()) return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+    e.currentTarget.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+  }
+  const onLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    setHold(false)
+    e.currentTarget.style.setProperty('--tx', '0')
+    e.currentTarget.style.setProperty('--ty', '0')
+  }
   return (
-    <div ref={ref} className="lp-show" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+    <div ref={ref} className={`lp-show${tilt ? ' lp-show-tilt' : ''}`} onPointerEnter={() => setHold(true)} onPointerMove={onMove} onPointerLeave={onLeave}>
+      {note && NoteIcon && (
+        <p key={i} className={`lp-note${note.tone ? ` lp-note-${note.tone}` : ''}`} aria-hidden="true">
+          <span className="lp-note-ic">
+            <NoteIcon size={18} aria-hidden="true" />
+          </span>
+          {note.text}
+        </p>
+      )}
       <figure className="lp-phone">
         <div className="lp-screen">
           {screens.map((s, k) => (
@@ -164,4 +190,68 @@ export function Section({ id, className = '', children, label }: { id?: string; 
       <div className="lp-wrap">{children}</div>
     </section>
   )
+}
+
+/** Título que entra palavra por palavra na abertura (o leitor de tela lê a frase inteira). */
+export function Words({ text }: { text: string }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split(' ').map((w, k) => (
+          <Fragment key={k}>
+            <span className="lp-w" style={{ '--i': k } as React.CSSProperties}>
+              {w}
+            </span>{' '}
+          </Fragment>
+        ))}
+      </span>
+    </>
+  )
+}
+
+/** Faixa que passa sozinha com o caminho de um cliente (para ao passar o mouse; parada com "menos movimento"). */
+export function Ticker({ items }: { items: { icon: Icon; text: string }[] }) {
+  const row = (hidden: boolean) => (
+    <ul className="lp-ticker-row" aria-hidden={hidden || undefined}>
+      {items.map(({ icon: I, text }) => (
+        <li key={text}>
+          <I size={18} aria-hidden="true" />
+          {text}
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <div className="lp-ticker" role="region" aria-label="O caminho de um cliente no app">
+      <div className="lp-ticker-track">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
+  )
+}
+
+/** Barra fina no topo que acompanha a rolagem da página. */
+export function ScrollProgress() {
+  const bar = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
+      })
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
+  }, [])
+  return <span ref={bar} className="lp-progress" aria-hidden="true" />
 }

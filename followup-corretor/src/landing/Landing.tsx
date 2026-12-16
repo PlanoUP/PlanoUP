@@ -1,17 +1,28 @@
-import { Check, ChevronDown, MessageCircle, Minus, ShieldCheck, Smartphone, X } from 'lucide-react'
+import { BellRing, CalendarCheck, Check, CheckCheck, ChevronDown, Home, MessageCircle, Minus, Send, ShieldCheck, Smartphone, Sparkles, UserPlus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Brand } from '../components/Brand.tsx'
 import { PRODUCT, supportLink } from '../config.ts'
 import { Footer } from './Footer.tsx'
-import { Buy, Count, Phone, PhoneShow, useInView, useReveal, useUtmify, type Screen } from './parts.tsx'
+import { Buy, Count, Phone, PhoneShow, ScrollProgress, Ticker, Words, reduced, useInView, useReveal, useUtmify, type Screen } from './parts.tsx'
 import './landing.css'
 
 const HERO_SCREENS: Screen[] = [
-  { src: '/telas/hoje.webp', alt: 'Tela Hoje: 5 pessoas para chamar, atrasados em vermelho e temperatura de cada cliente', label: 'Hoje' },
-  { src: '/telas/mensagem.webp', alt: 'Mensagem pronta para o WhatsApp com o nome do cliente e o imóvel', label: 'WhatsApp' },
-  { src: '/telas/resultado.webp', alt: 'Resultado em um toque: respondeu, não respondeu, visita marcada, esfriou, fechou', label: 'Resultado' },
-  { src: '/telas/imoveis.webp', alt: 'Imóveis com fotos, valor e número de interessados', label: 'Imóveis' },
+  { src: '/telas/hoje.webp', alt: 'Tela Hoje: 5 pessoas para chamar, atrasados em vermelho e temperatura de cada cliente', label: 'Hoje', note: { icon: BellRing, text: '5 pessoas para chamar hoje', tone: 'amber' } },
+  { src: '/telas/mensagem.webp', alt: 'Mensagem pronta para o WhatsApp com o nome do cliente e o imóvel', label: 'WhatsApp', note: { icon: Send, text: 'Mensagem pronta para a Mariana' } },
+  { src: '/telas/resultado.webp', alt: 'Resultado em um toque: respondeu, não respondeu, visita marcada, esfriou, fechou', label: 'Resultado', note: { icon: CheckCheck, text: 'Mariana respondeu', tone: 'green' } },
+  { src: '/telas/imoveis.webp', alt: 'Imóveis com fotos, valor e número de interessados', label: 'Imóveis', note: { icon: Home, text: 'Casa 3 quartos: 2 interessados' } },
+]
+
+/** O caminho de um cliente, passando em faixa logo abaixo da abertura. */
+const FLOW = [
+  { icon: UserPlus, text: 'Novo contato do Instagram' },
+  { icon: Send, text: 'Mensagem enviada' },
+  { icon: CheckCheck, text: 'Respondeu' },
+  { icon: CalendarCheck, text: 'Visita marcada' },
+  { icon: Home, text: 'Proposta na casa 3 quartos' },
+  { icon: Sparkles, text: 'Fechou' },
+  { icon: BellRing, text: 'Retorno em 2 dias' },
 ]
 
 const MODULES: { id: string; title: string; text: string; points: string[]; src: string; alt: string }[] = [
@@ -180,12 +191,15 @@ export default function Landing() {
   const [priceRef, priceIn] = useInView<HTMLDivElement>('0px 0px 200px 0px')
   const [footRef, footIn] = useInView<HTMLDivElement>()
   const current = MODULES.find((m) => m.id === mod)!
+  const [auto, setAuto] = useState(() => !reduced())
+  const [modRef, modIn] = useInView<HTMLDivElement>('-15% 0px')
+  const nextMod = () => setMod((id) => MODULES[(MODULES.findIndex((m) => m.id === id) + 1) % MODULES.length].id)
 
   return (
     <div className="lp">
       <header className="lp-top">
         <div className="lp-wrap lp-top-row">
-          <Brand />
+          <Brand live />
           <nav className="lp-nav" aria-label="Acesso">
             <Link to="/demo" className="lp-nav-demo">
               Testar a demo
@@ -195,24 +209,27 @@ export default function Landing() {
             </Link>
           </nav>
         </div>
+        <ScrollProgress />
       </header>
 
       <section className="lp-hero" aria-labelledby="hero-t">
         <div className="lp-wrap lp-hero-grid">
           <div className="lp-hero-text">
-            <h1 id="hero-t">Nunca mais esqueça de chamar um cliente.</h1>
-            <p className="lp-sub">
+            <h1 id="hero-t">
+              <Words text="Nunca mais esqueça de chamar um cliente." />
+            </h1>
+            <p className="lp-sub lp-in" style={{ '--d': '0.55s' } as React.CSSProperties}>
               Todo dia o app monta a lista de quem você precisa chamar e abre o WhatsApp com a mensagem pronta, com o nome do cliente e o imóvel que ele quer. Funil, imóveis e planilha no mesmo lugar.
             </p>
-            <div className="lp-cta">
-              <a className="lp-buy" href="#planos">
+            <div className="lp-cta lp-in" style={{ '--d': '0.7s' } as React.CSSProperties}>
+              <a className="lp-buy lp-shine" href="#planos">
                 Ver planos a partir de R$ {PRODUCT.price}
               </a>
               <Link to="/demo" className="lp-ghost">
                 Testar agora, sem cadastro
               </Link>
             </div>
-            <ul className="lp-seals" aria-label="Condições">
+            <ul className="lp-seals lp-in" style={{ '--d': '0.85s' } as React.CSSProperties} aria-label="Condições">
               <li>
                 <Check size={16} aria-hidden="true" /> Pagamento único
               </li>
@@ -225,10 +242,12 @@ export default function Landing() {
             </ul>
           </div>
           <div className="lp-hero-art">
-            <PhoneShow screens={HERO_SCREENS} eager />
+            <PhoneShow screens={HERO_SCREENS} eager tilt />
           </div>
         </div>
       </section>
+
+      <Ticker items={FLOW} />
 
       <section className="lp-pain" aria-labelledby="dor">
         <div className="lp-wrap">
@@ -302,12 +321,23 @@ export default function Landing() {
           </h2>
           <div className="lp-mod-tabs" role="tablist" aria-label="Partes do sistema">
             {MODULES.map((m) => (
-              <button key={m.id} type="button" role="tab" aria-selected={mod === m.id} className={mod === m.id ? 'is-on' : ''} onClick={() => setMod(m.id)}>
+              <button
+                key={m.id}
+                type="button"
+                role="tab"
+                aria-selected={mod === m.id}
+                className={mod === m.id ? 'is-on' : ''}
+                onClick={() => {
+                  setAuto(false)
+                  setMod(m.id)
+                }}
+              >
                 {m.title}
+                {auto && mod === m.id && modIn && <span className="lp-tab-timer" aria-hidden="true" onAnimationEnd={nextMod} />}
               </button>
             ))}
           </div>
-          <div className="lp-mod" role="tabpanel" aria-label={current.title}>
+          <div className="lp-mod" role="tabpanel" aria-label={current.title} ref={modRef}>
             <div className="lp-mod-phone" key={current.id}>
               <Phone src={current.src} alt={current.alt} />
             </div>
@@ -364,8 +394,8 @@ export default function Landing() {
                 </tr>
               </thead>
               <tbody>
-                {COMPARE.map((r) => (
-                  <tr key={r.row}>
+                {COMPARE.map((r, k) => (
+                  <tr key={r.row} style={{ '--r': k } as React.CSSProperties}>
                     <th scope="row">{r.row}</th>
                     <td data-label="Planilha">
                       <Mark v={r.sheet} />
@@ -412,7 +442,7 @@ export default function Landing() {
               <p className="lp-plan-for">Para organizar seus clientes e nunca mais esquecer um retorno.</p>
               <p className="lp-amount">
                 <span>R$</span>
-                {PRODUCT.price}
+                <Count to={PRODUCT.price} from={Math.round(PRODUCT.price * 0.4)} />
               </p>
               <p className="lp-once">pagamento único</p>
               <ul className="lp-price-list">
@@ -430,7 +460,7 @@ export default function Landing() {
               <p className="lp-plan-for">Para quem quer um site com os imóveis e receber contatos direto no funil.</p>
               <p className="lp-amount">
                 <span>R$</span>
-                {PRODUCT.pricePro}
+                <Count to={PRODUCT.pricePro} from={Math.round(PRODUCT.pricePro * 0.4)} />
               </p>
               <p className="lp-once">pagamento único</p>
               <ul className="lp-price-list">
@@ -443,7 +473,7 @@ export default function Landing() {
                   </li>
                 ))}
               </ul>
-              <Buy plan="pro" className="lp-buy-wide" />
+              <Buy plan="pro" className="lp-buy-wide lp-shine lp-shine-loop" />
               <Link to="/site-exemplo" className="lp-plan-link">
                 Ver um site de exemplo
               </Link>
@@ -465,8 +495,8 @@ export default function Landing() {
                 </tr>
               </thead>
               <tbody>
-                {PLAN_ROWS.map((r) => (
-                  <tr key={r.label}>
+                {PLAN_ROWS.map((r, k) => (
+                  <tr key={r.label} style={{ '--r': k } as React.CSSProperties}>
                     <th scope="row">{r.label}</th>
                     <td data-label="Essencial">
                       <Mark v={r.ess} />
@@ -528,12 +558,13 @@ export default function Landing() {
       </section>
 
       <section className="lp-final" aria-labelledby="final">
+        <span className="lp-final-glow" aria-hidden="true" />
         <div className="lp-wrap">
           <h2 id="final" data-reveal>
             Amanhã de manhã, abra o app e saiba exatamente quem chamar.
           </h2>
           <div className="lp-cta" data-reveal>
-            <a className="lp-buy" href="#planos">
+            <a className="lp-buy lp-shine" href="#planos">
               Escolher meu plano
             </a>
             <Link to="/demo" className="lp-ghost lp-ghost-light">

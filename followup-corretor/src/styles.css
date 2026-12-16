@@ -276,16 +276,83 @@ mark {
   display: flex;
   flex-direction: column;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: var(--tinta);
 }
 .brand-name small {
   font-family: var(--text);
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--tinta-2);
-  margin-top: 3px;
+  font-weight: 650;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--mata);
+  margin-top: 4px;
+}
+.mark {
+  flex: none;
+  border-radius: 25%;
+  box-shadow: 0 4px 12px rgb(22 71 58 / 22%);
+}
+.mark-ring {
+  opacity: 0;
+}
+/* Marca viva (topo da página de vendas): o balão chega, o aviso acende e pulsa de tempos em tempos */
+.mark-live .mark-bubble {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: mark-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s both;
+}
+.mark-live .mark-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-dot 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s both;
+}
+.mark-live .mark-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-ring 4s ease-out 1.4s infinite;
+}
+.brand:hover .mark-live .mark-bubble {
+  animation: mark-nudge 0.6s ease;
+}
+@keyframes mark-pop {
+  from {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+}
+@keyframes mark-dot {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes mark-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  35%,
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes mark-nudge {
+  30% {
+    transform: rotate(-7deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-live .mark-bubble,
+  .mark-live .mark-dot,
+  .mark-live .mark-ring {
+    animation: none;
+  }
 }
 @media (min-width: 900px) {
   .shell {

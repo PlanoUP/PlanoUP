@@ -232,6 +232,11 @@
 .lp-hero .lp-phone {
   transform: rotate(2deg);
 }
+.lp-show-tilt .lp-phone {
+  transform: perspective(900px) rotate(2deg) rotateY(calc(var(--tx, 0) * 14deg)) rotateX(calc(var(--ty, 0) * -10deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
 .lp-screen {
   position: relative;
   aspect-ratio: 390 / 844;
@@ -788,7 +793,15 @@
   color: var(--mata);
   margin-top: 8px;
 }
-.lp-amount span {
+.lp-amount {
+  white-space: nowrap;
+}
+.lp-amount .lp-count {
+  font-size: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.lp-amount > span:not(.lp-count) {
   font-size: 34px;
   vertical-align: 0.95em;
   margin-right: 6px;
@@ -1061,5 +1074,462 @@
   }
   .lp-table-keep .cmp-text {
     font-size: 13px;
+  }
+}
+
+
+/* ===== Movimento ===== */
+
+/* Barra de leitura no topo */
+.lp-top {
+  position: sticky;
+}
+.lp-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mata), var(--ambar));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Abertura: o título entra palavra por palavra, depois o resto */
+.lp-w {
+  display: inline-block;
+  animation: w-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(0.08s + var(--i) * 0.06s);
+}
+@keyframes w-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(3deg);
+    filter: blur(6px);
+  }
+}
+.lp-in {
+  animation: up-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes up-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.lp-hero-art::before {
+  animation: slab-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+@keyframes slab-in {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) translateX(18%);
+  }
+}
+.lp-hero .lp-show {
+  animation: phone-in 1s cubic-bezier(0.2, 0.9, 0.25, 1) 0.35s both;
+}
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+}
+.lp-hero .lp-phone {
+  animation: float 6s ease-in-out 1.4s infinite;
+}
+.lp-show-tilt:hover .lp-phone {
+  animation-play-state: paused;
+}
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Aviso que acompanha a tela do celular */
+.lp-note {
+  position: absolute;
+  z-index: 2;
+  top: 14%;
+  left: -6%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 250px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 18px;
+  background: var(--folha);
+  box-shadow: 0 16px 40px rgb(22 32 28 / 20%);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  animation: note-in 3.4s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.lp-note-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--mata-clara);
+  color: var(--mata);
+}
+.lp-note-amber .lp-note-ic {
+  background: rgb(242 178 76 / 25%);
+  color: #9a6510;
+}
+.lp-note-green .lp-note-ic {
+  background: var(--mata);
+  color: #fff;
+}
+@keyframes note-in {
+  0% {
+    opacity: 0;
+    transform: translate(-14px, 10px) scale(0.85);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (max-width: 899px) {
+  .lp-note {
+    left: 0;
+    top: 10%;
+    font-size: 14px;
+    max-width: 210px;
+  }
+}
+
+/* Faixa com o caminho do cliente */
+.lp-ticker {
+  overflow: hidden;
+  padding: 16px 0;
+  background: var(--mata);
+  color: #fff;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.lp-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 36s linear infinite;
+}
+.lp-ticker:hover .lp-ticker-track {
+  animation-play-state: paused;
+}
+.lp-ticker-row {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+}
+.lp-ticker-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  font-weight: 650;
+  font-size: 15.5px;
+  white-space: nowrap;
+}
+.lp-ticker-row li svg {
+  color: var(--ambar);
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Linha do tempo da dor: um traço âmbar corre entre os três momentos */
+.lp-scene {
+  position: relative;
+}
+.lp-scene::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--ambar), rgb(242 178 76 / 20%));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+.lp-scene:has(> li.is-in)::before {
+  transform: none;
+}
+.lp-scene li {
+  position: relative;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s,
+    background 0.25s;
+}
+.lp-scene li:hover {
+  border-color: rgb(242 178 76 / 55%);
+}
+.lp-scene li:last-child.is-in time {
+  animation: blink 1.2s ease 0.8s 2;
+}
+@keyframes blink {
+  50% {
+    color: #fff;
+  }
+}
+@media (min-width: 900px) {
+  .lp-scene::before {
+    left: 0;
+    right: 0;
+    top: -14px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(242 178 76 / 25%), var(--ambar));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+/* Como funciona: os passos sobem um pouco ao passar o mouse */
+.lp-steps .lp-phone {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s;
+}
+.lp-steps li:hover .lp-phone {
+  transform: translateY(-8px) rotate(-1.5deg);
+  box-shadow: 0 36px 70px rgb(22 32 28 / 30%);
+}
+.lp-steps li.is-in h3::before {
+  animation: num-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: inherit;
+}
+@keyframes num-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Módulos: troca sozinha, com o tempo correndo dentro da aba */
+.lp-mod-tabs button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.lp-tab-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--ambar);
+  transform-origin: left;
+  animation: tab-timer 5.5s linear both;
+}
+@keyframes tab-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.lp-mod-phone {
+  animation: mod-phone 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes mod-phone {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) rotate(-3deg);
+  }
+}
+.lp-mod-text li {
+  animation: up-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lp-mod-text li:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.lp-mod-text li:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.lp-mod-text li:nth-child(4) {
+  animation-delay: 0.21s;
+}
+
+/* Tabelas: as linhas entram em sequência */
+.lp-table-wrap.is-in tbody tr {
+  animation: up-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--r, 0) * 0.05s);
+}
+.lp-table-wrap.is-in .cmp-yes {
+  animation: num-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(0.3s + var(--r, 0) * 0.05s);
+}
+
+/* Planos: borda do Pro em movimento e cartões que respondem ao mouse */
+.lp-plan {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
+}
+.lp-plan:hover {
+  transform: translateY(-6px);
+}
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.lp-plan-pro {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--folha), var(--folha)) padding-box,
+    conic-gradient(from var(--ang), var(--mata), var(--ambar), var(--mata) 40%, var(--mata)) border-box;
+  animation: spin-border 6s linear infinite;
+}
+@keyframes spin-border {
+  to {
+    --ang: 360deg;
+  }
+}
+.lp-plan-flag {
+  animation: flag 3s ease-in-out infinite;
+}
+@keyframes flag {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Brilho que atravessa o botão */
+.lp-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lp-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 38%) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.lp-shine > * {
+  position: relative;
+}
+.lp-shine:hover::after {
+  transition: transform 0.7s ease;
+  transform: translateX(120%);
+}
+.lp-shine-loop::after {
+  animation: shine 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  25%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.lp-buy {
+  transition:
+    background 0.15s,
+    transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.2s;
+}
+.lp-buy:hover {
+  transform: translateY(-2px);
+}
+
+/* Dúvidas: a resposta desliza ao abrir */
+.lp-faq details[open] p {
+  animation: up-in 0.35s ease both;
+}
+.lp-faq summary svg {
+  transition: transform 0.25s ease;
+}
+
+/* Fim: luz que passeia no fundo verde */
+.lp-final {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lp-final-glow {
+  position: absolute;
+  z-index: -1;
+  width: 640px;
+  height: 640px;
+  top: -260px;
+  right: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(242 178 76 / 30%), transparent 65%);
+  animation: glow 14s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  to {
+    transform: translate(-60%, 55%) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-w,
+  .lp-in,
+  .lp-hero-art::before,
+  .lp-hero .lp-show,
+  .lp-hero .lp-phone,
+  .lp-note,
+  .lp-ticker-track,
+  .lp-scene li:last-child.is-in time,
+  .lp-steps li.is-in h3::before,
+  .lp-mod-phone,
+  .lp-mod-text li,
+  .lp-table-wrap.is-in tbody tr,
+  .lp-table-wrap.is-in .cmp-yes,
+  .lp-plan-pro,
+  .lp-plan-flag,
+  .lp-shine-loop::after,
+  .lp-faq details[open] p,
+  .lp-final-glow {
+    animation: none;
+  }
+  .lp-note {
+    opacity: 1;
+  }
+  .lp-ticker-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .lp-ticker-row[aria-hidden] {
+    display: none;
+  }
+  .lp-scene::before {
+    transform: none;
+    transition: none;
+  }
+  .lp-show-tilt .lp-phone,
+  .lp-plan:hover,
+  .lp-steps li:hover .lp-phone,
+  .lp-buy:hover {
+    transform: none;
   }
 }
