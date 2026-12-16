@@ -56,6 +56,14 @@ const MODULES: { id: string; title: string; text: string; points: string[]; src:
     alt: 'Painel com taxa de resposta e contatos por etapa',
   },
   {
+    id: 'site',
+    title: 'Site (Pro)',
+    text: 'No Pro, seus imóveis ganham um site seu, que se atualiza sozinho.',
+    points: ['Página com sua foto, CRECI e WhatsApp', 'Imóvel cadastrado no app aparece no site com fotos e valor', 'Vendido sai do site sozinho', 'Pedido de contato cai no funil como Novo, ligado ao imóvel'],
+    src: '/telas/site.webp',
+    alt: 'Site do corretor com imóveis e botão de WhatsApp',
+  },
+  {
     id: 'mais',
     title: 'Planilha e perfil',
     text: 'Os dados são seus, sempre.',
@@ -71,7 +79,21 @@ const COMPARE: { row: string; sheet: string | boolean; crm: string | boolean; us
   { row: 'Feito para corretor autônomo usar no celular', sheet: false, crm: 'Nem sempre', us: true },
   { row: 'Imóveis ligados a quem tem interesse', sheet: 'Se você montar', crm: 'Depende do sistema', us: true },
   { row: 'Aprender a usar', sheet: 'Você monta tudo', crm: 'Treinamento, muitas telas', us: 'Minutos' },
-  { row: 'Custo', sheet: 'Grátis', crm: 'Mensalidade todo mês', us: `R$ ${PRODUCT.price} uma vez` },
+  { row: 'Custo', sheet: 'Grátis', crm: 'Mensalidade todo mês', us: `R$ ${PRODUCT.price} ou R$ ${PRODUCT.pricePro}, uma vez` },
+]
+
+const PLAN_ROWS: { label: string; ess: boolean }[] = [
+  { label: 'Hoje: quem chamar, atrasados e quentes primeiro', ess: true },
+  { label: 'WhatsApp com mensagem pronta e resultado em um toque', ess: true },
+  { label: 'Funil com 7 etapas, busca e filtros', ess: true },
+  { label: 'Imóveis com fotos ligados a cada cliente', ess: true },
+  { label: '23 scripts de WhatsApp editáveis', ess: true },
+  { label: 'Painel, exportação para planilha e perfil', ess: true },
+  { label: 'App no celular (instalável) e no computador', ess: true },
+  { label: 'Site do corretor com seus imóveis, atualizado sozinho', ess: false },
+  { label: 'Formulário no site que cai no seu funil, ligado ao imóvel', ess: false },
+  { label: '12 scripts extras de captação e reativação', ess: false },
+  { label: 'Prioridade no suporte pelo WhatsApp', ess: false },
 ]
 
 const FAQ: [string, string][] = [
@@ -81,10 +103,13 @@ const FAQ: [string, string][] = [
   ['Posso exportar meus dados?', 'Sim, a qualquer momento. Em "Mais", baixe contatos e imóveis em planilha que abre no Excel e no Google Planilhas.'],
   ['Eu já uso planilha. Vale a pena?', 'A planilha guarda, mas não lembra você de chamar ninguém. Aqui o retorno de cada cliente fica marcado e aparece no dia certo, com a mensagem pronta.'],
   ['O app manda mensagem sozinho?', 'Não. Ele abre o seu WhatsApp com a mensagem pronta e você aperta enviar. A conversa continua sua, do seu número, como você já faz hoje.'],
-  ['Como recebo o acesso?', 'Depois do pagamento aprovado, crie sua conta com o mesmo e-mail da compra e pronto: o acesso é liberado na hora. No Pix, a confirmação leva poucos segundos.'],
-  ['Tem mensalidade?', `Não. São R$ ${PRODUCT.price} uma vez só.`],
-  ['Vem com site de corretor?', 'Não. Este produto é o sistema de follow-up. O site do corretor e um plano mensal com mais recursos são produtos separados, que ainda não estão à venda.'],
-  ['E se eu não gostar?', 'Você tem 7 dias de garantia, sem precisar explicar o motivo. Peça pelo WhatsApp de suporte informando o e-mail da compra, e o valor volta inteiro pelo mesmo meio de pagamento.'],
+  ['Como recebo o acesso?', 'Depois do pagamento aprovado, crie sua conta com o mesmo e-mail da compra e pronto: o acesso é liberado na hora, já no plano que você comprou. No Pix, a confirmação leva poucos segundos.'],
+  ['Qual a diferença entre o Essencial e o Pro?', `O Essencial é o sistema de follow-up completo: Hoje, funil, imóveis, scripts, painel e planilha. O Pro tem tudo isso e mais um site de corretor seu, com os imóveis do app aparecendo sozinhos, formulário que joga os contatos no seu funil, 12 scripts extras de captação e reativação e prioridade no suporte.`],
+  ['Posso começar no Essencial e passar para o Pro depois?', `Pode. Você paga só a diferença de R$ ${PRODUCT.priceUpgrade} e nada se perde: contatos, imóveis e scripts continuam onde estão. Os imóveis cadastrados já aparecem no site.`],
+  ['Tem mensalidade?', `Não. Os dois planos são pagamento único: R$ ${PRODUCT.price} ou R$ ${PRODUCT.pricePro}.`],
+  ['O site do Pro tem custo mensal?', 'Não. O site está incluído no pagamento único do Pro, sem mensalidade. Ele fica em um endereço do Follow-up (ex.: followup-corretor.vercel.app/c/seu-nome).'],
+  ['O Pro traz clientes para mim?', 'Não. O Pro dá a você um site para divulgar e organiza quem chega por ele. Os visitantes vêm da sua divulgação: Instagram, status do WhatsApp, anúncios que você fizer. Não prometemos tráfego nem vendas.'],
+  ['E se eu não gostar?', 'Os dois planos têm 7 dias de garantia, sem precisar explicar o motivo. Peça pelo WhatsApp de suporte informando o e-mail da compra, e o valor volta inteiro pelo mesmo meio de pagamento.'],
 ]
 
 function Mark({ v }: { v: string | boolean }) {
@@ -139,9 +164,11 @@ function StickyBuy({ hide }: { hide: boolean }) {
   return (
     <div className={`lp-sticky${show ? ' is-on' : ''}`} aria-hidden={!show} inert={!show}>
       <span>
-        <strong>R$ {PRODUCT.price}</strong> pagamento único
+        a partir de <strong>R$ {PRODUCT.price}</strong>
       </span>
-      <Buy label="Quero o meu" className="lp-buy-small" />
+      <a className="lp-buy lp-buy-small" href="#planos">
+        Ver planos
+      </a>
     </div>
   )
 }
@@ -178,7 +205,9 @@ export default function Landing() {
               Todo dia o app monta a lista de quem você precisa chamar e abre o WhatsApp com a mensagem pronta, com o nome do cliente e o imóvel que ele quer. Funil, imóveis e planilha no mesmo lugar.
             </p>
             <div className="lp-cta">
-              <Buy />
+              <a className="lp-buy" href="#planos">
+                Ver planos a partir de R$ {PRODUCT.price}
+              </a>
               <Link to="/demo" className="lp-ghost">
                 Testar agora, sem cadastro
               </Link>
@@ -356,51 +385,118 @@ export default function Landing() {
             <h3>O que não está incluído</h3>
             <ul>
               <li>
-                <Minus size={18} aria-hidden="true" /> Site de corretor com seus imóveis (produto separado, ainda não à venda)
+                <Minus size={18} aria-hidden="true" /> Envio automático de mensagens ou WhatsApp oficial: você envia pelo seu WhatsApp
               </li>
               <li>
-                <Minus size={18} aria-hidden="true" /> Envio automático de mensagens: você envia pelo seu WhatsApp
+                <Minus size={18} aria-hidden="true" /> Anúncios, tráfego ou promessa de vendas: o app organiza e lembra, a venda é sua
               </li>
               <li>
-                <Minus size={18} aria-hidden="true" /> Plano mensal com equipe e mais recursos (futuro, opcional)
+                <Minus size={18} aria-hidden="true" /> Domínio próprio (.com.br) e uso por equipe ou imobiliária
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="lp-sec lp-offer" id="comprar" aria-labelledby="preco">
+      <section className="lp-sec lp-offer" id="planos" aria-labelledby="planos-t">
         <div className="lp-wrap" ref={priceRef}>
-          <div className="lp-price-card" data-reveal>
-            <h2 id="preco">Follow-up do Corretor</h2>
-            <p className="lp-amount">
-              <span>R$</span>
-              {PRODUCT.price}
-            </p>
-            <p className="lp-once">pagamento único, sem mensalidade</p>
-            <ul className="lp-price-list">
-              <li>
-                <Check size={18} aria-hidden="true" /> Hoje, funil, imóveis com fotos, 23 scripts, painel e planilha
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Acesso na hora: crie a conta com o e-mail da compra
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Pix ou cartão de crédito{PRODUCT.installments ? `, em até ${PRODUCT.installments}x` : ''}
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Celular e computador
-              </li>
-            </ul>
-            <Buy className="lp-buy-wide" />
-            <div className="lp-guarantee">
-              <ShieldCheck size={30} aria-hidden="true" />
-              <div>
-                <strong>Garantia incondicional de 7 dias.</strong> Use com seus clientes de verdade. Se não servir, peça o reembolso em até 7 dias da compra e receba 100% de volta, pelo mesmo meio de pagamento.{' '}
-                <a href={supportLink('Olá! Quero pedir o reembolso do Follow-up do Corretor. E-mail da compra: ')} target="_blank" rel="noreferrer">
-                  Como pedir: mensagem no WhatsApp de suporte com o e-mail da compra.
-                </a>
-              </div>
+          <h2 id="planos-t" data-reveal>
+            Escolha seu plano. Pague uma vez.
+          </h2>
+          <p className="lp-lead" data-reveal>
+            Os dois têm acesso na hora, celular e computador, Pix ou cartão{PRODUCT.installments ? ` em até ${PRODUCT.installments}x` : ''} e garantia de 7 dias.
+          </p>
+          <div className="lp-plans">
+            <article className="lp-plan" data-reveal aria-labelledby="plan-ess">
+              <h3 id="plan-ess">Essencial</h3>
+              <p className="lp-plan-for">Para organizar seus clientes e nunca mais esquecer um retorno.</p>
+              <p className="lp-amount">
+                <span>R$</span>
+                {PRODUCT.price}
+              </p>
+              <p className="lp-once">pagamento único</p>
+              <ul className="lp-price-list">
+                {PLAN_ROWS.filter((r) => r.ess).map((r) => (
+                  <li key={r.label}>
+                    <Check size={18} aria-hidden="true" /> {r.label}
+                  </li>
+                ))}
+              </ul>
+              <Buy plan="essencial" className="lp-buy-wide lp-buy-outline" />
+            </article>
+            <article className="lp-plan lp-plan-pro" data-reveal aria-labelledby="plan-pro">
+              <span className="lp-plan-flag">Mais completo</span>
+              <h3 id="plan-pro">Pro</h3>
+              <p className="lp-plan-for">Para quem quer um site com os imóveis e receber contatos direto no funil.</p>
+              <p className="lp-amount">
+                <span>R$</span>
+                {PRODUCT.pricePro}
+              </p>
+              <p className="lp-once">pagamento único</p>
+              <ul className="lp-price-list">
+                <li className="lp-all">
+                  <Check size={18} aria-hidden="true" /> Tudo do Essencial, mais:
+                </li>
+                {PLAN_ROWS.filter((r) => !r.ess).map((r) => (
+                  <li key={r.label}>
+                    <Check size={18} aria-hidden="true" /> {r.label}
+                  </li>
+                ))}
+              </ul>
+              <Buy plan="pro" className="lp-buy-wide" />
+              <Link to="/site-exemplo" className="lp-plan-link">
+                Ver um site de exemplo
+              </Link>
+            </article>
+          </div>
+
+          <div className="lp-table-wrap lp-plan-table" data-reveal>
+            <table className="lp-table lp-table-keep">
+              <caption className="sr-only">O que cada plano inclui</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Recurso</span>
+                  </th>
+                  <th scope="col">Essencial</th>
+                  <th scope="col" className="cmp-us">
+                    Pro
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLAN_ROWS.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row">{r.label}</th>
+                    <td data-label="Essencial">
+                      <Mark v={r.ess} />
+                    </td>
+                    <td data-label="Pro" className="cmp-us">
+                      <Mark v={true} />
+                    </td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Preço</th>
+                  <td data-label="Essencial">
+                    <Mark v={`R$ ${PRODUCT.price} uma vez`} />
+                  </td>
+                  <td data-label="Pro" className="cmp-us">
+                    <Mark v={`R$ ${PRODUCT.pricePro} uma vez`} />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="lp-guarantee lp-guarantee-wide" data-reveal>
+            <ShieldCheck size={30} aria-hidden="true" />
+            <div>
+              <strong>Garantia incondicional de 7 dias nos dois planos.</strong> Use com seus clientes de verdade. Se não servir, peça o reembolso em até 7 dias da compra e receba 100% de volta, pelo mesmo meio de pagamento.{' '}
+              <a href={supportLink('Olá! Quero pedir o reembolso do Follow-up do Corretor. E-mail da compra: ')} target="_blank" rel="noreferrer">
+                Como pedir: mensagem no WhatsApp de suporte com o e-mail da compra.
+              </a>
+              <span className="lp-upgrade-note">Começou no Essencial? Passe para o Pro quando quiser pagando só a diferença de R$ {PRODUCT.priceUpgrade}, sem perder nada.</span>
             </div>
           </div>
         </div>
@@ -437,7 +533,9 @@ export default function Landing() {
             Amanhã de manhã, abra o app e saiba exatamente quem chamar.
           </h2>
           <div className="lp-cta" data-reveal>
-            <Buy />
+            <a className="lp-buy" href="#planos">
+              Escolher meu plano
+            </a>
             <Link to="/demo" className="lp-ghost lp-ghost-light">
               Testar a demonstração
             </Link>

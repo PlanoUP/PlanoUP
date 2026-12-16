@@ -10,7 +10,7 @@ import { useStore } from './store.tsx'
  * `start="result"` abre direto no resultado (quando a conversa foi por ligação ou pessoalmente).
  */
 export function Compose({ lead, onClose, start = 'message' }: { lead: Lead; onClose: () => void; start?: 'message' | 'result' }) {
-  const { scripts, properties, interests, profile, repo, run, reload } = useStore()
+  const { scripts, properties, interests, profile, repo, run, reload, siteUrl } = useStore()
   const [step, setStep] = useState<'message' | 'result'>(start)
   const suggested = suggestedScriptStage(lead, new Date())
   const ordered = useMemo(() => {
@@ -25,7 +25,7 @@ export function Compose({ lead, onClose, start = 'message' }: { lead: Lead; onCl
   const [scriptId, setScriptId] = useState<string>(() => ordered[0]?.id ?? '')
   const fill = (id: string) => {
     const s = ordered.find((x) => x.id === id)
-    return s ? fillScript(s.body, { name: lead.name, property: propertyTitle, broker: profile?.name }) : ''
+    return s ? fillScript(s.body, { name: lead.name, property: propertyTitle, broker: profile?.name, site: siteUrl }) : ''
   }
   const [text, setText] = useState(() => fill(ordered[0]?.id ?? ''))
   const [outcome, setOutcome] = useState<Outcome | null>(null)

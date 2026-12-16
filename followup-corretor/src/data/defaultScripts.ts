@@ -127,3 +127,67 @@ export const DEFAULT_SCRIPTS: { stage: ScriptStage; title: string; body: string 
     body: '[nome], hoje faz um ano que você conquistou seu imóvel! Passando para desejar muitas felicidades por aí.',
   },
 ]
+
+/** Pacote do plano Pro: captação e reativação avançada (entra na biblioteca das contas Pro). */
+export const DEFAULT_SCRIPTS_PRO: { stage: ScriptStage; title: string; body: string }[] = [
+  {
+    stage: 'first_contact',
+    title: 'Captação: contato que veio do site',
+    body: 'Oi, [nome]! Aqui é [corretor]. Recebi seu contato pelo meu site sobre o imóvel [imóvel]. Ainda está disponível! Prefere que eu mande um vídeo por aqui ou já marcamos uma visita?',
+  },
+  {
+    stage: 'first_contact',
+    title: 'Captação: resposta em menos de 5 minutos',
+    body: '[nome], tudo bem? Vi agora sua mensagem. Para eu já separar as melhores opções: é para morar ou investir, e qual bairro você prefere?',
+  },
+  {
+    stage: 'first_contact',
+    title: 'Captação: proprietário que quer vender',
+    body: 'Olá, [nome]! Sou [corretor], corretor de imóveis na região. Vi que você tem um imóvel à venda. Posso fazer uma avaliação gratuita e te mostrar quanto imóveis parecidos estão saindo?',
+  },
+  {
+    stage: 'follow_up',
+    title: 'Captação: mandar link do site',
+    body: '[nome], separei os imóveis que combinam com o que você procura no meu site. Dá uma olhada e me diz qual chamou mais sua atenção: [site]',
+  },
+  {
+    stage: 'follow_up',
+    title: 'Captação: lista curta de opções',
+    body: 'Oi, [nome]! Em vez de te mandar dezenas de anúncios, escolhi 3 imóveis que batem com o que você me falou. Posso mandar?',
+  },
+  {
+    stage: 'follow_up',
+    title: 'Captação: entender o prazo',
+    body: '[nome], para eu te ajudar melhor: você pensa em se mudar ainda este ano ou está começando a pesquisar agora?',
+  },
+  {
+    stage: 'reactivation',
+    title: 'Reativação: imóvel novo no perfil',
+    body: 'Oi, [nome]! Lembrei de você na hora: acabou de entrar um imóvel com o que você queria. Quer ver as fotos antes de eu anunciar?',
+  },
+  {
+    stage: 'reactivation',
+    title: 'Reativação: baixou o preço',
+    body: '[nome], boa notícia: o proprietário do imóvel [imóvel] baixou o valor. Ainda faz sentido para você? Posso te mandar as condições novas.',
+  },
+  {
+    stage: 'reactivation',
+    title: 'Reativação: mudou de ideia?',
+    body: 'Oi, [nome]! Faz um tempo que falamos. Mudou alguma coisa no que você procura (bairro, valor, tamanho)? Assim eu atualizo sua busca.',
+  },
+  {
+    stage: 'reactivation',
+    title: 'Reativação: financiamento',
+    body: '[nome], as condições de financiamento mudaram desde a última vez que conversamos. Quer que eu faça uma simulação nova para você, sem compromisso?',
+  },
+  {
+    stage: 'reactivation',
+    title: 'Reativação: última tentativa',
+    body: 'Oi, [nome]! Não quero te incomodar: vou pausar as mensagens por aqui. Se quiser retomar a busca, é só me chamar que eu volto com as melhores opções.',
+  },
+  {
+    stage: 'post_sale',
+    title: 'Indicação: pedido com motivo',
+    body: '[nome], ajudar sua família foi muito especial. Se você conhece alguém que também quer comprar ou vender, me indica? Eu cuido com o mesmo cuidado e te mantenho informado.',
+  },
+]

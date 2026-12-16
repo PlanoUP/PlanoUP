@@ -94,11 +94,22 @@ export function parsePurchases(body: unknown): Purchase[] {
   return out
 }
 
-/** Produto certo? Sem lista configurada, aceita todos (a conta da Cakto pode ter outros produtos: configure). */
-export function isOurProduct(productId: string | null, allowed: string): boolean {
-  const list = allowed
+const ids = (v: string | undefined) =>
+  (v ?? '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
-  return list.length === 0 || (productId !== null && list.includes(productId))
+
+export type Plan = 'followup_corretor' | 'followup_pro' | 'followup_upgrade'
+
+/**
+ * Plano da compra pelo id do produto na Cakto (CAKTO_PRODUCT_ESSENCIAL, CAKTO_PRODUCT_PRO,
+ * CAKTO_PRODUCT_UPGRADE). Produto que não é do Follow-up → null (ignorado).
+ */
+export function planFor(productId: string | null, env: { essencial?: string; pro?: string; upgrade?: string }): Plan | null {
+  if (!productId) return null
+  if (ids(env.pro).includes(productId)) return 'followup_pro'
+  if (ids(env.upgrade).includes(productId)) return 'followup_upgrade'
+  if (ids(env.essencial).includes(productId)) return 'followup_corretor'
+  return null
 }

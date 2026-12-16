@@ -2,10 +2,11 @@
 // Follow-up do Corretor. Compra aprovada → o comprador cria a conta com o mesmo e-mail em /criar-conta.
 // Reembolso ou chargeback → a conta daquele pedido fica suspensa.
 //
-// Segredos no Supabase: CAKTO_WEBHOOK_SECRET (o "secret" do webhook na Cakto) e CAKTO_PRODUCT_IDS
-// (ids dos produtos do Follow-up, separados por vírgula). Publicar com verify_jwt = false: quem chama é a Cakto.
+// Segredos no Supabase: CAKTO_WEBHOOK_SECRET (o "secret" do webhook na Cakto) e os ids dos produtos na Cakto:
+// CAKTO_PRODUCT_ESSENCIAL (R$ 97), CAKTO_PRODUCT_PRO (R$ 197) e CAKTO_PRODUCT_UPGRADE (R$ 100).
+// Publicar com verify_jwt = false: quem chama é a Cakto.
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { HANDLED_EVENTS, isOurProduct, parsePurchases, verify } from './core.ts'
+import { HANDLED_EVENTS, parsePurchases, planFor, verify } from './core.ts'
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
@@ -36,10 +37,15 @@ Deno.serve(async (req) => {
   if (!(HANDLED_EVENTS as readonly string[]).includes(event)) return json(200, { ok: true, ignored: event || 'unknown' })
 
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
-  const allowed = Deno.env.get('CAKTO_PRODUCT_IDS') ?? ''
+  const products = {
+    essencial: Deno.env.get('CAKTO_PRODUCT_ESSENCIAL'),
+    pro: Deno.env.get('CAKTO_PRODUCT_PRO'),
+    upgrade: Deno.env.get('CAKTO_PRODUCT_UPGRADE'),
+  }
   const results: { order: string; status: string }[] = []
   for (const p of parsePurchases(body)) {
-    if (!isOurProduct(p.productId, allowed)) {
+    const plan = planFor(p.productId, products)
+    if (!plan) {
       results.push({ order: p.orderId, status: 'other_product' })
       continue
     }
@@ -47,6 +53,7 @@ Deno.serve(async (req) => {
       p_order_id: p.orderId,
       p_event: p.event,
       p_email: p.email,
+      p_plan: plan,
       p_name: p.name,
       p_phone: p.phone,
       p_product_id: p.productId,

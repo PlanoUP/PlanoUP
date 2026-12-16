@@ -1,7 +1,7 @@
 import { applyOutcome } from '../lib/followup.ts'
-import { DEFAULT_SCRIPTS } from './defaultScripts.ts'
+import { DEFAULT_SCRIPTS, DEFAULT_SCRIPTS_PRO } from './defaultScripts.ts'
 import { EXAMPLE_PHOTOS, EXAMPLE_PROPERTIES, examplePhoto, exampleLeads } from './examples.ts'
-import type { Account, HistoryItem, Interest, Lead, LeadInput, Outcome, Photo, Profile, Property, PropertyInput, Repo, Script } from './types.ts'
+import type { Account, SiteSettings, HistoryItem, Interest, Lead, LeadInput, Outcome, Photo, Profile, Property, PropertyInput, Repo, Script } from './types.ts'
 
 const uid = () => crypto.randomUUID()
 const pause = () => new Promise((r) => setTimeout(r, 120))
@@ -18,7 +18,9 @@ export class DemoRepo implements Repo {
   private outcomes: { at: number; outcome: Outcome }[] = []
   private profile: Profile = { name: 'Você (demonstração)', whatsapp: null, creci: null, city: 'Natal/RN', photo: null }
 
-  constructor(now = new Date()) {
+  private readonly plan: 'essencial' | 'pro'
+  constructor(now = new Date(), plan: 'essencial' | 'pro' = 'pro') {
+    this.plan = plan
     this.props = EXAMPLE_PROPERTIES.map((p, i) => ({
       ...p,
       id: uid(),
@@ -53,11 +55,11 @@ export class DemoRepo implements Repo {
       ...Array.from({ length: 9 }, (_, i) => ({ at: now.getTime() - i * 864e5, outcome: 'replied' as Outcome })),
       ...Array.from({ length: 5 }, (_, i) => ({ at: now.getTime() - i * 864e5, outcome: 'no_answer' as Outcome })),
     ]
-    this.scripts = DEFAULT_SCRIPTS.map((s, i) => ({ ...s, id: uid(), position: i }))
+    this.scripts = [...DEFAULT_SCRIPTS, ...DEFAULT_SCRIPTS_PRO].map((s, i) => ({ ...s, id: uid(), position: i }))
   }
 
   account(): Account {
-    return { tenantId: 'demo', brokerId: 'demo', userId: 'demo', email: 'demonstracao@exemplo.com' }
+    return { tenantId: 'demo', brokerId: 'demo', userId: 'demo', email: 'demonstracao@exemplo.com', plan: this.plan }
   }
 
   async listLeads() {
@@ -168,7 +170,7 @@ export class DemoRepo implements Repo {
   }
   async restoreScripts() {
     const have = new Set(this.scripts.map((s) => s.title))
-    DEFAULT_SCRIPTS.forEach((s, i) => {
+    ;[...DEFAULT_SCRIPTS, ...DEFAULT_SCRIPTS_PRO].forEach((s, i) => {
       if (!have.has(s.title)) this.scripts.push({ ...s, id: uid(), position: i })
     })
   }
@@ -190,5 +192,15 @@ export class DemoRepo implements Repo {
   }
   async removeExamples() {
     /* na demonstração tudo já é exemplo */
+  }
+  private site: SiteSettings = { slug: 'exemplo', published: true, headline: 'Casas e apartamentos em Natal e Parnamirim', bio: null }
+  async getSite() {
+    return { ...this.site }
+  }
+  async saveSite(site: SiteSettings) {
+    this.site = { ...site }
+  }
+  async claimUpgrade() {
+    return { ok: true }
   }
 }

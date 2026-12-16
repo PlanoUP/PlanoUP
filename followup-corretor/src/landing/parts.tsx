@@ -1,29 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { PRODUCT, supportLink } from '../config.ts'
+import { checkoutHref, PRODUCT, type PlanId } from '../config.ts'
 
-const PASS = /^(utm_[a-z]+|src|sck|xcod|fbclid|gclid)$/i
-
-/** Link do checkout com as UTMs da visita. Sem checkout configurado, leva ao WhatsApp de vendas. */
-export function useBuyHref(): { href: string; external: boolean } {
-  return useMemo(() => {
-    if (!PRODUCT.checkoutUrl) return { href: supportLink('Olá! Quero comprar o Follow-up do Corretor por R$ 97.'), external: true }
-    try {
-      const url = new URL(PRODUCT.checkoutUrl)
-      new URLSearchParams(window.location.search).forEach((v, k) => {
-        if (PASS.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v)
-      })
-      return { href: url.toString(), external: false }
-    } catch {
-      return { href: PRODUCT.checkoutUrl, external: false }
-    }
-  }, [])
-}
-
-export function Buy({ label = `Quero o meu por R$ ${PRODUCT.price}`, className = '' }: { label?: string; className?: string }) {
-  const { href, external } = useBuyHref()
+/** Botão de compra do plano (link da Cakto com as UTMs da visita; sem link, WhatsApp de vendas). */
+export function Buy({ plan = 'essencial', label, className = '' }: { plan?: PlanId; label?: string; className?: string }) {
+  const { href, external } = useMemo(() => checkoutHref(plan, window.location.search), [plan])
+  const text = label ?? (plan === 'pro' ? `Quero o Pro por R$ ${PRODUCT.pricePro}` : `Quero o Essencial por R$ ${PRODUCT.price}`)
   return (
     <a className={`lp-buy ${className}`} href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-      {label}
+      {text}
     </a>
   )
 }

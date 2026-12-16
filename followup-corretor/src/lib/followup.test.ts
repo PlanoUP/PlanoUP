@@ -70,6 +70,7 @@ test('resultado em um toque recalcula etapa e próximo contato', () => {
 test('script troca variáveis', () => {
   assert.equal(fillScript('Oi [nome], sobre o [imóvel]! [corretor]', { name: 'Maria Souza', property: 'Casa no Centro', broker: 'João Lima' }), 'Oi Maria, sobre o Casa no Centro! João')
   assert.equal(fillScript('Oi [Nome]! Sobre o imóvel [imovel].', {}), 'Oi tudo bem! Sobre o imóvel que conversamos.')
+  assert.equal(fillScript('Veja: [site]', { site: 'https://x.app/c/ana' }), 'Veja: https://x.app/c/ana')
 })
 
 test('telefone e WhatsApp', () => {

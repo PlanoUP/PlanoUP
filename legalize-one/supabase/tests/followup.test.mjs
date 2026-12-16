@@ -16,6 +16,9 @@ const U = {
   agencyOwner: 'c3333333-3333-4333-8333-333333333333',
   buyer: 'd6666666-6666-4666-8666-666666666666',
   late: 'd7777777-7777-4777-8777-777777777777',
+  pro: 'a8888888-8888-4888-8888-888888888888',
+  essencial: 'a9999999-9999-4999-8999-999999999999',
+  early: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 }
 const CODE = 'CORRETOR-97-TESTE'
 
@@ -101,7 +104,9 @@ describe('Follow-up do Corretor', () => {
     const t = await one(`select status, plan_code, kind from public.tenants where id = $1`, [r.tenant_id])
     assert.deepEqual(t, { status: 'active', plan_code: 'followup_corretor', kind: 'solo' })
     const b = await one(`select name, public_profile, profile_slug, whatsapp, city from public.brokers where tenant_id = $1`, [r.tenant_id])
-    assert.deepEqual(b, { name: 'Ana Corretora', public_profile: false, profile_slug: null, whatsapp: '84999990000', city: 'Natal' })
+    // Essencial: endereço do site já reservado (para um upgrade futuro), mas fora do ar.
+    assert.match(b.profile_slug, /^ana-corretora/)
+    assert.deepEqual({ ...b, profile_slug: undefined }, { name: 'Ana Corretora', public_profile: false, profile_slug: undefined, whatsapp: '84999990000', city: 'Natal' })
     const s = await one(`select status, current_period_end from public.subscriptions where tenant_id = $1`, [r.tenant_id])
     assert.equal(s.status, 'active')
     assert.equal(s.current_period_end, null)
@@ -193,14 +198,14 @@ describe('Follow-up do Corretor', () => {
   })
 
   describe('compra na Cakto libera o acesso', () => {
-    const record = (order, event, email = 'buyer@example.com') =>
+    const record = (order, event, email = 'buyer@example.com', plan = 'followup_corretor') =>
       as('service', () =>
-        one(`select public.followup_record_purchase($1, $2, $3, 'Comprador', '5584999990000', 'prod-1', 97, 'pix', 'ABC') as s`, [order, event, email]).then((r) => r.s),
+        one(`select public.followup_record_purchase($1, $2, $3, $4, 'Comprador', '5584999990000', 'prod-1', 97, 'pix', 'ABC') as s`, [order, event, email, plan]).then((r) => r.s),
       )
 
     test('só o servidor registra compras', async () => {
-      await rejects(as('ana', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com')`)), /permission denied/)
-      await rejects(as('anon', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com')`)), /permission denied/)
+      await rejects(as('ana', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com', 'followup_pro')`)), /permission denied/)
+      await rejects(as('anon', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com', 'followup_pro')`)), /permission denied/)
       assert.equal(await record('ped-0', 'pix_gerado'), 'ignored')
     })
 
@@ -233,6 +238,81 @@ describe('Follow-up do Corretor', () => {
       await record('ped-2', 'purchase_approved', 'late@example.com')
       await record('ped-2', 'chargeback', 'late@example.com')
       assert.deepEqual(await redeem('late', ''), { ok: false, error: 'no_purchase' })
+    })
+  })
+
+  describe('plano Pro, upgrade e site', () => {
+    const record = (order, event, email, plan) =>
+      as('service', () => one(`select public.followup_record_purchase($1, $2, $3, $4) as s`, [order, event, email, plan]).then((r) => r.s))
+    const tenantOf = async (who) =>
+      one(`select t.id, t.plan_code from public.tenants t join public.tenant_members m on m.tenant_id = t.id where m.user_id = $1`, [U[who]])
+
+    test('compra do Pro cria conta Pro com site no ar; contato do site cai no funil ligado ao imóvel', async () => {
+      await record('pro-1', 'purchase_approved', 'pro@example.com', 'followup_pro')
+      const r = await redeem('pro', '', 'Carla Mendes')
+      assert.equal(r.ok, true)
+      assert.equal(r.plan, 'followup_pro')
+      const b = await one(`select id, profile_slug, public_profile from public.brokers where tenant_id = $1`, [r.tenant_id])
+      assert.equal(b.public_profile, true)
+      assert.match(b.profile_slug, /^carla-mendes/)
+      const prop = await as('pro', () =>
+        one(`insert into public.properties (tenant_id, broker_id, slug, title, type, purpose, status, price) values ($1, $2, 'casa-pro', 'Casa Pro', 'casa', 'venda', 'published', 300000) returning id`, [r.tenant_id, b.id]),
+      )
+      const profile = await as('anon', () => one(`select public.get_broker_profile($1) as p`, [b.profile_slug]))
+      assert.equal(profile.p.name, 'Carla Mendes')
+      const props = await as('anon', () => q(`select id from public.get_broker_properties($1)`, [b.profile_slug]))
+      assert.deepEqual(props.map((x) => x.id), [prop.id])
+      const lead = await as('anon', () =>
+        one(`select public.submit_broker_lead($1, 'info_request', $2, 'Visitante', '84988887777', null, 'Quero visitar') as id`, [b.profile_slug, prop.id]),
+      )
+      const l = await one(`select status, tenant_id from public.leads where id = $1`, [lead.id])
+      assert.deepEqual(l, { status: 'new', tenant_id: r.tenant_id })
+      const link = await one(`select count(*)::int n from public.lead_property_interests where lead_id = $1 and property_id = $2`, [lead.id, prop.id])
+      assert.equal(link.n, 1)
+    })
+
+    test('Essencial não publica site; upgrade pago no mesmo e-mail vira Pro na hora, sem perder dados', async () => {
+      await record('ess-1', 'purchase_approved', 'essencial@example.com', 'followup_corretor')
+      const r = await redeem('essencial', '', 'Bruno Lima')
+      assert.equal(r.plan, 'followup_corretor')
+      const b = await one(`select id, profile_slug, public_profile from public.brokers where tenant_id = $1`, [r.tenant_id])
+      assert.equal(b.public_profile, false)
+      await rejects(as('essencial', () => q(`update public.brokers set public_profile = true where id = $1`, [b.id])), /public_site/)
+      const p = await as('essencial', () =>
+        one(`insert into public.properties (tenant_id, broker_id, slug, title, type, purpose, status) values ($1, $2, 'casa-ess', 'Casa Ess', 'casa', 'venda', 'draft') returning id`, [r.tenant_id, b.id]),
+      )
+      assert.equal(await as('anon', () => one(`select public.get_broker_profile($1) as p`, [b.profile_slug])).then((x) => x.p), null)
+
+      await record('up-1', 'purchase_approved', 'essencial@example.com', 'followup_upgrade')
+      assert.equal((await tenantOf('essencial')).plan_code, 'followup_pro')
+      assert.equal((await one(`select status from public.properties where id = $1`, [p.id])).status, 'published')
+      assert.equal((await one(`select public_profile from public.brokers where id = $1`, [b.id])).public_profile, true)
+
+      // Reembolso do upgrade: volta ao Essencial, site sai do ar, imóvel continua lá.
+      await record('up-1', 'refund', 'essencial@example.com', 'followup_upgrade')
+      assert.equal((await tenantOf('essencial')).plan_code, 'followup_corretor')
+      assert.equal((await one(`select status from public.properties where id = $1`, [p.id])).status, 'draft')
+      assert.equal((await one(`select public_profile from public.brokers where id = $1`, [b.id])).public_profile, false)
+      assert.equal((await one(`select t.status from public.tenants t where t.id = $1`, [r.tenant_id])).status, 'active')
+    })
+
+    test('upgrade pago antes da conta existir: botão "Já paguei o upgrade" libera', async () => {
+      await record('up-2', 'purchase_approved', 'early@example.com', 'followup_upgrade')
+      assert.deepEqual(await redeem('early', ''), { ok: false, error: 'no_purchase' })
+      await record('ess-2', 'purchase_approved', 'early@example.com', 'followup_corretor')
+      assert.equal((await redeem('early', '', 'Edu')).plan, 'followup_corretor')
+      const r = await as('early', () => one(`select public.followup_claim_upgrade() as r`))
+      assert.deepEqual(r.r, { ok: true, plan: 'followup_pro' })
+      assert.equal((await tenantOf('early')).plan_code, 'followup_pro')
+      // Sem compra de upgrade, não sobe.
+      const ana = await as('ana', () => one(`select public.followup_claim_upgrade() as r`))
+      assert.deepEqual(ana.r, { ok: false, error: 'no_purchase' })
+    })
+
+    test('código manual pode ser do Pro; só o admin cria', async () => {
+      await rejects(as('ana', () => q(`select public.platform_set_followup_code('PRO-CODIGO-1', 'x', true, 'followup_pro')`)), /not_allowed|permission/)
+      await as('platform', () => q(`select public.platform_set_followup_code('PRO-CODIGO-1', 'pro', true, 'followup_pro')`))
+      assert.equal((await one(`select plan_code from private.followup_access_codes where label = 'pro'`)).plan_code, 'followup_pro')
     })
   })
 })

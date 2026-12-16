@@ -16,7 +16,9 @@ import type {
   Repo,
   Script,
   ScriptStage,
+  SiteSettings,
 } from './types.ts'
+import { DEFAULT_SCRIPTS_PRO } from './defaultScripts.ts'
 
 const EXAMPLE_TAG = 'exemplo'
 const EXAMPLE_CODE = 'EXEMPLO'
@@ -90,7 +92,8 @@ function slugify(text: string): string {
   return `${base || 'imovel'}-${crypto.randomUUID().slice(0, 6)}`
 }
 
-function propertyPayload(i: PropertyInput): Row {
+/** No Pro, disponível e reservado aparecem no site (published); no Essencial ficam só no app (draft). */
+function propertyPayload(i: PropertyInput, pro: boolean): Row {
   return {
     title: i.title.trim(),
     type: i.type,
@@ -103,7 +106,7 @@ function propertyPayload(i: PropertyInput): Row {
     parking: i.parking,
     built_area: i.area,
     description: i.notes?.trim() || null,
-    status: i.state === 'vendido' ? 'sold' : 'draft',
+    status: i.state === 'vendido' ? 'sold' : pro ? 'published' : 'draft',
     reserved: i.state === 'reservado',
     hide_exact_address: true,
   }
@@ -190,7 +193,7 @@ export class SupabaseRepo implements Repo {
     const { data, error } = await this.db
       .from('properties')
       .insert({
-        ...propertyPayload(input),
+        ...propertyPayload(input, this.acc.plan === 'pro'),
         slug: slugify(input.title),
         code: example ? EXAMPLE_CODE : null,
         cover_image_url: example && cover ? cover : null,
@@ -204,7 +207,7 @@ export class SupabaseRepo implements Repo {
     return toProperty(data as Row)
   }
   async updateProperty(id: string, input: PropertyInput): Promise<void> {
-    const { error } = await this.db.from('properties').update(propertyPayload(input)).eq('tenant_id', this.acc.tenantId).eq('id', id)
+    const { error } = await this.db.from('properties').update(propertyPayload(input, this.acc.plan === 'pro')).eq('tenant_id', this.acc.tenantId).eq('id', id)
     if (error) fail(error)
   }
   async deleteProperty(id: string): Promise<void> {
@@ -316,8 +319,22 @@ export class SupabaseRepo implements Repo {
     } catch {
       /* navegador sem armazenamento */
     }
-    if (!rows.length && !seeded) {
+    // Pro recebe o pacote de captação e reativação uma vez (também depois do upgrade).
+    const proKey = `fc-pro-scripts:${this.acc.tenantId}`
+    let proSeeded = true
+    try {
+      proSeeded = localStorage.getItem(proKey) === '1'
+    } catch {
+      /* sem armazenamento */
+    }
+    const needsPro = this.acc.plan === 'pro' && !proSeeded && !rows.some((r) => DEFAULT_SCRIPTS_PRO.some((p) => p.title === r.title))
+    if ((!rows.length && !seeded) || needsPro) {
       await this.restoreScripts()
+      try {
+        if (this.acc.plan === 'pro') localStorage.setItem(proKey, '1')
+      } catch {
+        /* sem armazenamento */
+      }
       rows = await read()
     }
     return rows
@@ -338,7 +355,8 @@ export class SupabaseRepo implements Repo {
     const { data, error } = await this.db.from('followup_scripts').select('title').eq('tenant_id', this.acc.tenantId)
     if (error) fail(error)
     const have = new Set((data ?? []).map((r) => r.title as string))
-    const missing = DEFAULT_SCRIPTS.map((s, i) => ({ ...s, position: i, tenant_id: this.acc.tenantId })).filter((s) => !have.has(s.title))
+    const all = this.acc.plan === 'pro' ? [...DEFAULT_SCRIPTS, ...DEFAULT_SCRIPTS_PRO] : DEFAULT_SCRIPTS
+    const missing = all.map((s, i) => ({ ...s, position: i, tenant_id: this.acc.tenantId })).filter((s) => !have.has(s.title))
     if (missing.length) {
       const ins = await this.db.from('followup_scripts').insert(missing)
       if (ins.error) fail(ins.error)
@@ -386,6 +404,39 @@ export class SupabaseRepo implements Repo {
     return storageUrl(path, 'tenant-assets')
   }
 
+  async getSite(): Promise<SiteSettings> {
+    const { data, error } = await this.db.from('brokers').select('profile_slug, public_profile, headline, bio').eq('id', this.acc.brokerId).single()
+    if (error) fail(error)
+    return { slug: data.profile_slug, published: Boolean(data.public_profile), headline: data.headline, bio: data.bio }
+  }
+  async saveSite(site: SiteSettings): Promise<void> {
+    const slug = site.slug?.trim().toLowerCase() || null
+    if (slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new AppError('O endereço só pode ter letras sem acento, números e hífen.')
+    const { error } = await this.db
+      .from('brokers')
+      .update({ profile_slug: slug, public_profile: site.published && Boolean(slug), headline: site.headline?.trim() || null, bio: site.bio?.trim() || null })
+      .eq('id', this.acc.brokerId)
+    if (error) {
+      if (/duplicate|unique/i.test(error.message)) throw new AppError('Esse endereço já está em uso. Escolha outro.')
+      if (/check constraint|reserved/i.test(error.message)) throw new AppError('Esse endereço não pode ser usado. Use de 3 a 48 letras, números ou hífen.')
+      if (/public_site/.test(error.message)) throw new AppError('O site faz parte do plano Pro.')
+      fail(error)
+    }
+  }
+  async claimUpgrade(): Promise<{ ok: boolean; message?: string }> {
+    const { data, error } = await this.db.rpc('followup_claim_upgrade')
+    if (error) fail(error)
+    const r = data as { ok: boolean; error?: string }
+    if (r.ok) return { ok: true }
+    return {
+      ok: false,
+      message:
+        r.error === 'no_purchase'
+          ? 'Ainda não encontramos o pagamento do upgrade neste e-mail. No Pix leva alguns segundos; se pagou com outro e-mail, fale com o suporte.'
+          : 'Não foi possível fazer o upgrade agora. Fale com o suporte.',
+    }
+  }
+
   async removeExamples(): Promise<void> {
     const leads = await this.db.from('leads').delete().eq('tenant_id', this.acc.tenantId).contains('tags', [EXAMPLE_TAG])
     if (leads.error) fail(leads.error)
@@ -410,7 +461,13 @@ export async function loadAccount(): Promise<{ account: Account | null; plan: st
   if (!broker) return { account: null, plan: tenant?.plan_code ?? null }
   if (tenant?.status === 'suspended') return { account: null, plan: tenant.plan_code, suspended: true }
   return {
-    account: { tenantId: member.tenant_id as string, brokerId: broker.id as string, userId: user.id, email: user.email ?? '' },
+    account: {
+      tenantId: member.tenant_id as string,
+      brokerId: broker.id as string,
+      userId: user.id,
+      email: user.email ?? '',
+      plan: tenant?.plan_code === 'followup_corretor' ? 'essencial' : 'pro',
+    },
     plan: tenant?.plan_code ?? null,
   }
 }

@@ -606,28 +606,28 @@
   font-weight: 700;
 }
 @media (max-width: 759px) {
-  .lp-table thead {
+  .lp-table:not(.lp-table-keep) thead {
     display: none;
   }
-  .lp-table,
-  .lp-table tbody,
-  .lp-table tr {
+  .lp-table:not(.lp-table-keep),
+  .lp-table:not(.lp-table-keep) tbody,
+  .lp-table:not(.lp-table-keep) tr {
     display: block;
   }
-  .lp-table tr {
+  .lp-table:not(.lp-table-keep) tr {
     padding: 16px 14px 12px;
     border-bottom: 1px solid var(--linha);
   }
-  .lp-table tbody tr:last-child {
+  .lp-table:not(.lp-table-keep) tbody tr:last-child {
     border-bottom: 0;
   }
-  .lp-table tbody th {
+  .lp-table:not(.lp-table-keep) tbody th {
     display: block;
     padding: 0 0 10px;
     border: 0;
     font-size: 16.5px;
   }
-  .lp-table td {
+  .lp-table:not(.lp-table-keep) td {
     display: grid;
     grid-template-columns: 104px 1fr;
     align-items: center;
@@ -636,13 +636,13 @@
     border: 0;
     border-radius: 10px;
   }
-  .lp-table td::before {
+  .lp-table:not(.lp-table-keep) td::before {
     content: attr(data-label);
     font-size: 14px;
     font-weight: 600;
     color: var(--tinta-3);
   }
-  .lp-table td.cmp-us::before {
+  .lp-table:not(.lp-table-keep) td.cmp-us::before {
     color: var(--mata-escura);
   }
 }
@@ -673,9 +673,94 @@
 .lp-offer {
   scroll-margin-top: 72px;
 }
-.lp-offer .lp-wrap {
+/* Planos lado a lado (empilham no celular) */
+.lp-plans {
+  display: grid;
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 8px;
+}
+@media (min-width: 860px) {
+  .lp-plans {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 960px;
+  }
+}
+.lp-plan {
+  position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 30px 24px 26px;
+  background: var(--folha);
+  border: 1.5px solid var(--linha-forte);
+  border-radius: 28px;
+}
+.lp-plan h3 {
+  font-size: 26px;
+}
+.lp-plan-for {
+  color: var(--tinta-2);
+  min-height: 3em;
+}
+.lp-plan .lp-amount {
+  font-size: 84px;
+  margin-top: 6px;
+}
+.lp-plan .lp-price-list {
+  flex: 1;
+  margin: 16px 0 22px;
+}
+.lp-plan-pro {
+  border: 2px solid var(--mata);
+  box-shadow: 0 24px 60px rgb(31 92 74 / 16%);
+}
+.lp-plan-flag {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--ambar);
+  color: var(--tinta);
+  font-weight: 750;
+  font-size: 14px;
+}
+.lp-all {
+  font-weight: 700;
+}
+.lp-buy-outline {
+  background: var(--folha);
+  color: var(--mata);
+  border: 2px solid var(--mata);
+  box-shadow: none;
+}
+.lp-buy-outline:hover {
+  background: var(--mata-clara);
+}
+.lp-plan-link {
+  align-self: center;
+  margin-top: 12px;
+  color: var(--mata);
+  font-weight: 700;
+}
+.lp-plan-table {
+  max-width: 960px;
+}
+.lp-guarantee-wide {
+  max-width: 960px;
+  margin-top: 28px;
+  padding: 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--mata-clara);
+}
+.lp-upgrade-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--tinta);
+  font-weight: 600;
 }
 .lp-price-card {
   width: 100%;
@@ -952,5 +1037,29 @@
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Tabela de planos: 3 colunas cabem no celular */
+@media (max-width: 759px) {
+  .lp-table-keep th,
+  .lp-table-keep td {
+    padding: 12px 10px;
+    font-size: 14.5px;
+  }
+  .lp-table-keep thead th {
+    font-size: 15px;
+  }
+  .lp-table-keep td {
+    text-align: center;
+    width: 72px;
+  }
+  .lp-table-keep .cmp-yes,
+  .lp-table-keep .cmp-no {
+    width: 26px;
+    height: 26px;
+  }
+  .lp-table-keep .cmp-text {
+    font-size: 13px;
   }
 }

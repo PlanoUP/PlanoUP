@@ -152,12 +152,13 @@ export function suggestedScriptStage(lead: Pick<Lead, 'stage' | 'lastContactAt'>
 }
 
 /** Troca [nome], [imóvel] e [corretor] pelo texto real. [nome] usa só o primeiro nome. */
-export function fillScript(body: string, vars: { name?: string | null; property?: string | null; broker?: string | null }): string {
+export function fillScript(body: string, vars: { name?: string | null; property?: string | null; broker?: string | null; site?: string | null }): string {
   const first = (vars.name ?? '').trim().split(/\s+/)[0] ?? ''
   return body
     .replace(/\[nome\]/gi, first || 'tudo bem')
     .replace(/\[im[oó]vel\]/gi, vars.property?.trim() || 'que conversamos')
     .replace(/\[corretor\]/gi, vars.broker?.trim().split(/\s+/)[0] || '')
+    .replace(/\[site\]/gi, vars.site?.trim() || '')
     .replace(/[ \t]+\n/g, '\n')
     .trim()
 }

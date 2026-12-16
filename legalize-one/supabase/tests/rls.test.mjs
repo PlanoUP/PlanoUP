@@ -511,6 +511,7 @@ describe('salvaguardas do schema', () => {
       { proname: 'create_account', anon: false },
       { proname: 'create_followup_account', anon: false },
       { proname: 'create_solo_account', anon: false },
+      { proname: 'followup_claim_upgrade', anon: false },
       { proname: 'followup_register_outcome', anon: false },
       { proname: 'get_broker_media', anon: true },
       { proname: 'get_broker_profile', anon: true },

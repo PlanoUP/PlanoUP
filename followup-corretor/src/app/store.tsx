@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Interest, Lead, Profile, Property, Repo, Script } from '../data/types.ts'
+import type { Interest, Lead, Profile, Property, Repo, Script, SiteSettings } from '../data/types.ts'
 
 interface Toast {
   id: number
@@ -15,8 +15,12 @@ interface Store {
   interests: Interest[]
   scripts: Script[] | null
   profile: Profile | null
+  site: SiteSettings | null
+  /** Endereço público do site do corretor (Pro), ou null. */
+  siteUrl: string | null
+  pro: boolean
   error: string | null
-  reload: (what?: ('leads' | 'properties' | 'interests' | 'scripts' | 'profile')[]) => Promise<void>
+  reload: (what?: ('leads' | 'properties' | 'interests' | 'scripts' | 'profile' | 'site')[]) => Promise<void>
   toast: (text: string, tone?: 'ok' | 'error') => void
   toasts: Toast[]
   /** Roda uma ação, mostra o erro em aviso e devolve se deu certo. */
@@ -31,6 +35,7 @@ export function StoreProvider({ repo, base, children }: { repo: Repo; base: stri
   const [interests, setInterests] = useState<Interest[]>([])
   const [scripts, setScripts] = useState<Script[] | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
+  const [site, setSite] = useState<SiteSettings | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [toasts, setToasts] = useState<Toast[]>([])
   const seq = useRef(0)
@@ -42,7 +47,7 @@ export function StoreProvider({ repo, base, children }: { repo: Repo; base: stri
   }, [])
 
   const reload = useCallback(
-    async (what: ('leads' | 'properties' | 'interests' | 'scripts' | 'profile')[] = ['leads', 'properties', 'interests', 'scripts', 'profile']) => {
+    async (what: ('leads' | 'properties' | 'interests' | 'scripts' | 'profile' | 'site')[] = ['leads', 'properties', 'interests', 'scripts', 'profile', 'site']) => {
       try {
         await Promise.all([
           what.includes('leads') && repo.listLeads().then(setLeads),
@@ -50,6 +55,7 @@ export function StoreProvider({ repo, base, children }: { repo: Repo; base: stri
           what.includes('interests') && repo.listInterests().then(setInterests),
           what.includes('scripts') && repo.listScripts().then(setScripts),
           what.includes('profile') && repo.getProfile().then(setProfile),
+          what.includes('site') && repo.getSite().then(setSite),
         ])
         setError(null)
       } catch (e) {
@@ -77,9 +83,11 @@ export function StoreProvider({ repo, base, children }: { repo: Repo; base: stri
     [toast],
   )
 
+  const pro = repo.account().plan === 'pro'
+  const siteUrl = pro && site?.slug && site.published ? (repo.demo ? `${window.location.origin}/site-exemplo` : `${window.location.origin}/c/${site.slug}`) : null
   const value = useMemo(
-    () => ({ repo, base, leads, properties, interests, scripts, profile, error, reload, toast, toasts, run }),
-    [repo, base, leads, properties, interests, scripts, profile, error, reload, toast, toasts, run],
+    () => ({ repo, base, leads, properties, interests, scripts, profile, site, siteUrl, pro, error, reload, toast, toasts, run }),
+    [repo, base, leads, properties, interests, scripts, profile, site, siteUrl, pro, error, reload, toast, toasts, run],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

@@ -4,6 +4,8 @@ import { useStore } from '../app/store.tsx'
 import { Field, Loading, Sheet } from '../components/ui.tsx'
 import type { Script, ScriptStage } from '../data/types.ts'
 import { SCRIPT_STAGES } from '../lib/followup.ts'
+import { DEFAULT_SCRIPTS_PRO } from '../data/defaultScripts.ts'
+import { Upgrade } from './Site.tsx'
 
 /** Mostra [nome] e [imóvel] destacados. */
 function Body({ text }: { text: string }) {
@@ -16,7 +18,7 @@ function Body({ text }: { text: string }) {
 }
 
 export function Scripts() {
-  const { scripts, repo, run, reload, toast } = useStore()
+  const { scripts, repo, run, reload, toast, pro } = useStore()
   const [stage, setStage] = useState<ScriptStage>('first_contact')
   const [editing, setEditing] = useState<(Omit<Script, 'id'> & { id?: string }) | null>(null)
   if (!scripts) return <Loading />
@@ -51,7 +53,7 @@ export function Scripts() {
         </button>
       </header>
       <p className="lead-text">
-        Mensagens prontas por etapa. Use <mark>[nome]</mark>, <mark>[imóvel]</mark> e <mark>[corretor]</mark>: na hora de enviar, entram o primeiro nome do cliente, o imóvel de interesse e o seu nome. Escreva "o imóvel [imóvel]" para a frase ficar certa com ou sem imóvel ligado.
+        Mensagens prontas por etapa. Use <mark>[nome]</mark>, <mark>[imóvel]</mark>, <mark>[corretor]</mark>{pro ? <> e <mark>[site]</mark></> : null}: na hora de enviar, entram o primeiro nome do cliente, o imóvel de interesse e o seu nome. Escreva "o imóvel [imóvel]" para a frase ficar certa com ou sem imóvel ligado.
       </p>
       <div className="chip-row" role="tablist" aria-label="Etapas">
         {SCRIPT_STAGES.map((g) => (
@@ -82,6 +84,20 @@ export function Scripts() {
             </li>
           ))}
         </ul>
+      )}
+      {!pro && (
+        <section className="card pro-pack" aria-labelledby="pack-t">
+          <h2 id="pack-t">
+            Pacote Pro: {DEFAULT_SCRIPTS_PRO.length} scripts de captação e reativação <span className="plan-badge is-pro">Pro</span>
+          </h2>
+          <ul>
+            {DEFAULT_SCRIPTS_PRO.slice(0, 6).map((s) => (
+              <li key={s.title}>{s.title}</li>
+            ))}
+            <li>e mais {DEFAULT_SCRIPTS_PRO.length - 6}…</li>
+          </ul>
+          <Upgrade compact />
+        </section>
       )}
       <button type="button" className="btn btn-quiet restore" onClick={restore}>
         <RotateCcw size={16} aria-hidden="true" /> Restaurar scripts padrão

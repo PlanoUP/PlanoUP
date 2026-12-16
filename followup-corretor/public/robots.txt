@@ -1,5 +1,7 @@
 User-agent: *
+Allow: /c/
 Disallow: /app
 Disallow: /demo
 Disallow: /criar-conta
 Disallow: /entrar
+Disallow: /site-exemplo

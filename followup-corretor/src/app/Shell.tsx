@@ -1,4 +1,4 @@
-import { CalendarCheck, ChartColumn, Columns3, House, Menu, MessageSquareText } from 'lucide-react'
+import { CalendarCheck, ChartColumn, Columns3, Globe, House, Menu, MessageSquareText } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { Brand } from '../components/Brand.tsx'
 import { useStore } from './store.tsx'
@@ -10,11 +10,12 @@ const NAV = [
   { to: 'imoveis', label: 'Imóveis', icon: House },
   { to: 'scripts', label: 'Scripts', icon: MessageSquareText },
   { to: 'painel', label: 'Painel', icon: ChartColumn, desktopOnly: true },
+  { to: 'site', label: 'Meu site', icon: Globe, desktopOnly: true },
   { to: 'mais', label: 'Mais', icon: Menu },
 ]
 
 export function Shell() {
-  const { base, repo, toasts, error, reload } = useStore()
+  const { base, repo, toasts, error, reload, pro } = useStore()
   const { pathname } = useLocation()
   const link = (to: string) => (to ? `${base}/${to}` : base)
   return (
@@ -27,6 +28,7 @@ export function Shell() {
       )}
       <aside className="side" aria-label="Menu">
         <Brand />
+        <span className={`plan-badge${pro ? ' is-pro' : ''}`}>{pro ? 'Plano Pro' : 'Plano Essencial'}</span>
         <nav>
           {NAV.map((n) => (
             <NavLink key={n.to} to={link(n.to)} end={n.end} className="side-link">

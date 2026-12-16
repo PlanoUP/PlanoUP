@@ -11,9 +11,12 @@ import { LeadPage } from './pages/LeadPage.tsx'
 import { More } from './pages/More.tsx'
 import { Properties, PropertyPage } from './pages/Properties.tsx'
 import { Scripts } from './pages/Scripts.tsx'
+import { Site } from './pages/Site.tsx'
 import { Today } from './pages/Today.tsx'
 
 const Landing = lazy(() => import('./landing/Landing.tsx'))
+const PublicSite = lazy(() => import('./site/BrokerSite.tsx').then((m) => ({ default: m.PublicSite })))
+const ExampleSite = lazy(() => import('./site/BrokerSite.tsx').then((m) => ({ default: m.ExampleSite })))
 const Terms = lazy(() => import('./landing/Legal.tsx').then((m) => ({ default: m.Terms })))
 const Privacy = lazy(() => import('./landing/Legal.tsx').then((m) => ({ default: m.Privacy })))
 
@@ -27,11 +30,13 @@ const appRoutes = [
   { path: 'imoveis/:id', element: <PropertyPage /> },
   { path: 'scripts', element: <Scripts /> },
   { path: 'painel', element: <Dashboard /> },
+  { path: 'site', element: <Site /> },
   { path: 'mais', element: <More /> },
 ]
 
 function Demo() {
-  const repo = useMemo(() => new DemoRepo(), [])
+  // /demo?plano=essencial mostra a conta Essencial (com as telas de upgrade); padrão: Pro.
+  const repo = useMemo(() => new DemoRepo(new Date(), new URLSearchParams(window.location.search).get('plano') === 'essencial' ? 'essencial' : 'pro'), [])
   return (
     <StoreProvider repo={repo} base="/demo">
       <Shell />
@@ -61,6 +66,8 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: '/', element: <Landing /> },
+      { path: '/c/:slug', element: <PublicSite /> },
+      { path: '/site-exemplo', element: <ExampleSite /> },
       { path: '/termos', element: <Terms /> },
       { path: '/privacidade', element: <Privacy /> },
       { path: '/entrar', element: <Login /> },

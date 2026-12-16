@@ -54,7 +54,7 @@ function TenantSwitcher() {
   )
 }
 
-const FOLLOWUP_PLAN = 'followup_corretor'
+const FOLLOWUP_PLAN = 'followup_' // followup_corretor (Essencial) e followup_pro
 const FOLLOWUP_URL = (import.meta.env.VITE_FOLLOWUP_URL as string | undefined) || 'https://followup-corretor.vercel.app'
 
 function FollowupAccount({ onSignOut }: { onSignOut: () => void }) {
@@ -109,7 +109,7 @@ function Shell() {
   )
 
   // Conta do Follow-up do Corretor (produto separado): o painel do Impulsigo não faz parte do plano.
-  if (features.planCode === FOLLOWUP_PLAN && !auth.isPlatformAdmin) return <FollowupAccount onSignOut={() => void auth.signOut()} />
+  if (features.planCode?.startsWith(FOLLOWUP_PLAN) && !auth.isPlatformAdmin) return <FollowupAccount onSignOut={() => void auth.signOut()} />
 
   return (
     <div className={cn('min-h-dvh bg-sand pb-20 lg:pb-0', platformView && 'theme-platform')}>

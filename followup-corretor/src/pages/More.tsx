@@ -1,4 +1,5 @@
-import { ChartColumn, Download, FlaskConical, Globe, LogOut, Smartphone, Sparkles, UserRound } from 'lucide-react'
+import { ChartColumn, Download, FlaskConical, Globe, LifeBuoy, LogOut, Smartphone, Sparkles, UserRound } from 'lucide-react'
+import { supportLink } from '../config.ts'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useStore } from '../app/store.tsx'
@@ -9,7 +10,7 @@ import { formatPhone, isoToDateInput, normalizePhone, STAGE_LABEL, TEMPERATURES,
 import { supabase } from '../lib/supabase.ts'
 
 export function More() {
-  const { base } = useStore()
+  const { base, pro } = useStore()
   return (
     <div className="page page-narrow">
       <header className="page-head">
@@ -22,6 +23,20 @@ export function More() {
           <small>Contatos por etapa, taxa de resposta e imóveis ativos.</small>
         </span>
       </Link>
+      <Link to={`${base}/site`} className="card more-link more-link-site">
+        <Globe size={22} aria-hidden="true" />
+        <span>
+          Meu site {!pro && <span className="plan-badge is-pro">Pro</span>}
+          <small>{pro ? 'Seu site de corretor com os imóveis, e os contatos que chegam por ele.' : 'Site de corretor com seus imóveis e captação de contatos. Disponível no Pro.'}</small>
+        </span>
+      </Link>
+      <a href={supportLink('Olá! Preciso de ajuda com o Follow-up do Corretor.', pro)} target="_blank" rel="noreferrer" className="card more-link more-link-site">
+        <LifeBuoy size={22} aria-hidden="true" />
+        <span>
+          Suporte no WhatsApp {pro && <span className="plan-badge is-pro">prioridade</span>}
+          <small>{pro ? 'Clientes Pro são atendidos primeiro.' : 'Tire dúvidas e peça ajuda.'}</small>
+        </span>
+      </a>
       <ProfileCard />
       <ExportCard />
       <ExamplesCard />
@@ -283,13 +298,6 @@ function SoonCard() {
       </h2>
       <ul className="soon-list">
         <li aria-disabled="true">
-          <Globe size={20} aria-hidden="true" />
-          <span>
-            Seu site de corretor
-            <small>Página com seus imóveis, ligada aos seus contatos. Ainda não disponível.</small>
-          </span>
-        </li>
-        <li aria-disabled="true">
           <Sparkles size={20} aria-hidden="true" />
           <span>
             ImpulsiGo completo
@@ -311,8 +319,8 @@ function AccountCard() {
           Gostou?
         </h2>
         <p className="muted">Na sua conta, tudo fica salvo e só você vê. Pagamento único, sem mensalidade.</p>
-        <a className="btn" href="/#comprar">
-          Quero o meu por R$ 97
+        <a className="btn" href="/#planos">
+          Ver os planos
         </a>
       </section>
     )

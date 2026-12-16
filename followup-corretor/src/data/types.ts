@@ -112,11 +112,22 @@ export interface Profile {
   photo: string | null
 }
 
+export type Plan = 'essencial' | 'pro'
+
 export interface Account {
   tenantId: string
   brokerId: string
   userId: string
   email: string
+  plan: Plan
+}
+
+/** Site do corretor (plano Pro). */
+export interface SiteSettings {
+  slug: string | null
+  published: boolean
+  headline: string | null
+  bio: string | null
 }
 
 /** Tudo que o app usa vem desta interface: banco real (Supabase) ou demonstração em memória. */
@@ -155,4 +166,9 @@ export interface Repo {
   uploadProfilePhoto(file: File): Promise<string>
 
   removeExamples(): Promise<void>
+
+  getSite(): Promise<SiteSettings>
+  saveSite(site: SiteSettings): Promise<void>
+  /** "Já paguei o upgrade": sobe a conta para o Pro se a compra do upgrade já chegou. */
+  claimUpgrade(): Promise<{ ok: boolean; message?: string }>
 }

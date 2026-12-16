@@ -53,7 +53,18 @@ export function Terms() {
       <h2>1. O que você está comprando</h2>
       <p>
         O Follow-up do Corretor é um aplicativo na internet (acessado pelo navegador do celular ou do computador) para organizar contatos, imóveis e retornos de clientes. É vendido por <Seller />. A compra dá
-        direito a uma conta de uso individual, sem mensalidade.
+        direito a uma conta de uso individual, sem mensalidade, em um destes planos:
+      </p>
+      <ul>
+        <li>Essencial (R$ {PRODUCT.price}): tela Hoje, funil, imóveis, scripts, painel, exportação em planilha e perfil.</li>
+        <li>
+          Pro (R$ {PRODUCT.pricePro}): tudo do Essencial, mais um site público do corretor em um endereço do Follow-up (ex.: /c/seu-nome) com os imóveis cadastrados no app, formulário de
+          contato que envia os pedidos para o funil, scripts extras de captação e reativação e prioridade no atendimento pelo WhatsApp.
+        </li>
+      </ul>
+      <p>
+        Quem comprou o Essencial pode passar para o Pro pagando a diferença (R$ {PRODUCT.priceUpgrade}), sem perder dados. Se o upgrade for reembolsado, a conta volta ao Essencial e o site sai do ar; os
+        dados continuam na conta.
       </p>
       <h2>2. Pagamento e acesso</h2>
       <p>
@@ -88,7 +99,10 @@ export function Terms() {
         Trabalhamos para o app ficar no ar o tempo todo, mas podem acontecer interrupções para manutenção ou por falha de terceiros (internet, hospedagem). Recomendamos exportar seus dados de tempos em tempos.
       </p>
       <h2>8. O que não está incluído</h2>
-      <p>Site de corretor, envio automático de mensagens, integração oficial com o WhatsApp e atendimento por inteligência artificial não fazem parte deste produto.</p>
+      <p>
+        Envio automático de mensagens, integração oficial com o WhatsApp, atendimento por inteligência artificial, domínio próprio, anúncios e geração de tráfego não fazem parte deste produto. O site do plano
+        Pro organiza e recebe os contatos; os visitantes vêm da divulgação feita por você. Não garantimos vendas nem número de contatos.
+      </p>
       <h2>9. Mudanças nestes termos</h2>
       <p>Se estes termos mudarem, a nova versão fica nesta página com a data de atualização. Mudanças que reduzam seus direitos não valem para compras já feitas.</p>
       <h2>10. Foro</h2>
@@ -110,6 +124,7 @@ export function Privacy() {
         <li>Compra: nome, e-mail, telefone, valor e forma de pagamento, enviados pela Cakto quando o pagamento é aprovado ou reembolsado. Os dados do cartão ficam só com a Cakto.</li>
         <li>Conta: e-mail e senha (guardada criptografada pelo provedor de login), nome, WhatsApp, cidade, CRECI e foto, se você informar.</li>
         <li>Conteúdo do app: contatos, imóveis, fotos, anotações e scripts que você cadastra.</li>
+        <li>Site do plano Pro: os dados que você publica (nome, foto, CRECI, WhatsApp, imóveis) ficam públicos no seu site; os contatos que visitantes enviam pelo formulário (nome, WhatsApp e mensagem) vão para a sua conta.</li>
         <li>Navegação na página de vendas: páginas vistas e origem da visita (UTMs), por pixel de anúncios, para medir campanhas.</li>
       </ul>
       <h2>Para que usamos</h2>
