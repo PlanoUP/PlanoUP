@@ -132,7 +132,7 @@ export interface Repo {
   addNote(id: string, text: string): Promise<void>
 
   listProperties(): Promise<Property[]>
-  createProperty(input: PropertyInput, example?: boolean): Promise<Property>
+  createProperty(input: PropertyInput, example?: boolean, cover?: string): Promise<Property>
   updateProperty(id: string, input: PropertyInput): Promise<void>
   deleteProperty(id: string): Promise<void>
   listPhotos(propertyId: string): Promise<Photo[]>

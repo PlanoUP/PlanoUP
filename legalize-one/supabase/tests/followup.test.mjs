@@ -14,13 +14,17 @@ const U = {
   eve: 'e5555555-5555-4555-8555-555555555555',
   platform: 'f4444444-4444-4444-8444-444444444444',
   agencyOwner: 'c3333333-3333-4333-8333-333333333333',
+  buyer: 'd6666666-6666-4666-8666-666666666666',
+  late: 'd7777777-7777-4777-8777-777777777777',
 }
 const CODE = 'CORRETOR-97-TESTE'
 
 let db
 
 async function as(who, fn, aal = who === 'platform' ? 'aal2' : 'aal1') {
-  if (who === 'anon') {
+  if (who === 'service') {
+    await db.exec(`select set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claims', '', false); set role service_role;`)
+  } else if (who === 'anon') {
     await db.exec(`select set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claims', '', false); set role anon;`)
   } else if (who === 'server') {
     await db.exec(`select set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claims', '', false); reset role;`)
@@ -186,5 +190,49 @@ describe('Follow-up do Corretor', () => {
 
     await rejects(as('bia', () => q(`select public.followup_register_outcome($1, 'closed')`, [lead.id])), /not accessible/)
     await rejects(as('ana', () => q(`select public.followup_register_outcome($1, 'sumiu')`, [lead.id])), /invalid outcome/)
+  })
+
+  describe('compra na Cakto libera o acesso', () => {
+    const record = (order, event, email = 'buyer@example.com') =>
+      as('service', () =>
+        one(`select public.followup_record_purchase($1, $2, $3, 'Comprador', '5584999990000', 'prod-1', 97, 'pix', 'ABC') as s`, [order, event, email]).then((r) => r.s),
+      )
+
+    test('só o servidor registra compras', async () => {
+      await rejects(as('ana', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com')`)), /permission denied/)
+      await rejects(as('anon', () => q(`select public.followup_record_purchase('x', 'purchase_approved', 'a@b.com')`)), /permission denied/)
+      assert.equal(await record('ped-0', 'pix_gerado'), 'ignored')
+    })
+
+    test('sem compra aprovada, sem código: não cria conta', async () => {
+      assert.deepEqual(await redeem('buyer', ''), { ok: false, error: 'no_purchase' })
+    })
+
+    test('compra aprovada no e-mail da conta cria a conta, uma vez só', async () => {
+      assert.equal(await record('ped-1', 'purchase_approved', 'BUYER@example.com'), 'paid')
+      assert.equal(await record('ped-1', 'purchase_approved', 'buyer@example.com'), 'paid')
+      const r = await redeem('buyer', '', 'Comprador Teste')
+      assert.equal(r.ok, true)
+      const p = await one(`select redeemed_by, tenant_id from private.followup_purchases where order_id = 'ped-1'`)
+      assert.equal(p.redeemed_by, U.buyer)
+      assert.equal(p.tenant_id, r.tenant_id)
+      const s = await one(`select provider_ref from public.subscriptions where tenant_id = $1`, [r.tenant_id])
+      assert.equal(s.provider_ref, 'ped-1')
+      // Outra pessoa com outro e-mail não usa a compra de ninguém.
+      assert.deepEqual(await redeem('late', ''), { ok: false, error: 'no_purchase' })
+    })
+
+    test('reembolso suspende a conta daquele pedido; aprovação repetida não reativa', async () => {
+      assert.equal(await record('ped-1', 'refund'), 'refunded')
+      const t = await one(`select t.status from public.tenants t join private.followup_purchases p on p.tenant_id = t.id where p.order_id = 'ped-1'`)
+      assert.equal(t.status, 'suspended')
+      assert.equal(await record('ped-1', 'purchase_approved'), 'refunded')
+    })
+
+    test('compra reembolsada antes de usar não libera acesso', async () => {
+      await record('ped-2', 'purchase_approved', 'late@example.com')
+      await record('ped-2', 'chargeback', 'late@example.com')
+      assert.deepEqual(await redeem('late', ''), { ok: false, error: 'no_purchase' })
+    })
   })
 })

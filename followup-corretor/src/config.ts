@@ -11,6 +11,8 @@ export const PRODUCT = {
   /** WhatsApp de suporte, só números com DDI (ex.: 5584999990000). */
   supportWhatsapp: env('VITE_SUPPORT_WHATSAPP') || '5584999588850',
   supportEmail: env('VITE_SUPPORT_EMAIL'),
+  /** Parcelas máximas no cartão, como configurado na Cakto (ex.: 12). Vazio: não cita parcelamento. */
+  installments: env('VITE_PARCELAS'),
   /** Responsável pela venda (nome ou razão social) e CPF/CNPJ, como devem aparecer no rodapé. */
   ownerName: env('VITE_RESPONSAVEL_NOME'),
   ownerDoc: env('VITE_RESPONSAVEL_DOC'),

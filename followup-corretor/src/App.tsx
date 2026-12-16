@@ -14,6 +14,8 @@ import { Scripts } from './pages/Scripts.tsx'
 import { Today } from './pages/Today.tsx'
 
 const Landing = lazy(() => import('./landing/Landing.tsx'))
+const Terms = lazy(() => import('./landing/Legal.tsx').then((m) => ({ default: m.Terms })))
+const Privacy = lazy(() => import('./landing/Legal.tsx').then((m) => ({ default: m.Privacy })))
 
 const appRoutes = [
   { index: true, element: <Today /> },
@@ -59,6 +61,8 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: '/', element: <Landing /> },
+      { path: '/termos', element: <Terms /> },
+      { path: '/privacidade', element: <Privacy /> },
       { path: '/entrar', element: <Login /> },
       { path: '/criar-conta', element: <CreateAccount /> },
       { path: '/redefinir-senha', element: <ResetPassword /> },

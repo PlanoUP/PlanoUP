@@ -186,13 +186,14 @@ export class SupabaseRepo implements Repo {
     if (error) fail(error)
     return (data ?? []).map(toProperty)
   }
-  async createProperty(input: PropertyInput, example = false): Promise<Property> {
+  async createProperty(input: PropertyInput, example = false, cover?: string): Promise<Property> {
     const { data, error } = await this.db
       .from('properties')
       .insert({
         ...propertyPayload(input),
         slug: slugify(input.title),
         code: example ? EXAMPLE_CODE : null,
+        cover_image_url: example && cover ? cover : null,
         tenant_id: this.acc.tenantId,
         broker_id: this.acc.brokerId,
         created_by: this.acc.userId,

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useStore } from '../app/store.tsx'
 import { Field, Loading } from '../components/ui.tsx'
-import { EXAMPLE_PROPERTIES, exampleLeads } from '../data/examples.ts'
+import { EXAMPLE_PHOTOS, EXAMPLE_PROPERTIES, examplePhoto, exampleLeads } from '../data/examples.ts'
 import type { Profile } from '../data/types.ts'
 import { formatPhone, isoToDateInput, normalizePhone, STAGE_LABEL, TEMPERATURES, toCsv, TYPE_LABEL } from '../lib/followup.ts'
 import { supabase } from '../lib/supabase.ts'
@@ -196,7 +196,8 @@ function ExamplesCard() {
     setBusy(true)
     await run(async () => {
       const created = []
-      for (const p of EXAMPLE_PROPERTIES) created.push(await repo.createProperty(p, true))
+      for (const [i, p] of EXAMPLE_PROPERTIES.entries())
+        created.push(await repo.createProperty(p, true, `${window.location.origin}${examplePhoto(EXAMPLE_PHOTOS[i][0], true)}`))
       for (const l of exampleLeads(new Date())) {
         const { interest, lastDays, ...input } = l
         void lastDays

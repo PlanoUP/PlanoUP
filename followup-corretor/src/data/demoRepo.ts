@@ -1,6 +1,6 @@
 import { applyOutcome } from '../lib/followup.ts'
 import { DEFAULT_SCRIPTS } from './defaultScripts.ts'
-import { EXAMPLE_PROPERTIES, exampleLeads } from './examples.ts'
+import { EXAMPLE_PHOTOS, EXAMPLE_PROPERTIES, examplePhoto, exampleLeads } from './examples.ts'
 import type { Account, HistoryItem, Interest, Lead, LeadInput, Outcome, Photo, Profile, Property, PropertyInput, Repo, Script } from './types.ts'
 
 const uid = () => crypto.randomUUID()
@@ -22,10 +22,16 @@ export class DemoRepo implements Repo {
     this.props = EXAMPLE_PROPERTIES.map((p, i) => ({
       ...p,
       id: uid(),
-      cover: null,
+      cover: examplePhoto(EXAMPLE_PHOTOS[i][0], true),
       example: false,
       updatedAt: new Date(now.getTime() - i * 864e5).toISOString(),
     }))
+    this.props.forEach((p, i) =>
+      this.photos.set(
+        p.id,
+        EXAMPLE_PHOTOS[i].map((name, j) => ({ id: uid(), url: examplePhoto(name), thumb: examplePhoto(name, true), isCover: j === 0 })),
+      ),
+    )
     for (const [i, l] of exampleLeads(now).entries()) {
       const { interest, lastDays, ...input } = l
       const lead: Lead = {
@@ -33,7 +39,8 @@ export class DemoRepo implements Repo {
         name: input.name.replace(' (exemplo)', ''),
         id: uid(),
         lastContactAt: lastDays == null ? null : new Date(now.getTime() - lastDays * 864e5).toISOString(),
-        createdAt: new Date(now.getTime() - (12 - i) * 864e5).toISOString(),
+        // Cadastro sempre antes da última conversa, para o histórico fazer sentido.
+        createdAt: new Date(now.getTime() - Math.max(12 - i, (lastDays ?? 0) + 3) * 864e5).toISOString(),
         example: false,
       }
       this.leads.push(lead)
@@ -111,7 +118,7 @@ export class DemoRepo implements Repo {
   async deleteProperty(id: string) {
     this.props = this.props.filter((p) => p.id !== id)
     this.interests = this.interests.filter((i) => i.propertyId !== id)
-    for (const ph of this.photos.get(id) ?? []) URL.revokeObjectURL(ph.url)
+    for (const ph of this.photos.get(id) ?? []) if (ph.url.startsWith('blob:')) URL.revokeObjectURL(ph.url)
     this.photos.delete(id)
   }
   async listPhotos(propertyId: string) {

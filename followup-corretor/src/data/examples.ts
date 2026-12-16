@@ -1,5 +1,13 @@
 import type { LeadInput, PropertyInput } from './types.ts'
 
+/** Fotos de exemplo (Pexels, licença livre), servidas pelo próprio app em /exemplos. */
+export const EXAMPLE_PHOTOS: string[][] = [
+  ['casa-fachada', 'casa-sala', 'casa-cozinha', 'casa-quarto'],
+  ['apto-predio', 'casa-sala', 'casa-quarto'],
+  ['casa-jardim', 'casa-cozinha'],
+]
+export const examplePhoto = (name: string, thumb = false) => `/exemplos/${name}${thumb ? '-640' : ''}.webp`
+
 /**
  * Dados de exemplo, todos fictícios (nomes inventados, telefones 0000), usados na demonstração e no
  * botão "Carregar exemplos" da conta. Na conta, ficam marcados e saem com "Remover exemplos".
@@ -34,17 +42,17 @@ export const EXAMPLE_PROPERTIES: PropertyInput[] = [
     state: 'reservado',
   },
   {
-    title: 'Terreno 12x30 em rua calçada',
-    type: 'terreno',
+    title: 'Casa em condomínio com jardim',
+    type: 'casa-condominio',
     purpose: 'venda',
-    neighborhood: 'Pajuçara',
-    city: 'Natal',
-    price: 95000,
-    bedrooms: 0,
-    bathrooms: 0,
-    parking: 0,
-    area: 360,
-    notes: 'Exemplo.',
+    neighborhood: 'Nova Parnamirim',
+    city: 'Parnamirim',
+    price: 520000,
+    bedrooms: 3,
+    bathrooms: 3,
+    parking: 2,
+    area: 180,
+    notes: 'Exemplo. Condomínio fechado com área verde.',
     state: 'disponivel',
   },
 ]
@@ -99,8 +107,8 @@ export function exampleLeads(now: Date): (LeadInput & { interest: number[]; last
       source: 'Placa no imóvel',
       stage: 'contato',
       temperature: 'morno',
-      value: 95000,
-      notes: 'Procura terreno para construir. Pediu fotos da rua.',
+      value: 520000,
+      notes: 'Quer casa com quintal para os filhos. Pediu fotos do jardim.',
       nextAt: at(now, 0, 16),
       interest: [2],
       lastDays: 3,

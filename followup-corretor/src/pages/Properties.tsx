@@ -361,7 +361,7 @@ function Photos({ property }: { property: Property }) {
                 <span className="cover-flag">Capa</span>
               ) : (
                 <button type="button" className="photo-cover" onClick={() => void act(() => repo.setCover(property.id, ph), 'Capa trocada.')} aria-label={`Usar foto ${i + 1} como capa`}>
-                  <Star size={15} aria-hidden="true" /> Capa
+                  <Star size={15} aria-hidden="true" /> Tornar capa
                 </button>
               )}
               <button

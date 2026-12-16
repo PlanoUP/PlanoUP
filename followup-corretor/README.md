@@ -40,15 +40,23 @@ Banco: migration `legalize-one/supabase/migrations/0021_followup_corretor.sql` (
 - `create_followup_account` (conta por código de acesso, 8 tentativas por hora) e
   `platform_set_followup_code` (só o admin da plataforma cadastra/desativa códigos; o código fica só como hash).
 
+## Liberação do acesso pela compra (migration 0022 + função `cakto-webhook`)
+
+1. Cakto → webhook com os eventos **Compra aprovada**, **Reembolso** e **Chargeback**, apontando para
+   `https://nngmusfeumqwvmcjrgrz.supabase.co/functions/v1/cakto-webhook`.
+2. Segredos da função no Supabase: `CAKTO_WEBHOOK_SECRET` (o "secret" do webhook) e `CAKTO_PRODUCT_IDS`
+   (id do produto do Follow-up na Cakto).
+3. Compra aprovada → o comprador cria a conta em `/criar-conta` com o **mesmo e-mail** da compra e entra na hora.
+   Reembolso ou chargeback → a conta daquele pedido fica suspensa.
+4. Código manual (0021) continua valendo para casos de suporte.
+
 ## Publicar (depois da aprovação)
 
-1. Aplicar a migration 0021 no Supabase.
-2. Cadastrar o código de acesso (logado como admin da plataforma, com verificação em duas etapas):
-   `select public.platform_set_followup_code('SEU-CODIGO-AQUI', 'Cakto lote 1');`
-   Para trocar, cadastre um novo e desative o antigo: `select public.platform_set_followup_code('CODIGO-ANTIGO', null, false);`
-3. Vercel (projeto `followup-corretor`, pasta `followup-corretor`): variáveis `VITE_SUPABASE_URL`,
-   `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_CHECKOUT_URL` (link da oferta na Cakto) e `VITE_UTMIFY_PIXEL_ID`.
-4. Supabase Auth → URL Configuration: adicionar `https://<domínio do app>/redefinir-senha` às Redirect URLs.
-5. Cakto: na entrega do produto, enviar o código de acesso e o link `https://<domínio do app>/criar-conta`.
-6. Impulsigo: publicar o aviso que manda contas do Follow-up para este app (`VITE_FOLLOWUP_URL` no projeto do Impulsigo,
-   se o domínio não for `followup-corretor.vercel.app`).
+1. Aplicar as migrations 0021 e 0022 no Supabase e publicar a função `cakto-webhook` (sem verificação de JWT).
+2. Variáveis do projeto na Vercel: ver `.env.example`.
+3. Supabase Auth → URL Configuration: adicionar `https://followup-corretor.vercel.app/redefinir-senha` às Redirect URLs.
+4. Cakto: página de obrigado apontando para `https://followup-corretor.vercel.app/criar-conta` e texto de entrega
+   "Crie sua conta com o e-mail desta compra em https://followup-corretor.vercel.app/criar-conta".
+5. Impulsigo: publicar o aviso que manda contas do Follow-up para este app.
+
+Fotos da demonstração: Pexels (licença livre), em `public/exemplos/`.
