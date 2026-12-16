@@ -26,7 +26,12 @@ export function Today() {
   return (
     <div className="page page-today">
       <header className="today-head">
-        <p className="today-date">{dateLabel}</p>
+        <div className="today-top">
+          <p className="today-date">{dateLabel}</p>
+          <Link className="btn btn-small" to={`${base}/contatos/novo`}>
+            <Plus size={17} aria-hidden="true" /> Novo contato
+          </Link>
+        </div>
         {queue.length ? (
           <h1>
             <span className="today-count">{queue.length}</span> {queue.length === 1 ? 'pessoa para chamar' : 'pessoas para chamar'}
@@ -93,9 +98,6 @@ export function Today() {
         </section>
       )}
 
-      <Link className="fab" to={`${base}/contatos/novo`} aria-label="Novo contato">
-        <Plus size={26} aria-hidden="true" />
-      </Link>
       {compose && <Compose lead={compose.lead} start={compose.start} onClose={() => setCompose(null)} />}
     </div>
   )

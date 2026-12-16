@@ -12,10 +12,11 @@ const KEY = 'fc-tour-done'
 /** Tour rápido de primeiro uso (4 passos). Aparece uma vez por aparelho. */
 export function Tour() {
   const { repo } = useStore()
-  const storageKey = repo.demo ? `${KEY}-demo` : KEY
+  // Na demonstração o tour aparece a cada visita nova; na conta, só na primeira vez no aparelho.
+  const store = () => (repo.demo ? sessionStorage : localStorage)
   const [step, setStep] = useState(() => {
     try {
-      return localStorage.getItem(storageKey) ? -1 : 0
+      return store().getItem(KEY) ? -1 : 0
     } catch {
       return -1
     }
@@ -23,7 +24,7 @@ export function Tour() {
   if (step < 0) return null
   const close = () => {
     try {
-      localStorage.setItem(storageKey, '1')
+      store().setItem(KEY, '1')
     } catch {
       /* sem armazenamento */
     }
@@ -32,7 +33,7 @@ export function Tour() {
   const s = STEPS[step]
   const last = step === STEPS.length - 1
   return (
-    <div className="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title">
+    <div className="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
       <div className="tour-card">
         <div className="tour-dots" aria-hidden="true">
           {STEPS.map((_, i) => (
@@ -45,7 +46,7 @@ export function Tour() {
           <button type="button" className="btn btn-quiet" onClick={close}>
             Pular
           </button>
-          <button type="button" className="btn" onClick={() => (last ? close() : setStep(step + 1))}>
+          <button type="button" className="btn" autoFocus onClick={() => (last ? close() : setStep(step + 1))}>
             {last ? 'Começar' : 'Próximo'}
           </button>
         </div>

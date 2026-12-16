@@ -1,5 +1,5 @@
 import { Plus, Search } from 'lucide-react'
-import { useMemo, useState, type DragEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { Link } from 'react-router'
 import { useNow, useStore } from '../app/store.tsx'
 import { Empty, Loading, Pills } from '../components/ui.tsx'
@@ -13,6 +13,15 @@ export function Funnel() {
   const [temp, setTemp] = useState<Temperature | null>(null)
   const [source, setSource] = useState('')
   const [over, setOver] = useState<Stage | null>(null)
+  const [active, setActive] = useState<Stage>('novo')
+  // Abre na primeira etapa que tem gente (no celular aparece uma etapa por vez).
+  const picked = useRef(false)
+  useEffect(() => {
+    if (picked.current || !leads?.length) return
+    picked.current = true
+    const first = STAGES.find((st) => leads.some((l) => l.stage === st.id))
+    if (first) setActive(first.id)
+  }, [leads])
 
   const sources = useMemo(() => [...new Set((leads ?? []).map((l) => l.source).filter((s): s is string => Boolean(s)))].sort(), [leads])
   const filtered = useMemo(() => {
@@ -71,6 +80,21 @@ export function Funnel() {
               </select>
             )}
           </div>
+          <div className="stage-tabs" role="tablist" aria-label="Etapa">
+            {STAGES.map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                role="tab"
+                aria-selected={active === st.id}
+                className={`chip${active === st.id ? ' is-on' : ''}`}
+                onClick={() => setActive(st.id)}
+              >
+                {st.label} <span>{filtered.filter((l) => l.stage === st.id).length}</span>
+              </button>
+            ))}
+          </div>
+          <p className="board-hint">Arraste o cartão para outra coluna ou use "Mover".</p>
           <div className="board" role="list" aria-label="Etapas do funil">
             {STAGES.map((stage) => {
               const items = filtered.filter((l) => l.stage === stage.id)
@@ -79,7 +103,7 @@ export function Funnel() {
                 <section
                   key={stage.id}
                   role="listitem"
-                  className={`col col-${stage.id}${over === stage.id ? ' is-over' : ''}`}
+                  className={`col col-${stage.id}${over === stage.id ? ' is-over' : ''}${active === stage.id ? ' is-active' : ''}`}
                   onDragOver={(e) => {
                     e.preventDefault()
                     setOver(stage.id)

@@ -5,6 +5,7 @@ import { Brand } from '../components/Brand.tsx'
 import { Field, Loading } from '../components/ui.tsx'
 import { createFollowupAccount, loadAccount, SupabaseRepo } from '../data/supabaseRepo.ts'
 import type { Account } from '../data/types.ts'
+import { supportLink } from '../config.ts'
 import { normalizePhone } from '../lib/followup.ts'
 import { supabase } from '../lib/supabase.ts'
 import { StoreProvider } from './store.tsx'
@@ -103,11 +104,15 @@ export function Login() {
   )
 }
 
-/** Cria a conta com o código de acesso recebido após a compra. Se já estiver logado, só pede o código. */
+/**
+ * Cria a conta depois da compra. Padrão: o e-mail da compra libera o acesso (a Cakto avisa o app quando o
+ * pagamento é aprovado). Alternativa: código de acesso manual. Se já estiver logado, só ativa.
+ */
 export function CreateAccount() {
   const session = useSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const [useCode, setUseCode] = useState(Boolean(params.get('codigo')))
   const [code, setCode] = useState(params.get('codigo') ?? '')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -120,24 +125,25 @@ export function CreateAccount() {
 
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (!supabase) return setError('App sem conexão configurada.')
+    if (!supabase) return setError('O app está sem conexão com o banco no momento. Fale com o suporte.')
     const wa = phone.trim() ? normalizePhone(phone) : null
-    if (code.trim().length < 6) return setError('Digite o código de acesso que veio com a sua compra.')
+    if (useCode && code.trim().length < 6) return setError('Digite o código de acesso.')
     if (name.trim().length < 2) return setError('Digite seu nome.')
     if (phone.trim() && !wa) return setError('Confira o WhatsApp: DDD e número.')
+    if (!session && !/^\S+@\S+\.\S+$/.test(email.trim())) return setError('Digite o e-mail usado na compra.')
     if (!session && password.length < 8) return setError('Crie uma senha com pelo menos 8 caracteres.')
     setBusy(true)
     setError('')
     try {
       if (!session) {
         const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim() } } })
-        if (error) throw new Error(authMessage(error.message))
-        if (!data.session) {
+        if (error && !/already/i.test(error.message)) throw new Error(authMessage(error.message))
+        if (!data?.session) {
           const login = await supabase.auth.signInWithPassword({ email: email.trim(), password })
-          if (login.error) throw new Error('Este e-mail já tem cadastro. Entre com sua senha e depois digite o código.')
+          if (login.error) throw new Error('Este e-mail já tem cadastro com outra senha. Entre com sua senha e depois ative o acesso.')
         }
       }
-      const r = await createFollowupAccount(code, name, wa, city || null)
+      const r = await createFollowupAccount(useCode ? code : null, name, wa, city || null)
       if (!r.ok) throw new Error(r.message)
       navigate('/app', { replace: true })
     } catch (err) {
@@ -151,22 +157,36 @@ export function CreateAccount() {
     <AuthFrame
       title={session ? 'Ativar seu acesso' : 'Criar minha conta'}
       foot={
-        session ? (
-          <button type="button" className="link" onClick={() => void supabase?.auth.signOut()}>
-            Usar outro e-mail
-          </button>
-        ) : (
-          <>
-            Já tem conta? <Link to="/entrar">Entrar</Link>
-          </>
-        )
+        <>
+          {session ? (
+            <button type="button" className="link" onClick={() => void supabase?.auth.signOut()}>
+              Usar outro e-mail
+            </button>
+          ) : (
+            <>
+              Já tem conta? <Link to="/entrar">Entrar</Link>
+            </>
+          )}
+          <span className="auth-help">
+            Precisa de ajuda?{' '}
+            <a href={supportLink()} target="_blank" rel="noreferrer">
+              Fale no WhatsApp
+            </a>
+          </span>
+        </>
       }
     >
-      <p className="muted">O código de acesso chega no e-mail da compra. {session ? `Você está como ${session.user.email}.` : ''}</p>
+      <p className="muted">
+        {session
+          ? `Você está como ${session.user.email}. Se esse é o e-mail da compra, é só confirmar seus dados.`
+          : 'Use o mesmo e-mail que você colocou no pagamento. A compra aprovada libera o acesso na hora.'}
+      </p>
       <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
-        <Field label="Código de acesso">
-          <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} autoComplete="off" autoCapitalize="characters" spellCheck={false} required />
-        </Field>
+        {!session && (
+          <Field label="E-mail da compra">
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+          </Field>
+        )}
         <Field label="Seu nome">
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={120} required />
         </Field>
@@ -179,18 +199,22 @@ export function CreateAccount() {
           </Field>
         </div>
         {!session && (
-          <>
-            <Field label="E-mail" hint="Use o mesmo e-mail da compra.">
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-            </Field>
-            <Field label="Crie uma senha" hint="Pelo menos 8 caracteres.">
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required />
-            </Field>
-          </>
+          <Field label="Crie uma senha" hint="Pelo menos 8 caracteres.">
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required />
+          </Field>
+        )}
+        {useCode ? (
+          <Field label="Código de acesso" hint="Só se o suporte te passou um código.">
+            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+          </Field>
+        ) : (
+          <button type="button" className="link" onClick={() => setUseCode(true)}>
+            Recebi um código de acesso do suporte
+          </button>
         )}
         {error && <p className="notice notice-error">{error}</p>}
         <button className="btn btn-block" disabled={busy}>
-          {busy ? 'Criando…' : session ? 'Ativar acesso' : 'Criar conta e entrar'}
+          {busy ? 'Liberando…' : session ? 'Ativar acesso' : 'Criar conta e entrar'}
         </button>
       </form>
     </AuthFrame>
@@ -240,12 +264,12 @@ export function ResetPassword() {
 /** Área logada: carrega a conta; sem conta, manda ativar com o código. */
 export function AppGate({ children }: { children: ReactNode }) {
   const session = useSession()
-  const [state, setState] = useState<{ account: Account | null; error: string | null } | null>(null)
+  const [state, setState] = useState<{ account: Account | null; error: string | null; suspended?: boolean } | null>(null)
   useEffect(() => {
     if (!session) return
     let alive = true
     loadAccount()
-      .then((r) => alive && setState({ account: r.account, error: null }))
+      .then((r) => alive && setState({ account: r.account, error: null, suspended: r.suspended }))
       .catch((e) => alive && setState({ account: null, error: e instanceof Error ? e.message : 'Erro ao carregar a conta.' }))
     return () => {
       alive = false
@@ -261,6 +285,18 @@ export function AppGate({ children }: { children: ReactNode }) {
         <p className="notice notice-error">{state.error}</p>
         <button type="button" className="btn btn-block" onClick={() => window.location.reload()}>
           Tentar de novo
+        </button>
+      </AuthFrame>
+    )
+  if (state.suspended)
+    return (
+      <AuthFrame title="Acesso suspenso">
+        <p className="muted">O pedido desta conta foi reembolsado ou contestado, então o acesso foi suspenso. Se foi engano, fale com o suporte.</p>
+        <a className="btn btn-block" href={supportLink('Olá! Meu acesso ao Follow-up do Corretor aparece como suspenso.')} target="_blank" rel="noreferrer">
+          Falar com o suporte
+        </a>
+        <button type="button" className="link center" onClick={() => void supabase?.auth.signOut()}>
+          Sair
         </button>
       </AuthFrame>
     )

@@ -395,7 +395,7 @@ export class SupabaseRepo implements Repo {
 }
 
 /** Conta do usuário logado neste app (dono de uma conta do Follow-up ou de outro plano de corretor). */
-export async function loadAccount(): Promise<{ account: Account | null; plan: string | null }> {
+export async function loadAccount(): Promise<{ account: Account | null; plan: string | null; suspended?: boolean }> {
   const db = requireSupabase()
   const { data: auth } = await db.auth.getUser()
   const user = auth.user
@@ -407,6 +407,7 @@ export async function loadAccount(): Promise<{ account: Account | null; plan: st
   const { data: broker, error: bErr } = await db.from('brokers').select('id').eq('tenant_id', member.tenant_id).eq('user_id', user.id).limit(1).maybeSingle()
   if (bErr) fail(bErr)
   if (!broker) return { account: null, plan: tenant?.plan_code ?? null }
+  if (tenant?.status === 'suspended') return { account: null, plan: tenant.plan_code, suspended: true }
   return {
     account: { tenantId: member.tenant_id as string, brokerId: broker.id as string, userId: user.id, email: user.email ?? '' },
     plan: tenant?.plan_code ?? null,
@@ -415,15 +416,16 @@ export async function loadAccount(): Promise<{ account: Account | null; plan: st
 
 export type CreateResult = { ok: true } | { ok: false; message: string }
 const CREATE_ERRORS: Record<string, string> = {
-  invalid_code: 'Código de acesso não confere. Copie exatamente como veio no e-mail da compra.',
+  invalid_code: 'Código de acesso não confere. Confira e tente de novo.',
+  no_purchase: 'Ainda não encontramos compra aprovada para este e-mail. Use o mesmo e-mail do checkout. No Pix, a confirmação leva alguns segundos: espere um pouco e toque de novo.',
   too_many_attempts: 'Muitas tentativas seguidas. Espere uma hora ou fale com o suporte.',
   already_has_account: 'Este e-mail já tem uma conta. Entre com ele.',
   invalid_name: 'Informe seu nome (pelo menos 2 letras).',
   invalid_whatsapp: 'Confira o WhatsApp: DDD e número, só números.',
   invalid_city: 'Confira a cidade.',
 }
-export async function createFollowupAccount(code: string, name: string, whatsapp: string | null, city: string | null): Promise<CreateResult> {
-  const { data, error } = await requireSupabase().rpc('create_followup_account', { p_code: code, p_name: name, p_whatsapp: whatsapp, p_city: city })
+export async function createFollowupAccount(code: string | null, name: string, whatsapp: string | null, city: string | null): Promise<CreateResult> {
+  const { data, error } = await requireSupabase().rpc('create_followup_account', { p_code: code || null, p_name: name, p_whatsapp: whatsapp, p_city: city })
   if (error) fail(error)
   const r = data as { ok: boolean; error?: string }
   if (r.ok) return { ok: true }

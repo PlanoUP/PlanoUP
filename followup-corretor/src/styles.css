@@ -36,6 +36,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 16px;
+  /* Campo em foco nunca fica atrás da barra de baixo. */
+  scroll-padding-bottom: calc(var(--tabs-h) + 24px);
 }
 body {
   margin: 0;
@@ -673,7 +675,7 @@ mark {
 .toasts {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--tabs-h) + 16px + env(safe-area-inset-bottom));
+  top: calc(12px + env(safe-area-inset-top));
   z-index: 60;
   display: flex;
   flex-direction: column;
@@ -697,6 +699,7 @@ mark {
 }
 @media (min-width: 900px) {
   .toasts {
+    top: auto;
     bottom: 24px;
   }
 }
@@ -704,6 +707,16 @@ mark {
 /* ---------- Hoje ---------- */
 .today-head {
   padding: 4px 2px 6px;
+}
+.today-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.today-top .today-date {
+  margin-bottom: 0;
 }
 .today-date {
   color: var(--tinta-2);
@@ -1623,27 +1636,29 @@ a.stat:hover {
 /* ---------- Tour ---------- */
 .tour {
   position: fixed;
-  inset: auto 0 calc(var(--tabs-h) + env(safe-area-inset-bottom)) 0;
-  z-index: 40;
-  padding: 12px;
-  display: flex;
-  justify-content: center;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(22 32 28 / 55%);
+  animation: fade 0.2s ease;
 }
 .tour-card {
   width: 100%;
-  max-width: 460px;
+  max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border-radius: 18px;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 20px;
   background: var(--tinta);
   color: #fff;
   box-shadow: 0 16px 40px rgb(0 0 0 / 28%);
   animation: up 0.25s ease;
 }
 .tour-card h2 {
-  font-size: 22px;
+  font-size: 24px;
 }
 .tour-card p {
   color: rgb(255 255 255 / 86%);
@@ -1681,11 +1696,48 @@ a.stat:hover {
   font-size: 13px;
   color: rgb(255 255 255 / 60%) !important;
 }
-@media (min-width: 900px) {
-  .tour {
-    inset: auto 32px 32px auto;
+
+/* ---------- Funil no celular: uma etapa por vez ---------- */
+.stage-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  scrollbar-width: none;
+}
+.board-hint {
+  display: none;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+@media (max-width: 639px) {
+  .board {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    margin: 0;
     padding: 0;
+    overflow: visible;
   }
+  .board .col:not(.is-active) {
+    display: none;
+  }
+  .col {
+    min-height: 0;
+  }
+}
+@media (min-width: 640px) {
+  .stage-tabs {
+    display: none;
+  }
+  .board-hint {
+    display: block;
+  }
+}
+.auth-help {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {

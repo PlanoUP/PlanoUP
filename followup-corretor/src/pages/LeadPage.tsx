@@ -218,16 +218,30 @@ function History({ lead }: { lead: Lead }) {
 
   async function add(e: FormEvent) {
     e.preventDefault()
-    if (!note.trim()) return
-    const ok = await run(() => repo.addNote(lead.id, note), 'Anotação salva.')
-    if (ok) {
-      setNote('')
-      setItems(await repo.history(lead.id))
+    const text = note.trim()
+    if (!text) return
+    // Aparece na hora; se não salvar, sai da lista e o aviso explica.
+    const temp: HistoryItem = { id: `tmp-${Date.now()}`, at: new Date().toISOString(), kind: 'note', text }
+    setItems((list) => [temp, ...(list ?? [])])
+    setNote('')
+    const ok = await run(() => repo.addNote(lead.id, text), 'Anotação salva no histórico.')
+    if (!ok) {
+      setNote(text)
+      setItems((list) => (list ?? []).filter((h) => h.id !== temp.id))
+      return
     }
+    setItems(await repo.history(lead.id))
   }
 
-  const label = (h: HistoryItem) =>
-    h.kind === 'created' ? 'Contato cadastrado' : h.kind === 'stage' ? `Etapa: ${STAGE_LABEL[h.stage!]}` : h.kind === 'note' ? 'Anotação' : h.outcome ? OUTCOME_LABEL[h.outcome] : 'Conversa registrada'
+  const shown = items ? timeline(items) : null
+  const label = (h: HistoryItem & { to?: string }) =>
+    h.kind === 'created'
+      ? 'Contato cadastrado'
+      : h.kind === 'stage'
+        ? `Mudou para ${STAGE_LABEL[h.stage!]}`
+        : h.kind === 'note'
+          ? 'Anotação'
+          : `${h.outcome ? OUTCOME_LABEL[h.outcome] : 'Conversa registrada'}${h.to ? ` · foi para ${h.to}` : ''}`
 
   return (
     <section className="card" aria-labelledby="historico">
@@ -240,16 +254,17 @@ function History({ lead }: { lead: Lead }) {
           Anotar
         </button>
       </form>
-      {!items ? (
+      {!shown ? (
         <Loading />
       ) : (
-        <ol className="timeline">
-          {items.map((h) => (
+        <ol className="timeline" aria-label="Histórico, do mais recente para o mais antigo">
+          {shown.map((h) => (
             <li key={h.id} className={`tl tl-${h.kind}${h.outcome ? ` tl-${h.outcome}` : ''}`}>
               <span className="tl-what">{label(h)}</span>
               {h.text && <span className="tl-text">{h.text}</span>}
               <time className="tl-when" dateTime={h.at}>
-                {relativeDay(h.at, now)}, {new Date(h.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                {new Date(h.at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às{' '}
+                {new Date(h.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · {relativeDay(h.at, now)}
               </time>
             </li>
           ))}
@@ -257,4 +272,23 @@ function History({ lead }: { lead: Lead }) {
       )}
     </section>
   )
+}
+
+/**
+ * Mais recente primeiro. A mudança de etapa causada por um resultado (mesmo instante) vira detalhe
+ * do próprio resultado, em vez de um item separado que parece fora de ordem.
+ */
+function timeline(items: HistoryItem[]): (HistoryItem & { to?: string })[] {
+  const sorted = [...items].sort((a, b) => b.at.localeCompare(a.at))
+  const merged = new Map<string, string>()
+  const used = new Set<string>()
+  for (const c of sorted.filter((x) => x.kind === 'contact')) {
+    const t = new Date(c.at).getTime()
+    const stage = sorted.find((x) => x.kind === 'stage' && !used.has(x.id) && Math.abs(new Date(x.at).getTime() - t) < 3000)
+    if (stage) {
+      used.add(stage.id)
+      merged.set(c.id, STAGE_LABEL[stage.stage!])
+    }
+  }
+  return sorted.filter((h) => !used.has(h.id)).map((h) => (merged.has(h.id) ? { ...h, to: merged.get(h.id) } : h))
 }
