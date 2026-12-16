@@ -208,11 +208,16 @@ mark {
 /* ---------- Estrutura ---------- */
 .shell {
   min-height: 100dvh;
+  --demo-h: 0px;
+}
+.shell.is-demo {
+  --demo-h: 38px;
 }
 .demo-bar {
   position: sticky;
   top: 0;
   z-index: 30;
+  height: var(--demo-h);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -222,6 +227,18 @@ mark {
   color: #fff;
   font-size: 14px;
   text-align: center;
+}
+.demo-bar span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 380px) {
+  .demo-bar {
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
 }
 .demo-bar a {
   color: var(--ambar);
@@ -368,8 +385,9 @@ mark {
     flex-direction: column;
     gap: 28px;
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: var(--demo-h);
+    height: calc(100dvh - var(--demo-h));
+    overflow-y: auto;
     padding: 24px 16px;
     border-right: 1px solid var(--linha);
     background: var(--folha);
@@ -1918,5 +1936,82 @@ a.stat:hover {
 @media (min-width: 900px) {
   .more-link-site {
     display: flex;
+  }
+}
+
+/* Criar conta: caminhos alternativos */
+.auth-alt {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--mata-clara);
+}
+.auth-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+/* Funil: degradê na borda quando há mais etapas para o lado, e dica de deslizar no celular */
+.stage-tabs[data-more='right'],
+.board[data-more='right'] {
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.stage-tabs[data-more='left'],
+.board[data-more='left'] {
+  mask-image: linear-gradient(90deg, transparent, #000 15%);
+}
+.stage-tabs[data-more='both'],
+.board[data-more='both'] {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.swipe-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 10px;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+.swipe-hint svg {
+  animation: swipe-nudge 1.6s ease-in-out 3;
+}
+@keyframes swipe-nudge {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@media (min-width: 640px) {
+  .swipe-hint {
+    display: none;
+  }
+}
+
+/* Fotos: aparecem suaves; enquanto carregam, o quadro tem um brilho que passa */
+.photo {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.photo.is-loaded {
+  opacity: 1;
+}
+.cover:has(.photo:not(.is-loaded)),
+.photo-grid li:has(.photo:not(.is-loaded)),
+.bs-cover:has(.photo:not(.is-loaded)) {
+  background: linear-gradient(100deg, var(--mata-clara) 30%, rgb(255 255 255 / 70%) 50%, var(--mata-clara) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
   }
 }

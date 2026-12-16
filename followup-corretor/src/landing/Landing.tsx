@@ -442,7 +442,7 @@ export default function Landing() {
               <p className="lp-plan-for">Para organizar seus clientes e nunca mais esquecer um retorno.</p>
               <p className="lp-amount">
                 <span>R$</span>
-                <Count to={PRODUCT.price} from={Math.round(PRODUCT.price * 0.4)} />
+                {PRODUCT.price}
               </p>
               <p className="lp-once">pagamento único</p>
               <ul className="lp-price-list">
@@ -460,7 +460,7 @@ export default function Landing() {
               <p className="lp-plan-for">Para quem quer um site com os imóveis e receber contatos direto no funil.</p>
               <p className="lp-amount">
                 <span>R$</span>
-                <Count to={PRODUCT.pricePro} from={Math.round(PRODUCT.pricePro * 0.4)} />
+                {PRODUCT.pricePro}
               </p>
               <p className="lp-once">pagamento único</p>
               <ul className="lp-price-list">

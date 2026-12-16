@@ -19,11 +19,11 @@ export function Shell() {
   const { pathname } = useLocation()
   const link = (to: string) => (to ? `${base}/${to}` : base)
   return (
-    <div className="shell">
+    <div className={`shell${repo.demo ? ' is-demo' : ''}`}>
       {repo.demo && (
         <div className="demo-bar">
           <span>Demonstração com dados fictícios</span>
-          <a href="/#comprar">Quero o meu</a>
+          <a href="/#planos">Quero o meu</a>
         </div>
       )}
       <aside className="side" aria-label="Menu">

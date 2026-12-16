@@ -98,7 +98,7 @@ describe('Follow-up do Corretor', () => {
     assert.equal((await one(`select count(*)::int n from public.tenant_members where user_id = $1`, [U.eve])).n, 0)
   })
 
-  test('código certo cria conta ativa, sem site público; segunda vez não', async () => {
+  test('código certo cria conta ativa, sem site público; código é de uso único', async () => {
     const r = await redeem('ana', ' corretor-97-teste ', 'Ana Corretora')
     assert.equal(r.ok, true)
     const t = await one(`select status, plan_code, kind from public.tenants where id = $1`, [r.tenant_id])
@@ -111,8 +111,15 @@ describe('Follow-up do Corretor', () => {
     assert.equal(s.status, 'active')
     assert.equal(s.current_period_end, null)
     assert.deepEqual(await redeem('ana', CODE), { ok: false, error: 'already_has_account' })
-    assert.equal((await redeem('bia', CODE, 'Bia')).ok, true)
-    assert.equal((await one(`select redeemed_count from private.followup_access_codes`)).redeemed_count, 2)
+    // Mesmo código, outra pessoa: não vale mais (nada de código compartilhado).
+    assert.deepEqual(await redeem('bia', CODE, 'Bia'), { ok: false, error: 'invalid_code' })
+    assert.equal((await one(`select redeemed_count from private.followup_access_codes`)).redeemed_count, 1)
+    // Código novo gerado pelo admin para a Bia: formato legível, guardado só como hash, uso único.
+    await rejects(as('ana', () => q(`select public.platform_new_followup_code()`)), /not_allowed|permission/i)
+    const gen = (await as('platform', () => one(`select public.platform_new_followup_code('followup_corretor', 'pix bia') as c`))).c
+    assert.match(gen, /^ESS-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/)
+    assert.equal((await one(`select count(*)::int n from private.followup_access_codes where code_hash = $1`, [gen])).n, 0)
+    assert.equal((await redeem('bia', gen.toLowerCase(), 'Bia')).ok, true)
   })
 
   test('código desativado deixa de funcionar', async () => {
@@ -307,6 +314,19 @@ describe('Follow-up do Corretor', () => {
       // Sem compra de upgrade, não sobe.
       const ana = await as('ana', () => one(`select public.followup_claim_upgrade() as r`))
       assert.deepEqual(ana.r, { ok: false, error: 'no_purchase' })
+    })
+
+    test('comprou com outro e-mail: número do pedido + e-mail da compra libera; um sem o outro não', async () => {
+      await record('ord-777-abc-123456', 'purchase_approved', 'outro@exemplo.com', 'followup_pro')
+      const by = (code, email) =>
+        as('late', () => one(`select public.create_followup_account($1, 'Lia', null, null, $2) as r`, [code, email]).then((x) => x.r))
+      assert.deepEqual(await by('ord-777-abc-123456', 'errado@exemplo.com'), { ok: false, error: 'no_order' })
+      assert.deepEqual(await by('ord-000', 'outro@exemplo.com'), { ok: false, error: 'no_order' })
+      const r = await by(' ORD-777-ABC-123456 ', 'Outro@Exemplo.com')
+      assert.equal(r.ok, true)
+      assert.equal(r.plan, 'followup_pro')
+      const p = await one(`select redeemed_by, tenant_id from private.followup_purchases where order_id = 'ord-777-abc-123456'`)
+      assert.deepEqual(p, { redeemed_by: U.late, tenant_id: r.tenant_id })
     })
 
     test('código manual pode ser do Pro; só o admin cria', async () => {

@@ -2,7 +2,7 @@ import { ArrowLeft, BedDouble, Car, House, ImagePlus, Plus, Ruler, Star, Trash2 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useStore } from '../app/store.tsx'
-import { Empty, Field, Loading, Pills, Stepper } from '../components/ui.tsx'
+import { Empty, Field, Loading, Photo as FadePhoto, Pills, Stepper } from '../components/ui.tsx'
 import type { Photo, Property, PropertyInput, PropertyState } from '../data/types.ts'
 import { brl, parseMoney, PROPERTY_STATES, PROPERTY_TYPES, STAGE_LABEL, TYPE_LABEL } from '../lib/followup.ts'
 
@@ -85,7 +85,7 @@ export function Cover({ property, large }: { property: Pick<Property, 'cover' | 
   return (
     <span className={`cover${large ? ' cover-large' : ''}`}>
       {property.cover ? (
-        <img src={property.cover} alt="" loading="lazy" />
+        <FadePhoto src={property.cover} alt="" loading="lazy" />
       ) : (
         <span className="cover-blank" aria-hidden="true">
           <House size={large ? 40 : 30} />
@@ -356,7 +356,7 @@ function Photos({ property }: { property: Property }) {
         <ul className="photo-grid">
           {photos.map((ph, i) => (
             <li key={ph.id}>
-              <img src={ph.thumb} alt={`Foto ${i + 1}`} loading="lazy" />
+              <FadePhoto src={ph.thumb} alt={`Foto ${i + 1}`} loading="lazy" />
               {ph.isCover ? (
                 <span className="cover-flag">Capa</span>
               ) : (

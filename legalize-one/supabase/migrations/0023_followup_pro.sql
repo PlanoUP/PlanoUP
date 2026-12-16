@@ -29,6 +29,8 @@ on conflict (code) do nothing;
 -- 2. Plano na compra e no código -----------------------------------------------------
 alter table private.followup_purchases add column if not exists plan_code text not null default 'followup_corretor'
   check (plan_code in ('followup_corretor', 'followup_pro', 'followup_upgrade'));
+alter table private.followup_access_codes add column if not exists max_uses integer not null default 1 check (max_uses between 1 and 50);
+-- Códigos que já existirem continuam com o uso que tinham (nenhum é criado por esta migration).
 alter table private.followup_access_codes add column if not exists plan_code text not null default 'followup_corretor'
   check (plan_code in ('followup_corretor', 'followup_pro'));
 
@@ -192,11 +194,13 @@ revoke execute on function public.followup_claim_upgrade() from public, anon;
 grant execute on function public.followup_claim_upgrade() to authenticated;
 
 -- Criação da conta: o plano vem da compra (ou do código). Pro já nasce com endereço de site.
+drop function if exists public.create_followup_account(text, text, text, text);
 create or replace function public.create_followup_account(
   p_code text,
   p_name text,
   p_whatsapp text default null,
-  p_city text default null
+  p_city text default null,
+  p_purchase_email text default null
 ) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -232,9 +236,24 @@ begin
   end if;
   insert into private.followup_redeem_attempts (user_id) values (v_user);
 
-  if coalesce(trim(p_code), '') <> '' then
+  if coalesce(trim(p_code), '') <> '' and nullif(trim(p_purchase_email), '') is not null then
+    -- Comprou com outro e-mail: número do pedido da Cakto + e-mail da compra, os dois precisam bater.
+    select * into v_purchase from private.followup_purchases
+    where status = 'paid' and redeemed_by is null and tenant_id is null
+      and plan_code in ('followup_corretor', 'followup_pro')
+      and lower(email) = lower(trim(p_purchase_email))
+      and (lower(order_id) = lower(trim(p_code)) or lower(ref_id) = lower(trim(p_code)))
+    limit 1 for update;
+    if v_purchase.order_id is null then
+      return jsonb_build_object('ok', false, 'error', 'no_order');
+    end if;
+    v_plan := v_purchase.plan_code;
+  elsif coalesce(trim(p_code), '') <> '' then
+    -- Código manual do suporte: de uso único (ou do número de usos definido), nunca compartilhado.
     select * into v_code from private.followup_access_codes
-    where active and code_hash = encode(sha256(convert_to(upper(trim(p_code)), 'UTF8')), 'hex');
+    where active and redeemed_count < max_uses
+      and code_hash = encode(sha256(convert_to(upper(trim(p_code)), 'UTF8')), 'hex')
+    for update;
     if v_code.id is null then
       return jsonb_build_object('ok', false, 'error', 'invalid_code');
     end if;
@@ -279,8 +298,8 @@ begin
   end if;
   return jsonb_build_object('ok', true, 'tenant_id', v_id, 'plan', v_plan);
 end $$;
-revoke execute on function public.create_followup_account(text, text, text, text) from public, anon;
-grant execute on function public.create_followup_account(text, text, text, text) to authenticated;
+revoke execute on function public.create_followup_account(text, text, text, text, text) from public, anon;
+grant execute on function public.create_followup_account(text, text, text, text, text) to authenticated;
 
 -- Código manual agora também escolhe o plano.
 drop function if exists public.platform_set_followup_code(text, text, boolean);
@@ -305,6 +324,35 @@ begin
 end $$;
 revoke execute on function public.platform_set_followup_code(text, text, boolean, text) from public, anon;
 grant execute on function public.platform_set_followup_code(text, text, boolean, text) to authenticated;
+
+-- Gera um código novo, de uso único, para uma venda feita fora da Cakto (ex.: Pix direto).
+-- Devolve o código uma única vez; no banco fica só o hash.
+create or replace function public.platform_new_followup_code(p_plan text default 'followup_corretor', p_label text default null)
+returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  -- 16 bytes aleatórios do uuid v4 (os bytes 6 e 8 carregam versão/variante e não são usados)
+  v_bytes bytea := decode(replace(gen_random_uuid()::text, '-', ''), 'hex');
+  v_pos constant int[] := array[0, 1, 2, 3, 4, 5, 10, 11];
+  v_raw text := '';
+  v_code text;
+  i int;
+begin
+  perform private.require_platform_admin();
+  if p_plan not in ('followup_corretor', 'followup_pro') then
+    raise exception 'invalid plan' using errcode = '22023';
+  end if;
+  for i in 1..8 loop
+    v_raw := v_raw || substr(v_alphabet, (get_byte(v_bytes, v_pos[i]) % 31) + 1, 1);
+  end loop;
+  v_code := case when p_plan = 'followup_pro' then 'PRO-' else 'ESS-' end || substr(v_raw, 1, 4) || '-' || substr(v_raw, 5, 4);
+  insert into private.followup_access_codes (code_hash, label, active, plan_code, max_uses)
+  values (encode(sha256(convert_to(v_code, 'UTF8')), 'hex'), nullif(trim(p_label), ''), true, p_plan, 1);
+  return v_code;
+end $$;
+revoke execute on function public.platform_new_followup_code(text, text) from public, anon;
+grant execute on function public.platform_new_followup_code(text, text) to authenticated;
 
 -- 5. Contato do site com imóvel → já ligado ao imóvel ---------------------------------
 create or replace function public.followup_link_lead_property() returns trigger

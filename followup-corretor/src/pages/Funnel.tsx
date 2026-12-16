@@ -1,10 +1,28 @@
-import { Plus, Search } from 'lucide-react'
+import { ChevronsLeftRight, Plus, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { Link } from 'react-router'
 import { useNow, useStore } from '../app/store.tsx'
 import { Empty, Loading, Pills } from '../components/ui.tsx'
 import type { Lead, Stage, Temperature } from '../data/types.ts'
 import { brl, relativeDay, STAGES, TEMPERATURES } from '../lib/followup.ts'
+
+/** Marca se ainda há conteúdo escondido à esquerda/direita, para o degradê de "tem mais" na borda. */
+function useEdges<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const update = () => {
+    const el = ref.current
+    if (!el) return
+    const left = el.scrollLeft > 4
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    el.dataset.more = left && right ? 'both' : left ? 'left' : right ? 'right' : 'none'
+  }
+  useEffect(() => {
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  })
+  return [ref, update] as const
+}
 
 export function Funnel() {
   const { leads, repo, run, reload, base } = useStore()
@@ -14,6 +32,25 @@ export function Funnel() {
   const [source, setSource] = useState('')
   const [over, setOver] = useState<Stage | null>(null)
   const [active, setActive] = useState<Stage>('novo')
+  const [tabsRef, tabsEdges] = useEdges<HTMLDivElement>()
+  const [boardRef, boardEdges] = useEdges<HTMLDivElement>()
+  // A aba da etapa aberta sempre visível na faixa de etapas.
+  useEffect(() => {
+    tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+  }, [active, tabsRef])
+  // No celular: deslizar o dedo para o lado troca de etapa.
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current
+    touch.current = null
+    if (!start || window.matchMedia('(min-width: 640px)').matches) return
+    const dx = e.changedTouches[0].clientX - start.x
+    const dy = e.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return
+    const i = STAGES.findIndex((st) => st.id === active)
+    const next = STAGES[Math.min(STAGES.length - 1, Math.max(0, i + (dx < 0 ? 1 : -1)))]
+    if (next) setActive(next.id)
+  }
   // Abre na primeira etapa que tem gente (no celular aparece uma etapa por vez).
   const picked = useRef(false)
   useEffect(() => {
@@ -80,7 +117,7 @@ export function Funnel() {
               </select>
             )}
           </div>
-          <div className="stage-tabs" role="tablist" aria-label="Etapa">
+          <div className="stage-tabs" role="tablist" aria-label="Etapa" ref={tabsRef} onScroll={tabsEdges}>
             {STAGES.map((st) => (
               <button
                 key={st.id}
@@ -94,8 +131,19 @@ export function Funnel() {
               </button>
             ))}
           </div>
-          <p className="board-hint">Arraste o cartão para outra coluna ou use "Mover".</p>
-          <div className="board" role="list" aria-label="Etapas do funil">
+          <p className="board-hint">Arraste o cartão para outra coluna ou use "Mover". Role para o lado para ver todas as etapas.</p>
+          <p className="swipe-hint">
+            <ChevronsLeftRight size={16} aria-hidden="true" /> Deslize para o lado para trocar de etapa
+          </p>
+          <div
+            className="board"
+            role="list"
+            aria-label="Etapas do funil"
+            ref={boardRef}
+            onScroll={boardEdges}
+            onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+            onTouchEnd={onTouchEnd}
+          >
             {STAGES.map((stage) => {
               const items = filtered.filter((l) => l.stage === stage.id)
               const total = items.reduce((s, l) => s + (l.value ?? 0), 0)

@@ -523,6 +523,7 @@ describe('salvaguardas do schema', () => {
       { proname: 'platform_add_domain', anon: false },
       { proname: 'platform_create_tenant', anon: false },
       { proname: 'platform_list_tenants', anon: false },
+      { proname: 'platform_new_followup_code', anon: false },
       { proname: 'platform_overview', anon: false },
       { proname: 'platform_record_payment', anon: false },
       { proname: 'platform_set_followup_code', anon: false },

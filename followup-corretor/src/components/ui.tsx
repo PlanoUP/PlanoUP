@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ImgHTMLAttributes, type ReactNode } from 'react'
 
 export function Field({ label, hint, error, children, full }: { label: string; hint?: string; error?: string | null; children: ReactNode; full?: boolean }) {
   return (
@@ -110,5 +110,30 @@ export function Pills<T extends string>({
         </button>
       ))}
     </div>
+  )
+}
+
+/** Foto que aparece suave quando termina de carregar; enquanto isso, o fundo do quadro pulsa. */
+export function Photo({ className = '', ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+  const ref = useRef<HTMLImageElement>(null)
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true)
+  }, [props.src])
+  return (
+    <img
+      ref={ref}
+      decoding="async"
+      {...props}
+      className={`photo ${loaded ? 'is-loaded' : ''} ${className}`.trim()}
+      onLoad={(e) => {
+        setLoaded(true)
+        props.onLoad?.(e)
+      }}
+      onError={(e) => {
+        setLoaded(true)
+        props.onError?.(e)
+      }}
+    />
   )
 }

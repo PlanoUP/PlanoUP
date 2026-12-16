@@ -21,6 +21,14 @@ export class DemoRepo implements Repo {
   private readonly plan: 'essencial' | 'pro'
   constructor(now = new Date(), plan: 'essencial' | 'pro' = 'pro') {
     this.plan = plan
+    // Já começa a baixar as capas (são leves, ~30 KB cada) para os imóveis abrirem com foto.
+    if (typeof Image !== 'undefined') {
+      for (const photos of EXAMPLE_PHOTOS) {
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = examplePhoto(photos[0], true)
+      }
+    }
     this.props = EXAMPLE_PROPERTIES.map((p, i) => ({
       ...p,
       id: uid(),

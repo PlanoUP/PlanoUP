@@ -105,15 +105,19 @@ export function Login() {
 }
 
 /**
- * Cria a conta depois da compra. Padrão: o e-mail da compra libera o acesso (a Cakto avisa o app quando o
- * pagamento é aprovado). Alternativa: código de acesso manual. Se já estiver logado, só ativa.
+ * Cria a conta depois da compra. Cada compra libera uma conta, já no plano comprado:
+ * - padrão: o e-mail da compra (a Cakto avisa o app quando o pagamento é aprovado);
+ * - comprou com outro e-mail: número do pedido da Cakto + e-mail da compra;
+ * - venda fora da Cakto: código de uso único gerado pelo suporte.
+ * Se já estiver logado, só ativa.
  */
 export function CreateAccount() {
   const session = useSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [useCode, setUseCode] = useState(Boolean(params.get('codigo')))
-  const [code, setCode] = useState(params.get('codigo') ?? '')
+  const [mode, setMode] = useState<'email' | 'order' | 'code'>(params.get('codigo') ? 'code' : params.get('pedido') ? 'order' : 'email')
+  const [code, setCode] = useState(params.get('codigo') ?? params.get('pedido') ?? '')
+  const [buyEmail, setBuyEmail] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [city, setCity] = useState('')
@@ -127,10 +131,12 @@ export function CreateAccount() {
     e.preventDefault()
     if (!supabase) return setError('O app está sem conexão com o banco no momento. Fale com o suporte.')
     const wa = phone.trim() ? normalizePhone(phone) : null
-    if (useCode && code.trim().length < 6) return setError('Digite o código de acesso.')
+    if (mode === 'code' && code.trim().length < 6) return setError('Digite o código de acesso.')
+    if (mode === 'order' && code.trim().length < 4) return setError('Digite o número do pedido.')
+    if (mode === 'order' && !/^\S+@\S+\.\S+$/.test(buyEmail.trim())) return setError('Digite o e-mail usado na compra.')
     if (name.trim().length < 2) return setError('Digite seu nome.')
     if (phone.trim() && !wa) return setError('Confira o WhatsApp: DDD e número.')
-    if (!session && !/^\S+@\S+\.\S+$/.test(email.trim())) return setError('Digite o e-mail usado na compra.')
+    if (!session && !/^\S+@\S+\.\S+$/.test(email.trim())) return setError(mode === 'email' ? 'Digite o e-mail usado na compra.' : 'Digite seu e-mail.')
     if (!session && password.length < 8) return setError('Crie uma senha com pelo menos 8 caracteres.')
     setBusy(true)
     setError('')
@@ -143,7 +149,7 @@ export function CreateAccount() {
           if (login.error) throw new Error('Este e-mail já tem cadastro com outra senha. Entre com sua senha e depois ative o acesso.')
         }
       }
-      const r = await createFollowupAccount(useCode ? code : null, name, wa, city || null)
+      const r = await createFollowupAccount(mode === 'email' ? null : code.trim(), name, wa, city || null, mode === 'order' ? buyEmail.trim() : null)
       if (!r.ok) throw new Error(r.message)
       navigate('/app', { replace: true })
     } catch (err) {
@@ -179,11 +185,13 @@ export function CreateAccount() {
       <p className="muted">
         {session
           ? `Você está como ${session.user.email}. Se esse é o e-mail da compra, é só confirmar seus dados.`
-          : 'Use o mesmo e-mail que você colocou no pagamento. A compra aprovada libera o acesso na hora.'}
+          : mode === 'email'
+            ? 'Use o mesmo e-mail que você colocou no pagamento. A compra aprovada libera o acesso na hora, já no plano que você comprou.'
+            : 'Crie sua conta com o e-mail que quiser. A compra é confirmada pelos dados abaixo.'}
       </p>
       <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
         {!session && (
-          <Field label="E-mail da compra">
+          <Field label={mode === 'email' ? 'E-mail da compra' : 'Seu e-mail'}>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
           </Field>
         )}
@@ -203,15 +211,38 @@ export function CreateAccount() {
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required />
           </Field>
         )}
-        {useCode ? (
-          <Field label="Código de acesso" hint="Só se o suporte te passou um código.">
+        {mode === 'order' && (
+          <div className="auth-alt">
+            <Field label="Número do pedido" hint="Está no e-mail de confirmação da Cakto.">
+              <input value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" spellCheck={false} />
+            </Field>
+            <Field label="E-mail usado na compra">
+              <input type="email" value={buyEmail} onChange={(e) => setBuyEmail(e.target.value)} autoComplete="off" />
+            </Field>
+          </div>
+        )}
+        {mode === 'code' && (
+          <Field label="Código de acesso" hint="O código que o suporte te mandou. Vale para uma conta só.">
             <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           </Field>
-        ) : (
-          <button type="button" className="link" onClick={() => setUseCode(true)}>
-            Recebi um código de acesso do suporte
-          </button>
         )}
+        <div className="auth-modes">
+          {mode !== 'email' && (
+            <button type="button" className="link" onClick={() => setMode('email')}>
+              Usar o e-mail da compra
+            </button>
+          )}
+          {mode !== 'order' && (
+            <button type="button" className="link" onClick={() => setMode('order')}>
+              Comprei com outro e-mail
+            </button>
+          )}
+          {mode !== 'code' && (
+            <button type="button" className="link" onClick={() => setMode('code')}>
+              Recebi um código do suporte
+            </button>
+          )}
+        </div>
         {error && <p className="notice notice-error">{error}</p>}
         <button className="btn btn-block" disabled={busy}>
           {busy ? 'Liberando…' : session ? 'Ativar acesso' : 'Criar conta e entrar'}

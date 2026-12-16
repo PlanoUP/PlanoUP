@@ -474,7 +474,8 @@ export async function loadAccount(): Promise<{ account: Account | null; plan: st
 
 export type CreateResult = { ok: true } | { ok: false; message: string }
 const CREATE_ERRORS: Record<string, string> = {
-  invalid_code: 'Código de acesso não confere. Confira e tente de novo.',
+  invalid_code: 'Código de acesso não confere ou já foi usado. Confira e tente de novo.',
+  no_order: 'Não achamos compra aprovada com esse número de pedido e esse e-mail. Confira os dois no e-mail de confirmação da Cakto.',
   no_purchase: 'Ainda não encontramos compra aprovada para este e-mail. Use o mesmo e-mail do checkout. No Pix, a confirmação leva alguns segundos: espere um pouco e toque de novo.',
   too_many_attempts: 'Muitas tentativas seguidas. Espere uma hora ou fale com o suporte.',
   already_has_account: 'Este e-mail já tem uma conta. Entre com ele.',
@@ -482,8 +483,20 @@ const CREATE_ERRORS: Record<string, string> = {
   invalid_whatsapp: 'Confira o WhatsApp: DDD e número, só números.',
   invalid_city: 'Confira a cidade.',
 }
-export async function createFollowupAccount(code: string | null, name: string, whatsapp: string | null, city: string | null): Promise<CreateResult> {
-  const { data, error } = await requireSupabase().rpc('create_followup_account', { p_code: code || null, p_name: name, p_whatsapp: whatsapp, p_city: city })
+export async function createFollowupAccount(
+  code: string | null,
+  name: string,
+  whatsapp: string | null,
+  city: string | null,
+  purchaseEmail: string | null = null,
+): Promise<CreateResult> {
+  const { data, error } = await requireSupabase().rpc('create_followup_account', {
+    p_code: code || null,
+    p_name: name,
+    p_whatsapp: whatsapp,
+    p_city: city,
+    p_purchase_email: purchaseEmail || null,
+  })
   if (error) fail(error)
   const r = data as { ok: boolean; error?: string }
   if (r.ok) return { ok: true }

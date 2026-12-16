@@ -2,6 +2,7 @@ import { BedDouble, Bath, Car, ChevronLeft, House, MessageCircle, Ruler, X } fro
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Mark } from '../components/Brand.tsx'
+import { Photo } from '../components/ui.tsx'
 import { brl, formatPhone, normalizePhone, TYPE_LABEL, waLink } from '../lib/followup.ts'
 import { demoSource, publicSource, type SiteBroker, type SiteProperty, type SiteSource } from './sources.ts'
 import './site.css'
@@ -129,7 +130,7 @@ function BrokerSite({ source }: { source: SiteSource }) {
                 <button type="button" className="bs-card" onClick={() => setOpen(p.id)}>
                   <span className="bs-cover">
                     {p.photos[0] ? (
-                      <img src={p.photos[0].thumb} alt="" loading="lazy" />
+                      <Photo src={p.photos[0].thumb} alt="" loading="lazy" />
                     ) : (
                       <span className="bs-cover-blank">
                         <House size={30} aria-hidden="true" />
@@ -226,7 +227,7 @@ function PropertyView({ p, source, wa, onClose }: { p: SiteProperty; source: Sit
         {p.photos.length > 0 && (
           <div className="bs-gallery" aria-label="Fotos">
             {p.photos.map((ph, i) => (
-              <img key={ph.full} src={ph.full} alt={`${p.title}, foto ${i + 1} de ${p.photos.length}`} loading={i < 2 ? 'eager' : 'lazy'} />
+              <Photo key={ph.full} src={ph.full} alt={`${p.title}, foto ${i + 1} de ${p.photos.length}`} loading={i < 2 ? 'eager' : 'lazy'} />
             ))}
           </div>
         )}

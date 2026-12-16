@@ -72,29 +72,15 @@ export function useInView<T extends HTMLElement>(margin = '0px'): [React.RefObje
   return [ref, inView]
 }
 
-/** Número que conta até o valor quando aparece (uma vez; termina mesmo se a pessoa rolar adiante). */
-export function Count({ to, from = 0, prefix = '', suffix = '' }: { to: number; from?: number; prefix?: string; suffix?: string }) {
-  const [ref, inView] = useInView<HTMLSpanElement>()
-  const [n, setN] = useState(() => (reduced() ? to : from))
-  const started = useRef(false)
-  const raf = useRef(0)
-  useEffect(() => () => cancelAnimationFrame(raf.current), [])
-  useEffect(() => {
-    if (!inView || started.current) return
-    started.current = true
-    if (reduced()) return setN(to)
-    const start = performance.now()
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / 900)
-      setN(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))))
-      if (p < 1) raf.current = requestAnimationFrame(tick)
-    }
-    raf.current = requestAnimationFrame(tick)
-  }, [inView, to, from])
+/**
+ * Número da página (contadores e preços). O valor final já vem no HTML, sem contar a partir de zero:
+ * a pessoa nunca vê um preço intermediário. O destaque fica por conta de uma entrada suave ao aparecer.
+ */
+export function Count({ to, prefix = '', suffix = '' }: { to: number; from?: number; prefix?: string; suffix?: string }) {
   return (
-    <span ref={ref} className="lp-count">
+    <span className="lp-count">
       {prefix}
-      {n}
+      {to}
       {suffix}
     </span>
   )
