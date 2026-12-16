@@ -509,7 +509,9 @@ describe('salvaguardas do schema', () => {
       order by p.proname`)
     assert.deepEqual(rows, [
       { proname: 'create_account', anon: false },
+      { proname: 'create_followup_account', anon: false },
       { proname: 'create_solo_account', anon: false },
+      { proname: 'followup_register_outcome', anon: false },
       { proname: 'get_broker_media', anon: true },
       { proname: 'get_broker_profile', anon: true },
       { proname: 'get_broker_properties', anon: true },
@@ -522,6 +524,7 @@ describe('salvaguardas do schema', () => {
       { proname: 'platform_list_tenants', anon: false },
       { proname: 'platform_overview', anon: false },
       { proname: 'platform_record_payment', anon: false },
+      { proname: 'platform_set_followup_code', anon: false },
       { proname: 'platform_set_subscription', anon: false },
       { proname: 'platform_tenant_billing', anon: false },
       { proname: 'platform_update_tenant', anon: false },

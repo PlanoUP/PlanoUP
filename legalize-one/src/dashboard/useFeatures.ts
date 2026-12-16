@@ -5,6 +5,8 @@ import { hasCorretorSchema, hasSaasSchema } from './schema'
 
 export interface Features {
   plan: Entitlements | null
+  /** Código do plano no banco (ex.: followup_corretor, que usa outro app). */
+  planCode: string | null
   /** Funil completo, agenda, propostas e painel comercial. */
   crm: boolean
   /** Site/perfil público e publicação de imóveis. */
@@ -25,11 +27,13 @@ export function useFeatures(tenantId: string): Features {
       hasCorretorSchema(),
       hasSaasSchema(),
     ])
-    return { plan: raw ? parseEntitlements(raw) : null, crmSchema, saasSchema }
+    const planCode = typeof (raw as { plan?: unknown } | null)?.plan === 'string' ? ((raw as { plan: string }).plan) : null
+    return { plan: raw ? parseEntitlements(raw) : null, planCode, crmSchema, saasSchema }
   }, `features:${tenantId}`)
   const plan = data?.plan ?? null
   return {
     plan,
+    planCode: data?.planCode ?? null,
     crm: plan ? plan.features.crm : true,
     site: plan ? plan.features.public_site : true,
     crmSchema: data?.crmSchema ?? false,

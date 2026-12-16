@@ -54,6 +54,26 @@ function TenantSwitcher() {
   )
 }
 
+const FOLLOWUP_PLAN = 'followup_corretor'
+const FOLLOWUP_URL = (import.meta.env.VITE_FOLLOWUP_URL as string | undefined) || 'https://followup-corretor.vercel.app'
+
+function FollowupAccount({ onSignOut }: { onSignOut: () => void }) {
+  return (
+    <div className="grid min-h-dvh place-items-center bg-sand px-4">
+      <div className="w-full max-w-md rounded-3xl border border-navy-950/8 bg-white p-8 text-center">
+        <h1 className="font-display text-2xl font-semibold text-navy-950">Sua conta é do Follow-up do Corretor</h1>
+        <p className="mt-3 text-[15px] text-slate">Seus contatos, imóveis e scripts ficam no app do Follow-up. Entre por lá com o mesmo e-mail e senha.</p>
+        <a href={`${FOLLOWUP_URL}/app`} className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-navy-950 px-6 font-semibold text-white">
+          Abrir o Follow-up
+        </a>
+        <button type="button" onClick={onSignOut} className="mt-3 h-11 w-full rounded-full text-[14px] font-semibold text-navy-950 hover:bg-sand">
+          Sair
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function Shell() {
   const auth = useAuth()
   const { current, options } = useWorkspaceState()
@@ -87,6 +107,9 @@ function Shell() {
     () => (current ? countNewLeads(current.tenantId) : Promise.resolve(0)),
     `${current?.tenantId}:${location.pathname}`,
   )
+
+  // Conta do Follow-up do Corretor (produto separado): o painel do Impulsigo não faz parte do plano.
+  if (features.planCode === FOLLOWUP_PLAN && !auth.isPlatformAdmin) return <FollowupAccount onSignOut={() => void auth.signOut()} />
 
   return (
     <div className={cn('min-h-dvh bg-sand pb-20 lg:pb-0', platformView && 'theme-platform')}>
