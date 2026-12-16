@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <!-- Utmify: UTMs + Pixel (Meta 1653830012927284 via Utmify) -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>window.pixelId="6abba196d60658133924f035";</script>
@@ -28,6 +28,10 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.8C1.3 8 3.2 4.5 6.6 4.5c2 0 3.4 1.2 4.4 2.6 1-1.4 2.4-2.6 4.4-2.6 3.4 0 5.3 3.5 3.8 6.7C19 15.600 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
+
+<div class="xmas-bar" id="xmasBar" role="note">
+  <div class="wrap"><span class="xmas-ico" aria-hidden="true">🎄</span><span><strong>Presente de Natal:</strong> louvor personalizado para sua mãe e sua família, entregue em até 24h no WhatsApp.<span class="xmas-deadline" data-xmas-deadline> Peça até <strong>23/12</strong> para receber até <strong>24/12</strong>.</span></span></div>
+</div>
 
 <header class="hdr">
   <div class="wrap">
@@ -49,6 +53,11 @@
         <a class="btn btn-ghost" href="#exemplos">Ouvir exemplos</a>
       </div>
       <p class="hero-note"><svg width="16" height="16" style="color:var(--glow)"><use href="#i-heart"/></svg> A partir de R$ 19,90 • Pagamento único • Entrega em até 24 horas no seu WhatsApp</p>
+      <div class="xmas-card" id="xmasCard">
+        <strong>🎁 Um presente de Natal que ninguém mais vai dar</strong>
+        <p>Um louvor com o nome e a história da sua mãe, do seu filho ou da família inteira, para ouvir juntos neste Natal.</p>
+        <p class="xmas-deadline" data-xmas-deadline><b>Prazo de Natal:</b> com pagamento confirmado até <b>23/12</b>, você recebe até <b>24/12</b> no WhatsApp. No Pix, a confirmação é na hora.</p>
+      </div>
       <div class="trust">
         <span><svg width="14" height="14"><use href="#i-check"/></svg>Letra 100% personalizada</span>
         <span><svg width="14" height="14"><use href="#i-check"/></svg>Entrega em até 24 horas</span>
@@ -73,14 +82,14 @@
         <span class="tag">LOUVE.ME KIDS</span>
         <h3>Uma música feita especialmente para o seu pequeno.</h3>
         <p>Transforme o nome, a personalidade e os momentos especiais do seu filho em músicas que a família vai guardar para sempre.</p>
-        <div class="chips"><span class="chip">Aniversário</span><span class="chip">Nascimento</span><span class="chip">Batizado</span><span class="chip">Hora de dormir</span><span class="chip">Mensagem da família</span></div>
+        <div class="chips"><span class="chip">Natal</span><span class="chip">Aniversário</span><span class="chip">Nascimento</span><span class="chip">Batizado</span><span class="chip">Hora de dormir</span><span class="chip">Mensagem da família</span></div>
         <a class="btn btn-line" href="#criar" data-exp="kids">Quero o Louve.me Kids</a>
       </article>
       <article class="exp story">
         <span class="tag">LOUVE.ME STORY</span>
         <h3>Sua história. Sua fé. Transformadas em música.</h3>
         <p>Transforme histórias de amor, família, gratidão, fé e superação em músicas personalizadas.</p>
-        <div class="chips"><span class="chip">Casamento</span><span class="chip">Aniversário</span><span class="chip">Mãe</span><span class="chip">Pai</span><span class="chip">Homenagem</span><span class="chip">Testemunho</span><span class="chip">Superação</span><span class="chip">Gratidão</span></div>
+        <div class="chips"><span class="chip">Natal</span><span class="chip">Casamento</span><span class="chip">Aniversário</span><span class="chip">Mãe</span><span class="chip">Pai</span><span class="chip">Homenagem</span><span class="chip">Testemunho</span><span class="chip">Superação</span><span class="chip">Gratidão</span></div>
         <a class="btn btn-line" href="#criar" data-exp="story">Quero o Louve.me Story</a>
       </article>
     </div>
@@ -131,6 +140,7 @@
         <div class="field"><label for="recipientName">Nome que deve aparecer na letra *</label><input class="inp" id="recipientName" maxlength="100" autocomplete="off"><p class="err" data-err="recipientName"></p></div>
         <div class="field"><label for="pronunciation">Como pronunciar o nome? (opcional)</label><input class="inp" id="pronunciation" maxlength="150" placeholder="Escreva como se fala"></div>
         <div class="field"><span class="legend" id="l-moment">Qual é a ocasião?</span><div class="opts three" id="o-moment"></div><p class="err" data-err="moment"></p></div>
+        <div class="field" id="f-momentOther" hidden><label for="momentOther">Qual é a ocasião? *</label><input class="inp" id="momentOther" maxlength="80" placeholder="Ex.: Dia das Mães, formatura, bodas de prata"><p class="err" data-err="momentOther"></p></div>
       </div>
 
       <div class="fstep" data-step="2">
@@ -146,7 +156,7 @@
         <div class="field"><span class="legend">Estilo musical</span><div class="opts" id="o-style"></div><p class="err" data-err="style"></p></div>
         <div class="field"><label for="fullName">Seu nome (comprador) *</label><input class="inp" id="fullName" autocomplete="name" maxlength="100"><p class="err" data-err="fullName"></p></div>
         <div class="field"><label for="whatsapp">WhatsApp com DDD *</label><input class="inp" id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="26" placeholder="(11) 99999-9999"><p class="err" data-err="whatsapp"></p></div>
-        <div class="field"><label for="email">E-mail (opcional)</label><input class="inp" id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"><p class="err" data-err="email"></p></div>
+        <div class="field"><label for="email">E-mail *</label><input class="inp" id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com" required><p class="hint">Para o comprovante e a entrega. O pagamento também pede e-mail.</p><p class="err" data-err="email"></p></div>
         <p class="hint">O WhatsApp é usado para acompanhar e entregar o pedido. Você não entra em listas de marketing por preencher.</p>
       </div>
 
@@ -156,7 +166,7 @@
         <div class="field"><span class="legend">Escolha seu plano</span><div class="opts" role="radiogroup" aria-label="Plano" id="o-plan"></div><p class="err" data-err="plan"></p></div>
         <div class="total" id="total" aria-live="polite"></div>
         <p class="hint">+ R$ 0,99 de taxa de serviço no checkout (pagamento à vista). Parcelamento no cartão pode alterar o total.</p>
-        <p class="note" style="margin-top:14px">No pagamento, a Cakto vai pedir seus dados de novo, incluindo CPF para a nota. Leva menos de um minuto.</p>
+        <p class="note" style="margin-top:14px">Atenção: a página de pagamento (Cakto) não recebe os dados deste formulário. Lá você vai digitar de novo <strong>nome, e-mail, celular e CPF</strong> (para a nota). Use o mesmo e-mail e WhatsApp daqui. Leva menos de um minuto, e o <strong>Pix confirma na hora</strong>.</p>
         <p class="hint"><strong>Entrega em até 24 horas no seu WhatsApp</strong>, contadas a partir da confirmação do pagamento.</p>
         <p class="hint" id="premiumNote" hidden>As informações das outras 4 letras do Premium são combinadas com a equipe pelo WhatsApp depois do pagamento.</p>
         <label class="consent"><input type="checkbox" id="consent"><span>Autorizo o uso das informações enviadas para criar e entregar minha música personalizada e concordo com a <a href="/privacidade" target="_blank">Política de Privacidade</a> e os <a href="/termos" target="_blank">Termos de Uso</a>.</span></label>
@@ -294,8 +304,8 @@
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn btn-warm btn-block" href="#criar" data-cta="sticky">Personalizar • R$ 19,90</a></div>
+<div class="sticky" id="sticky"><a class="btn btn-warm btn-block" href="#criar" data-cta="sticky">Personalizar • R$ 19,90 + R$ 0,99 de taxa</a></div>
 
-<script src="/assets/app.js?v=3" defer></script>
+<script src="/assets/app.js?v=4" defer></script>
 </body>
 </html>

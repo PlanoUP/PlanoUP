@@ -52,6 +52,15 @@
     } catch (e) { return url; }
   }
 
+  /* ---------- Natal: prazo e faixa ---------- */
+  (function xmas() {
+    var now = Date.now();
+    var deadline = Date.UTC(2026, 11, 24, 3, 0, 0);   /* 23/12/2026 23:59:59 em Fortaleza (UTC-3) */
+    var over = Date.UTC(2026, 11, 26, 3, 0, 0);       /* depois de 25/12: some a faixa de Natal */
+    if (now >= deadline) document.querySelectorAll("[data-xmas-deadline]").forEach(function (el) { el.hidden = true; });
+    if (now >= over) ["xmasBar", "xmasCard"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
+  })();
+
   /* ---------- players ---------- */
   var current = null;
   function fmt(s) { if (!isFinite(s)) return "0:00"; s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
@@ -86,15 +95,15 @@
   /* ---------- formulário ---------- */
   var STYLES = ["Louvor emocionante", "Worship contemporâneo", "Gospel acústico", "Infantil alegre", "Música de ninar", "Piano emocional", "Gospel pop"];
   var OPT = {
-    kids: { recipient: ["Filho(a)", "Neto(a)", "Afilhado(a)", "Outra criança"], moment: ["Aniversário", "Nascimento", "Batizado", "Hora de dormir", "Mensagem da família", "Outro"],
+    kids: { recipient: ["Filho(a)", "Neto(a)", "Afilhado(a)", "Outra criança"], moment: ["Natal", "Aniversário", "Nascimento", "Batizado", "Hora de dormir", "Mensagem da família", "Outro"],
       style: ["Infantil alegre", "Música de ninar", "Piano emocional", "Gospel acústico"],
       lMoment: "Qual a ocasião da criança?", lAbout: "Como é a criança? O que marca a personalidade dela?", lStory: "Conte uma lembrança e uma mensagem da família *" },
-    story: { recipient: ["Esposo(a)", "Namorado(a)", "Mãe", "Pai", "Família", "Amigo(a)", "Para mim", "Outro"], moment: ["Aniversário", "Casamento", "Homenagem", "Gratidão", "Superação", "Testemunho", "Presente", "Outro"],
+    story: { recipient: ["Esposo(a)", "Namorado(a)", "Mãe", "Pai", "Família", "Amigo(a)", "Para mim", "Outro"], moment: ["Natal", "Aniversário", "Casamento", "Homenagem", "Gratidão", "Superação", "Testemunho", "Presente", "Outro"],
       style: STYLES.filter(function (s) { return s !== "Infantil alegre" && s !== "Música de ninar"; }),
       lMoment: "Qual é a ocasião?", lAbout: "Como é essa pessoa?", lStory: "Conte uma história especial para essa homenagem *" }
   };
   var PH_WORDS = ["Família", "Deus", "Amor", "Gratidão", "Superação"];
-  var d = Object.assign({ experience: "story", recipient: "", recipientName: "", pronunciation: "", moment: "", aboutPerson: "", specialStory: "", feeling: "", words: [], style: "", fullName: "", whatsapp: "", email: "", plan: "" }, get("l", K_DRAFT, {}));
+  var d = Object.assign({ experience: "story", recipient: "", recipientName: "", pronunciation: "", moment: "", momentOther: "", aboutPerson: "", specialStory: "", feeling: "", words: [], style: "", fullName: "", whatsapp: "", email: "", plan: "" }, get("l", K_DRAFT, {}));
   var flow = get("s", K_FLOW, { step: 1, consent: false });
   var step = [1, 2, 3, 4].indexOf(flow.step) > -1 ? flow.step : 1;
   var $ = function (id) { return document.getElementById(id); };
@@ -115,6 +124,7 @@
         if (key === "experience") { setExperience(val); return; }
         d[key] = val; save(); clearErr(key); renderOpts(id, list, key, extra);
         if (key === "plan") renderTotal();
+        if (key === "moment") renderMomentOther(true);
       });
       box.appendChild(b);
     });
@@ -124,7 +134,7 @@
     premium: "Plano Premium · R$ 27,90 — 5 músicas, 3 versões de cada (15 faixas) + Kit Digital"
   };
   function setExperience(x) {
-    if (x !== d.experience) { d.experience = x; d.recipient = ""; d.moment = ""; d.style = ""; }
+    if (x !== d.experience) { d.experience = x; d.recipient = ""; d.moment = ""; d.momentOther = ""; d.style = ""; }
     track("SelectExperience", { experience: x });
     save(); renderAll();
   }
@@ -146,13 +156,19 @@
   $("addWord").addEventListener("click", addWord);
   $("word").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addWord(); } });
 
-  ["recipientName", "pronunciation", "aboutPerson", "specialStory", "feeling", "fullName", "whatsapp", "email"].forEach(function (k) {
+  ["recipientName", "pronunciation", "momentOther", "aboutPerson", "specialStory", "feeling", "fullName", "whatsapp", "email"].forEach(function (k) {
     var el = $(k); el.value = d[k] || "";
     el.addEventListener("input", function () { d[k] = el.value; save(); clearErr(k); });
   });
   $("consent").checked = !!flow.consent;
   $("consent").addEventListener("change", function () { save(); clearErr("consent"); });
 
+  function renderMomentOther(focus) {
+    var on = d.moment === "Outro", f = $("f-momentOther");
+    f.hidden = !on;
+    if (on && focus) $("momentOther").focus();
+  }
+  function momentText() { return d.moment === "Outro" && (d.momentOther || "").trim() ? "Outro: " + d.momentOther.trim() : d.moment; }
   function renderTotal() {
     var t = $("total"), p = d.plan;
     $("premiumNote").hidden = p !== "premium";
@@ -161,7 +177,7 @@
       (p === "basico" ? " Se aceitar o upgrade Premium de " + brl(8) + " oferecido no checkout: " + brl(PRICE.basico + 8 + FEE) + "." : "");
   }
   function renderSummary() {
-    var rows = [["Experiência", d.experience === "kids" ? "Kids" : "Story"], ["Para", d.recipient], ["Nome", d.recipientName + (d.pronunciation ? " (" + d.pronunciation + ")" : "")], ["Ocasião", d.moment], ["História", d.specialStory]];
+    var rows = [["Experiência", d.experience === "kids" ? "Kids" : "Story"], ["Para", d.recipient], ["Nome", d.recipientName + (d.pronunciation ? " (" + d.pronunciation + ")" : "")], ["Ocasião", momentText()], ["História", d.specialStory]];
     if ((d.aboutPerson || "").trim()) rows.push([d.experience === "kids" ? "Como é a criança" : "Como é a pessoa", d.aboutPerson]);
     if ((d.feeling || "").trim()) rows.push(["Mensagem", d.feeling]);
     if (d.words.length) rows.push(["Palavras importantes", d.words.join(", ")]);
@@ -178,7 +194,7 @@
     renderOpts("o-plan", ["basico", "premium"], "plan", "plan");
     $("l-moment").textContent = o().lMoment; $("l-about").textContent = o().lAbout; $("l-story").textContent = o().lStory;
     $("fexp").textContent = "Louve.me " + (d.experience === "kids" ? "Kids" : "Story");
-    renderWords(); renderTotal();
+    renderWords(); renderTotal(); renderMomentOther(false);
     card.querySelectorAll(".fstep").forEach(function (s) { s.classList.toggle("on", +s.dataset.step === step); });
     $("fnum").textContent = step; $("fprog").style.width = step * 25 + "%";
     $("back").disabled = step === 1;
@@ -207,13 +223,15 @@
       if (o().recipient.indexOf(d.recipient) < 0) e.recipient = "Escolha para quem é a música.";
       if (len(d.recipientName) < 2) e.recipientName = "Informe o nome (pelo menos 2 letras).";
       if (o().moment.indexOf(d.moment) < 0) e.moment = "Escolha a ocasião.";
+      else if (d.moment === "Outro" && len(d.momentOther) < 2) e.momentOther = "Escreva qual é a ocasião.";
     }
     if (s === 2 && len(d.specialStory) < 5) e.specialStory = "Conte um pouco mais da história.";
     if (s === 3) {
       if (o().style.indexOf(d.style) < 0) e.style = "Escolha um estilo.";
       if (len(d.fullName) < 2) e.fullName = "Informe seu nome.";
       if (!phone(d.whatsapp)) e.whatsapp = "Número inválido. Use DDD + número, ex.: (11) 99999-9999.";
-      if (len(d.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = "Confira o e-mail ou deixe em branco.";
+      if (!len(d.email)) e.email = "Informe seu e-mail: ele é usado no comprovante e na entrega.";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = "Confira o e-mail.";
     }
     if (s === 4) {
       if (!d.plan) e.plan = "Escolha um plano para continuar.";
@@ -242,7 +260,7 @@
     for (var s = 1; s <= 4; s++) { var e = validate(s); if (Object.keys(e).length) { step = s; renderAll(); showErrs(e); return; } }
     sending = true;
     var btn = $("next"); btn.disabled = true; btn.textContent = "Abrindo o pagamento…";
-    var plan = d.plan, order = Object.assign({}, d, { whatsapp: phone(d.whatsapp), code: code(), createdAt: new Date().toISOString(), utms: Object.assign({}, get("l", K_UTM, {}), get("s", K_UTM, {})) });
+    var plan = d.plan, order = Object.assign({}, d, { whatsapp: phone(d.whatsapp), email: d.email.trim(), moment: momentText(), code: code(), createdAt: new Date().toISOString(), utms: Object.assign({}, get("l", K_UTM, {}), get("s", K_UTM, {})) });
     set("l", K_ORDER, order);
     trackOnce("lead", "Lead", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
     trackOnce("ic:" + plan, "InitiateCheckout", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
