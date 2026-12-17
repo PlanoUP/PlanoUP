@@ -135,6 +135,7 @@ export function CreateAccount() {
     if (mode === 'order' && code.trim().length < 4) return setError('Digite o número do pedido.')
     if (mode === 'order' && !/^\S+@\S+\.\S+$/.test(buyEmail.trim())) return setError('Digite o e-mail usado na compra.')
     if (name.trim().length < 2) return setError('Digite seu nome.')
+    if (mode === 'email' && !wa) return setError('Digite o WhatsApp que você usou na compra, com DDD.')
     if (phone.trim() && !wa) return setError('Confira o WhatsApp: DDD e número.')
     if (!session && !/^\S+@\S+\.\S+$/.test(email.trim())) return setError(mode === 'email' ? 'Digite o e-mail usado na compra.' : 'Digite seu e-mail.')
     if (!session && password.length < 8) return setError('Crie uma senha com pelo menos 8 caracteres.')
@@ -186,7 +187,7 @@ export function CreateAccount() {
         {session
           ? `Você está como ${session.user.email}. Se esse é o e-mail da compra, é só confirmar seus dados.`
           : mode === 'email'
-            ? 'Use o mesmo e-mail que você colocou no pagamento. A compra aprovada libera o acesso na hora, já no plano que você comprou.'
+            ? 'Use o mesmo e-mail e o mesmo WhatsApp que você colocou no pagamento. A compra aprovada libera o acesso na hora, já no plano que você comprou.'
             : 'Crie sua conta com o e-mail que quiser. A compra é confirmada pelos dados abaixo.'}
       </p>
       <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
@@ -199,7 +200,7 @@ export function CreateAccount() {
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={120} required />
         </Field>
         <div className="two">
-          <Field label="WhatsApp">
+          <Field label={mode === 'email' ? 'WhatsApp da compra' : 'WhatsApp'}>
             <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="(84) 99999-0000" />
           </Field>
           <Field label="Cidade">

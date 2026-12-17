@@ -70,3 +70,12 @@ Banco: migration `legalize-one/supabase/migrations/0021_followup_corretor.sql` (
 5. Impulsigo: publicar o aviso que manda contas do Follow-up para este app.
 
 Fotos da demonstração: Pexels (licença livre), em `public/exemplos/`.
+
+## Links de pagamento
+
+Cole o link de checkout de cada oferta da Cakto em `src/checkout-links.ts` (Essencial, Pro e Upgrade) e publique,
+ou defina `VITE_CHECKOUT_URL_ESSENCIAL`, `VITE_CHECKOUT_URL_PRO` e `VITE_CHECKOUT_URL_UPGRADE` na Vercel.
+Só links `https://*.cakto.com.br` são aceitos. Sem link, o botão do plano mostra "Compra abre em breve"
+(o WhatsApp nunca é o botão de compra) e o rodapé não cita a Cakto.
+
+Criar conta pelo e-mail da compra exige também o WhatsApp da compra (o cadastro não confirma e-mail).

@@ -475,6 +475,7 @@ export async function loadAccount(): Promise<{ account: Account | null; plan: st
 export type CreateResult = { ok: true } | { ok: false; message: string }
 const CREATE_ERRORS: Record<string, string> = {
   invalid_code: 'Código de acesso não confere ou já foi usado. Confira e tente de novo.',
+  phone_mismatch: 'O WhatsApp não confere com o da compra. Use o mesmo número que você colocou no pagamento, ou fale com o suporte.',
   no_order: 'Não achamos compra aprovada com esse número de pedido e esse e-mail. Confira os dois no e-mail de confirmação da Cakto.',
   no_purchase: 'Ainda não encontramos compra aprovada para este e-mail. Use o mesmo e-mail do checkout. No Pix, a confirmação leva alguns segundos: espere um pouco e toque de novo.',
   too_many_attempts: 'Muitas tentativas seguidas. Espere uma hora ou fale com o suporte.',

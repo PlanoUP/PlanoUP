@@ -2,7 +2,7 @@ import { BellRing, CalendarCheck, Check, CheckCheck, ChevronDown, Home, MessageC
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Brand } from '../components/Brand.tsx'
-import { PRODUCT, supportLink } from '../config.ts'
+import { anySalesOpen, PRODUCT, supportLink } from '../config.ts'
 import { Footer } from './Footer.tsx'
 import { Buy, Count, Phone, PhoneShow, ScrollProgress, Ticker, Words, reduced, useInView, useReveal, useUtmify, type Screen } from './parts.tsx'
 import './landing.css'
@@ -114,7 +114,7 @@ const FAQ: [string, string][] = [
   ['Posso exportar meus dados?', 'Sim, a qualquer momento. Em "Mais", baixe contatos e imóveis em planilha que abre no Excel e no Google Planilhas.'],
   ['Eu já uso planilha. Vale a pena?', 'A planilha guarda, mas não lembra você de chamar ninguém. Aqui o retorno de cada cliente fica marcado e aparece no dia certo, com a mensagem pronta.'],
   ['O app manda mensagem sozinho?', 'Não. Ele abre o seu WhatsApp com a mensagem pronta e você aperta enviar. A conversa continua sua, do seu número, como você já faz hoje.'],
-  ['Como recebo o acesso?', 'Depois do pagamento aprovado, crie sua conta com o mesmo e-mail da compra e pronto: o acesso é liberado na hora, já no plano que você comprou. No Pix, a confirmação leva poucos segundos.'],
+  ['Como recebo o acesso?', 'Depois do pagamento aprovado, crie sua conta com o mesmo e-mail e o mesmo WhatsApp que você usou na compra: o acesso é liberado na hora, já no plano que você comprou. No Pix, a confirmação leva poucos segundos.'],
   ['Qual a diferença entre o Essencial e o Pro?', `O Essencial é o sistema de follow-up completo: Hoje, funil, imóveis, scripts, painel e planilha. O Pro tem tudo isso e mais um site de corretor seu, com os imóveis do app aparecendo sozinhos, formulário que joga os contatos no seu funil, 12 scripts extras de captação e reativação e prioridade no suporte.`],
   ['Posso começar no Essencial e passar para o Pro depois?', `Pode. Você paga só a diferença de R$ ${PRODUCT.priceUpgrade} e nada se perde: contatos, imóveis e scripts continuam onde estão. Os imóveis cadastrados já aparecem no site.`],
   ['Tem mensalidade?', `Não. Os dois planos são pagamento único: R$ ${PRODUCT.price} ou R$ ${PRODUCT.pricePro}.`],
@@ -435,6 +435,7 @@ export default function Landing() {
           </h2>
           <p className="lp-lead" data-reveal>
             Os dois têm acesso na hora, celular e computador, Pix ou cartão{PRODUCT.installments ? ` em até ${PRODUCT.installments}x` : ''} e garantia de 7 dias.
+            {!anySalesOpen() && ' A compra pela página abre em breve; enquanto isso, teste a demonstração à vontade.'}
           </p>
           <div className="lp-plans">
             <article className="lp-plan" data-reveal aria-labelledby="plan-ess">

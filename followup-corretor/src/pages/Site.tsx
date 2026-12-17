@@ -2,7 +2,7 @@ import { Check, Copy, ExternalLink, Globe, MessageCircle, Sparkles } from 'lucid
 import { useEffect, useState, type FormEvent } from 'react'
 import { useStore } from '../app/store.tsx'
 import { Field, Loading } from '../components/ui.tsx'
-import { checkoutHref, PRODUCT } from '../config.ts'
+import { checkoutHref, PRODUCT, supportLink } from '../config.ts'
 import type { SiteSettings } from '../data/types.ts'
 
 /** Tela de upgrade para o Pro (Essencial). Paga a diferença; nada é perdido. */
@@ -10,7 +10,7 @@ export function Upgrade({ compact }: { compact?: boolean }) {
   const { repo, toast } = useStore()
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
-  const { href, external } = checkoutHref('upgrade')
+  const href = checkoutHref('upgrade')
   async function claim() {
     setBusy(true)
     setMsg('')
@@ -55,9 +55,15 @@ export function Upgrade({ compact }: { compact?: boolean }) {
         Pague só a diferença: <strong>R$ {PRODUCT.priceUpgrade}</strong>, uma vez. Seus contatos, imóveis e scripts continuam onde estão.
       </p>
       <div className="btn-row">
-        <a className="btn" href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          Fazer upgrade por R$ {PRODUCT.priceUpgrade}
-        </a>
+        {href ? (
+          <a className="btn" href={href}>
+            Fazer upgrade por R$ {PRODUCT.priceUpgrade}
+          </a>
+        ) : (
+          <a className="btn btn-quiet" href={supportLink('Olá! Quero fazer o upgrade para o Pro do Follow-up do Corretor.')} target="_blank" rel="noreferrer">
+            Upgrade abre em breve: falar no WhatsApp
+          </a>
+        )}
         {!repo.demo && (
           <button type="button" className="btn btn-quiet" onClick={() => void claim()} disabled={busy}>
             {busy ? 'Conferindo…' : 'Já paguei o upgrade'}

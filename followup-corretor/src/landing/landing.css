@@ -1533,3 +1533,27 @@
     transform: none;
   }
 }
+
+/* Plano sem link de pagamento ainda: botão parado, sem prometer checkout */
+.lp-soon-wrap {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.lp-buy.lp-buy-soon {
+  width: 100%;
+  background: transparent;
+  color: var(--tinta-2);
+  border: 2px dashed var(--linha-forte, #b9c7bf);
+  box-shadow: none;
+  cursor: default;
+}
+.lp-buy.lp-buy-soon:hover {
+  background: transparent;
+  transform: none;
+}
+.lp-soon-note {
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--mata);
+}

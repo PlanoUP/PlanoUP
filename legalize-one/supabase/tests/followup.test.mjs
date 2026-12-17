@@ -223,7 +223,11 @@ describe('Follow-up do Corretor', () => {
     test('compra aprovada no e-mail da conta cria a conta, uma vez só', async () => {
       assert.equal(await record('ped-1', 'purchase_approved', 'BUYER@example.com'), 'paid')
       assert.equal(await record('ped-1', 'purchase_approved', 'buyer@example.com'), 'paid')
-      const r = await redeem('buyer', '', 'Comprador Teste')
+      // Só o e-mail não basta: com outro WhatsApp (ou sem), a compra não é usada.
+      assert.deepEqual(await redeem('buyer', '', 'Intruso', '84911112222'), { ok: false, error: 'phone_mismatch' })
+      assert.deepEqual(await redeem('buyer', '', 'Intruso', null), { ok: false, error: 'phone_mismatch' })
+      assert.equal((await one(`select redeemed_by from private.followup_purchases where order_id = 'ped-1'`)).redeemed_by, null)
+      const r = await redeem('buyer', '', 'Comprador Teste', '(84) 9 9999-0000')
       assert.equal(r.ok, true)
       const p = await one(`select redeemed_by, tenant_id from private.followup_purchases where order_id = 'ped-1'`)
       assert.equal(p.redeemed_by, U.buyer)

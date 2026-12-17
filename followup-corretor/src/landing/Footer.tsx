@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { Brand } from '../components/Brand.tsx'
-import { PRODUCT, supportLink, supportPhoneLabel } from '../config.ts'
+import { anySalesOpen, PRODUCT, supportLink, supportPhoneLabel } from '../config.ts'
 
 /** Rodapé de confiança: responsável, suporte, reembolso, termos e privacidade. */
 export function Footer() {
@@ -20,7 +20,7 @@ export function Footer() {
               </>
             )}
           </p>
-          <p className="lp-foot-pay">Pagamento processado pela Cakto. Não recebemos os dados do seu cartão.</p>
+          {anySalesOpen() && <p className="lp-foot-pay">Pagamento processado pela Cakto. Não recebemos os dados do seu cartão.</p>}
         </div>
         <nav aria-label="Ajuda">
           <h2>Ajuda</h2>

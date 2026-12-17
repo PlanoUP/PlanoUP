@@ -1,3 +1,5 @@
+import { CHECKOUT_LINKS } from './checkout-links.ts'
+
 /** Dados públicos do produto. Valores vêm das variáveis do projeto na Vercel (ver .env.example). */
 const env = (k: string) => ((import.meta.env[k] as string | undefined) ?? '').trim()
 
@@ -7,9 +9,9 @@ export const PRODUCT = {
   pricePro: 197,
   priceUpgrade: 100,
   /** Links das ofertas na Cakto (pay.cakto.com.br/...): Essencial, Pro e upgrade Essencial → Pro. */
-  checkoutUrl: env('VITE_CHECKOUT_URL_ESSENCIAL') || env('VITE_CHECKOUT_URL'),
-  checkoutPro: env('VITE_CHECKOUT_URL_PRO'),
-  checkoutUpgrade: env('VITE_CHECKOUT_URL_UPGRADE'),
+  checkoutUrl: env('VITE_CHECKOUT_URL_ESSENCIAL') || env('VITE_CHECKOUT_URL') || CHECKOUT_LINKS.essencial.trim(),
+  checkoutPro: env('VITE_CHECKOUT_URL_PRO') || CHECKOUT_LINKS.pro.trim(),
+  checkoutUpgrade: env('VITE_CHECKOUT_URL_UPGRADE') || CHECKOUT_LINKS.upgrade.trim(),
   /** ID do pixel da Utmify. */
   utmifyPixelId: env('VITE_UTMIFY_PIXEL_ID'),
   /** WhatsApp de suporte, só números com DDI (ex.: 5584999990000). */
@@ -29,20 +31,32 @@ export function supportLink(text = 'Olá! Preciso de ajuda com o Follow-up do Co
 }
 
 export type PlanId = 'essencial' | 'pro' | 'upgrade'
-/** Link de compra do plano, levando as UTMs da visita. Sem link configurado: WhatsApp de vendas. */
-export function checkoutHref(plan: PlanId, search = ''): { href: string; external: boolean } {
-  const url = plan === 'pro' ? PRODUCT.checkoutPro : plan === 'upgrade' ? PRODUCT.checkoutUpgrade : PRODUCT.checkoutUrl
-  const label = plan === 'pro' ? `o plano Pro (R$ ${PRODUCT.pricePro})` : plan === 'upgrade' ? `o upgrade para o Pro (R$ ${PRODUCT.priceUpgrade})` : `o plano Essencial (R$ ${PRODUCT.price})`
-  if (!url) return { href: supportLink(`Olá! Quero comprar ${label} do Follow-up do Corretor.`), external: true }
+const checkoutUrlOf = (plan: PlanId) =>
+  plan === 'pro' ? PRODUCT.checkoutPro : plan === 'upgrade' ? PRODUCT.checkoutUpgrade : PRODUCT.checkoutUrl
+
+/** Só aceita link https da Cakto; qualquer outra coisa conta como "sem link". */
+function validCheckout(url: string): URL | null {
   try {
     const u = new URL(url)
-    new URLSearchParams(search).forEach((v, k) => {
-      if (/^(utm_[a-z]+|src|sck|xcod|fbclid|gclid)$/i.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v)
-    })
-    return { href: u.toString(), external: false }
+    return u.protocol === 'https:' && /(^|\.)cakto\.com\.br$/i.test(u.hostname) ? u : null
   } catch {
-    return { href: url, external: false }
+    return null
   }
+}
+
+/** A venda daquele plano está aberta (há link da Cakto configurado). */
+export const salesOpen = (plan: PlanId) => validCheckout(checkoutUrlOf(plan)) !== null
+/** Alguma oferta está à venda: só então a página cita a Cakto como forma de pagamento. */
+export const anySalesOpen = () => salesOpen('essencial') || salesOpen('pro')
+
+/** Link de compra do plano na Cakto, levando as UTMs da visita. Sem link configurado: null (o botão vira "em breve"). */
+export function checkoutHref(plan: PlanId, search = ''): string | null {
+  const u = validCheckout(checkoutUrlOf(plan))
+  if (!u) return null
+  new URLSearchParams(search).forEach((v, k) => {
+    if (/^(utm_[a-z]+|src|sck|xcod|fbclid|gclid)$/i.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v)
+  })
+  return u.toString()
 }
 export const supportPhoneLabel = (() => {
   const d = PRODUCT.supportWhatsapp.replace(/^55/, '')

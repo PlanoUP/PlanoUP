@@ -268,6 +268,11 @@ begin
     if v_purchase.order_id is null then
       return jsonb_build_object('ok', false, 'error', 'no_purchase');
     end if;
+    -- O e-mail sozinho não basta (o cadastro não confirma e-mail): o WhatsApp precisa ser o da compra.
+    if v_purchase.phone is not null and char_length(v_purchase.phone) >= 8
+       and (v_phone is null or right(v_phone, 8) <> right(v_purchase.phone, 8)) then
+      return jsonb_build_object('ok', false, 'error', 'phone_mismatch');
+    end if;
     v_plan := v_purchase.plan_code;
   end if;
 

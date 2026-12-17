@@ -1,12 +1,29 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { checkoutHref, PRODUCT, type PlanId } from '../config.ts'
+import { checkoutHref, PRODUCT, supportLink, type PlanId } from '../config.ts'
 
-/** Botão de compra do plano (link da Cakto com as UTMs da visita; sem link, WhatsApp de vendas). */
+/**
+ * Botão de compra do plano: vai para o checkout da Cakto com as UTMs da visita.
+ * Sem link configurado, não leva a lugar nenhum: mostra "Compra abre em breve" e um aviso pelo WhatsApp
+ * separado (o WhatsApp nunca é o botão de compra).
+ */
 export function Buy({ plan = 'essencial', label, className = '' }: { plan?: PlanId; label?: string; className?: string }) {
-  const { href, external } = useMemo(() => checkoutHref(plan, window.location.search), [plan])
+  const href = useMemo(() => checkoutHref(plan, window.location.search), [plan])
   const text = label ?? (plan === 'pro' ? `Quero o Pro por R$ ${PRODUCT.pricePro}` : `Quero o Essencial por R$ ${PRODUCT.price}`)
+  if (!href) {
+    const name = plan === 'pro' ? 'Pro' : 'Essencial'
+    return (
+      <div className="lp-soon-wrap">
+        <span className={`lp-buy lp-buy-soon ${className.replace(/lp-shine\S*/g, '')}`} role="note" aria-disabled="true">
+          Compra abre em breve
+        </span>
+        <a className="lp-soon-note" href={supportLink(`Olá! Quero ser avisado quando o plano ${name} do Follow-up do Corretor abrir.`)} target="_blank" rel="noreferrer">
+          Quero ser avisado quando abrir
+        </a>
+      </div>
+    )
+  }
   return (
-    <a className={`lp-buy ${className}`} href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+    <a className={`lp-buy ${className}`} href={href}>
       {text}
     </a>
   )
