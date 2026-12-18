@@ -249,3 +249,5 @@ textarea.inp{resize:vertical}
 .order-code p{font-size:.88rem;line-height:1.5;margin:0}
 .hero-note strong{color:var(--glow)}
 .fee strong{font-weight:700}
+.proof{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:999px;border:1px solid oklch(79% .14 62/.45);background:oklch(79% .14 62/.12);color:var(--ink-fg);font-size:.88rem}
+.proof strong{color:var(--glow);font-family:var(--display);font-size:1.02rem}
