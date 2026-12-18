@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;letter-spac
 
 /* hero */
 .hero{background:var(--g-ink);color:var(--ink-fg);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url(https://louveme.lovable.app/assets/textura-ondas-O6bNInib.jpg) center/cover;opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:url("/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Ftextura-ondas-O6bNInib.jpg&w=1080&q=50") center/cover;opacity:.12;mix-blend-mode:screen;pointer-events:none}
 .hero .wrap{position:relative;display:grid;gap:40px;padding-top:44px;padding-bottom:64px}
 @media(min-width:960px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:72px;padding-bottom:96px}}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid oklch(97% .012 85/.15);background:oklch(97% .012 85/.05);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -238,3 +238,14 @@ textarea.inp{resize:vertical}
 .xmas-card b{color:var(--glow)}
 [hidden]{display:none!important}
 .sticky .btn{font-size:.78rem;letter-spacing:.02em;padding:15px 16px}
+
+/* placeholder da foto do hero enquanto carrega */
+.hero-img{background:radial-gradient(120% 90% at 30% 20%,oklch(45% .09 60/.55),transparent 60%),linear-gradient(160deg,oklch(32% .07 300),oklch(22% .05 290))}
+.hero-img img{opacity:0;transition:opacity .35s ease}
+.hero-img img.ok{opacity:1}
+.order-code{margin:0 0 16px;padding:14px 16px;border-radius:var(--r);border:1px dashed oklch(79% .14 62/.6);background:oklch(97% .02 85/.5)}
+.order-code>span{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.order-code strong{display:block;font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;margin:2px 0 6px}
+.order-code p{font-size:.88rem;line-height:1.5;margin:0}
+.hero-note strong{color:var(--glow)}
+.fee strong{font-weight:700}

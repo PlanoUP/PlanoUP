@@ -14,7 +14,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="preload" as="image" href="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=828&amp;q=70" imagesrcset="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=640&amp;q=70 640w, /_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=828&amp;q=70 828w, /_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=1080&amp;q=70 1080w" imagesizes="(min-width: 960px) 480px, 92vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <!-- Utmify: UTMs + Pixel (Meta 1653830012927284 via Utmify) -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>window.pixelId="6abba196d60658133924f035";</script>
@@ -52,7 +53,7 @@
         <a class="btn btn-warm" href="#criar" data-cta="hero">Personalizar minha música</a>
         <a class="btn btn-ghost" href="#exemplos">Ouvir exemplos</a>
       </div>
-      <p class="hero-note"><svg width="16" height="16" style="color:var(--glow)"><use href="#i-heart"/></svg> A partir de R$ 19,90 • Pagamento único • Entrega em até 24 horas no seu WhatsApp</p>
+      <p class="hero-note"><svg width="16" height="16" style="color:var(--glow)"><use href="#i-heart"/></svg> A partir de R$ 19,90 (total com taxa: R$ 20,89) • Pagamento único • Entrega em até 24h no WhatsApp • <strong>Garantia de 7 dias</strong></p>
       <div class="xmas-card" id="xmasCard">
         <strong>🎁 Um presente de Natal que ninguém mais vai dar</strong>
         <p>Um louvor com o nome e a história da sua mãe, do seu filho ou da família inteira, para ouvir juntos neste Natal.</p>
@@ -65,7 +66,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-img"><img src="https://louveme.lovable.app/assets/hero-familia-Ca-z0Tu3.jpg" alt="Mãe e filha ouvindo juntas um louvor personalizado em casa" fetchpriority="high"></div>
+      <div class="hero-img"><img src="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=828&amp;q=70" srcset="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=640&amp;q=70 640w, /_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=828&amp;q=70 828w, /_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fhero-familia-Ca-z0Tu3.jpg&amp;w=1080&amp;q=70 1080w" sizes="(min-width: 960px) 480px, 92vw" width="828" height="1035" alt="Mãe e filha ouvindo juntas um louvor personalizado em casa" fetchpriority="high" decoding="async"></div>
       <div class="player" data-src="/media/alice-presente-de-deus.mp3" data-name="Alice, Presente de Deus">
         <button class="play" aria-label="Tocar Alice, Presente de Deus"><svg><use href="#i-play"/></svg></button>
         <div class="pinfo"><div class="ptitle">Alice, Presente de Deus</div><div class="ptag">Louve.me Kids • Homenagem</div><div class="pbar"><i class="pfill"></i></div><div class="ptime"><span class="pcur">0:00</span><span class="pdur">2:19</span></div></div>
@@ -137,7 +138,7 @@
         <h3>Destinatário e nome</h3>
         <div class="field"><span class="legend">Qual experiência?</span><div class="opts" role="radiogroup" aria-label="Experiência" id="o-exp"></div></div>
         <div class="field"><span class="legend">Para quem é a música?</span><div class="opts three" id="o-recipient"></div><p class="err" data-err="recipient"></p></div>
-        <div class="field"><label for="recipientName">Nome que deve aparecer na letra *</label><input class="inp" id="recipientName" maxlength="100" autocomplete="off"><p class="err" data-err="recipientName"></p></div>
+        <div class="field"><label for="recipientName">Nome que deve aparecer na letra *</label><input class="inp" id="recipientName" maxlength="100" autocomplete="off" placeholder="Nome de quem vai receber o louvor"><p class="err" data-err="recipientName"></p></div>
         <div class="field"><label for="pronunciation">Como pronunciar o nome? (opcional)</label><input class="inp" id="pronunciation" maxlength="150" placeholder="Escreva como se fala"></div>
         <div class="field"><span class="legend" id="l-moment">Qual é a ocasião?</span><div class="opts three" id="o-moment"></div><p class="err" data-err="moment"></p></div>
         <div class="field" id="f-momentOther" hidden><label for="momentOther">Qual é a ocasião? *</label><input class="inp" id="momentOther" maxlength="80" placeholder="Ex.: Dia das Mães, formatura, bodas de prata"><p class="err" data-err="momentOther"></p></div>
@@ -145,16 +146,16 @@
 
       <div class="fstep" data-step="2">
         <h3>História e palavras importantes</h3>
-        <div class="field"><label for="aboutPerson" id="l-about">Como é essa pessoa?</label><textarea class="inp" id="aboutPerson" rows="3" maxlength="1000"></textarea></div>
+        <div class="field"><label for="aboutPerson" id="l-about">Como é essa pessoa?</label><textarea class="inp" id="aboutPerson" rows="3" maxlength="1000" placeholder="Jeito, qualidades, o que a pessoa ama"></textarea></div>
         <div class="field"><label for="specialStory" id="l-story">Conte uma história especial para essa homenagem *</label><textarea class="inp" id="specialStory" rows="5" maxlength="2000" placeholder="Ex.: como vocês se conheceram, um momento marcante, o que essa pessoa representa…"></textarea><p class="err" data-err="specialStory"></p></div>
-        <div class="field"><label for="feeling">Que mensagem você quer transmitir? (opcional)</label><textarea class="inp" id="feeling" rows="2" maxlength="500"></textarea></div>
+        <div class="field"><label for="feeling">Que mensagem você quer transmitir? (opcional)</label><textarea class="inp" id="feeling" rows="2" maxlength="500" placeholder="O que você quer que ela sinta ao ouvir"></textarea></div>
         <div class="field"><label for="word">Palavras importantes (opcional)</label><div class="words"><input class="inp" id="word" maxlength="80" placeholder="Digite uma palavra"><button type="button" class="btn btn-line" id="addWord" style="padding:12px 16px">Adicionar</button></div><div class="wlist" id="wlist"></div><p class="hint">Ex.: um apelido, um versículo, uma frase que vocês sempre dizem.</p></div>
       </div>
 
       <div class="fstep" data-step="3">
         <h3>Estilo e dados para entrega</h3>
         <div class="field"><span class="legend">Estilo musical</span><div class="opts" id="o-style"></div><p class="err" data-err="style"></p></div>
-        <div class="field"><label for="fullName">Seu nome (comprador) *</label><input class="inp" id="fullName" autocomplete="name" maxlength="100"><p class="err" data-err="fullName"></p></div>
+        <div class="field"><label for="fullName">Seu nome (comprador) *</label><input class="inp" id="fullName" autocomplete="name" maxlength="100" placeholder="Seu nome completo"><p class="err" data-err="fullName"></p></div>
         <div class="field"><label for="whatsapp">WhatsApp com DDD *</label><input class="inp" id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="26" placeholder="(11) 99999-9999"><p class="err" data-err="whatsapp"></p></div>
         <div class="field"><label for="email">E-mail *</label><input class="inp" id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com" required><p class="hint">Para o comprovante e a entrega. O pagamento também pede e-mail.</p><p class="err" data-err="email"></p></div>
         <p class="hint">O WhatsApp é usado para acompanhar e entregar o pedido. Você não entra em listas de marketing por preencher.</p>
@@ -162,11 +163,12 @@
 
       <div class="fstep" data-step="4">
         <h3>Sua história está pronta para virar música.</h3>
+        <div class="order-code"><span>Código do seu pedido</span><strong id="orderCode">LM-·····</strong><p>Sua história<span id="orderWhoWrap"> para <b id="orderWho"></b></span> fica guardada neste aparelho com esse código. Depois de pagar, você volta para a nossa página e envia tudo pelo WhatsApp com 1 toque, já preenchido com o código. É assim que ligamos o pagamento ao seu pedido. Se quiser, anote o código.</p></div>
         <dl class="summary" id="summary"></dl>
         <div class="field"><span class="legend">Escolha seu plano</span><div class="opts" role="radiogroup" aria-label="Plano" id="o-plan"></div><p class="err" data-err="plan"></p></div>
         <div class="total" id="total" aria-live="polite"></div>
         <p class="hint">+ R$ 0,99 de taxa de serviço no checkout (pagamento à vista). Parcelamento no cartão pode alterar o total.</p>
-        <p class="note" style="margin-top:14px">Atenção: a página de pagamento (Cakto) não recebe os dados deste formulário. Lá você vai digitar de novo <strong>nome, e-mail, celular e CPF</strong> (para a nota). Use o mesmo e-mail e WhatsApp daqui. Leva menos de um minuto, e o <strong>Pix confirma na hora</strong>.</p>
+        <p class="note" style="margin-top:14px">Na próxima tela (Cakto), o pagamento não recebe os dados deste formulário. Lá você vai digitar de novo <strong>nome, e-mail, celular e CPF</strong> (para a nota). Use o mesmo e-mail e WhatsApp daqui. Leva menos de um minuto, e o <strong>Pix confirma na hora</strong>.</p>
         <p class="hint"><strong>Entrega em até 24 horas no seu WhatsApp</strong>, contadas a partir da confirmação do pagamento.</p>
         <p class="hint" id="premiumNote" hidden>As informações das outras 4 letras do Premium são combinadas com a equipe pelo WhatsApp depois do pagamento.</p>
         <label class="consent"><input type="checkbox" id="consent"><span>Autorizo o uso das informações enviadas para criar e entregar minha música personalizada e concordo com a <a href="/privacidade" target="_blank">Política de Privacidade</a> e os <a href="/termos" target="_blank">Termos de Uso</a>.</span></label>
@@ -190,7 +192,7 @@
       <div class="plan-card">
         <div class="plan-name">Plano Básico</div>
         <div class="price">R$ 19,90 <small>pagamento único</small></div>
-        <div class="fee">+ R$ 0,99 de taxa no checkout · total R$ 20,89</div>
+        <div class="fee">+ R$ 0,99 de taxa = <strong>R$ 20,89 hoje</strong> · Garantia de 7 dias</div>
         <p class="plan-tag">Sua história transformada em música.</p>
         <div class="big-num"><strong>1 música personalizada</strong>em 3 versões para você escolher a que mais combina com a sua história.</div>
         <ul class="ticks"><li>1 música personalizada</li><li>3 versões da mesma música</li><li>Letra 100% personalizada</li><li>Capa personalizada</li><li>E-book “Para Alguém Especial”: 5 mensagens para acompanhar sua homenagem</li><li>Entrega digital e atendimento pelo WhatsApp</li></ul>
@@ -200,7 +202,7 @@
         <span class="badge">PACOTE COMPLETO</span>
         <div class="plan-name">Plano Premium</div>
         <div class="price">R$ 27,90 <small>pagamento único</small></div>
-        <div class="fee">+ R$ 0,99 de taxa no checkout · total R$ 28,89</div>
+        <div class="fee">+ R$ 0,99 de taxa = <strong>R$ 28,89 hoje</strong> · Garantia de 7 dias</div>
         <p class="plan-tag">Transforme sua história em uma experiência completa.</p>
         <div class="big-num"><strong>5 músicas × 3 versões = 15 faixas</strong>Cinco composições, três interpretações de cada uma.</div>
         <ul class="ticks"><li>5 músicas personalizadas</li><li>3 versões de cada (15 faixas no total)</li><li>Capas personalizadas</li><li>Todos os benefícios do Básico</li><li>Link para pasta organizada pelo WhatsApp</li><li>+ Kit Digital Exclusivo LOUVE.ME (5 materiais)</li></ul>
@@ -250,7 +252,7 @@
 
 <section class="sec">
   <div class="wrap split">
-    <img src="https://louveme.lovable.app/assets/story-wNNjD90C.jpg" alt="Família reunida ouvindo uma música personalizada" loading="lazy">
+    <img src="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fstory-wNNjD90C.jpg&amp;w=1080&amp;q=70" srcset="/_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fstory-wNNjD90C.jpg&amp;w=640&amp;q=70 640w, /_vercel/image?url=https%3A%2F%2Flouveme.lovable.app%2Fassets%2Fstory-wNNjD90C.jpg&amp;w=1080&amp;q=70 1080w" sizes="(min-width: 960px) 560px, 92vw" alt="Família reunida ouvindo uma música personalizada" loading="lazy">
     <div>
       <span class="eyebrow">Entrega</span>
       <h2 class="sec-title">Suas músicas, prontas para ouvir e guardar.</h2>
@@ -306,6 +308,6 @@
 
 <div class="sticky" id="sticky"><a class="btn btn-warm btn-block" href="#criar" data-cta="sticky">Personalizar • R$ 19,90 + R$ 0,99 de taxa</a></div>
 
-<script src="/assets/app.js?v=4" defer></script>
+<script src="/assets/app.js?v=5" defer></script>
 </body>
 </html>

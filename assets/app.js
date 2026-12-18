@@ -7,7 +7,7 @@
   var PRICE = { basico: 19.9, premium: 27.9 };
   var FEE = 0.99;
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid", "xcod"];
-  var K_UTM = "louveme:utms", K_ONCE = "louveme:track-once", K_DRAFT = "louveme:draft:v2", K_FLOW = "louveme:flow:v2", K_ORDER = "louveme:pedido";
+  var K_UTM = "louveme:utms", K_ONCE = "louveme:track-once", K_DRAFT = "louveme:draft:v3", K_FLOW = "louveme:flow:v2", K_ORDER = "louveme:pedido";
 
   function store(s) { try { return s === "l" ? window.localStorage : window.sessionStorage; } catch (e) { return null; } }
   function get(s, k, d) { try { var v = store(s).getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -51,6 +51,12 @@
       return u.toString();
     } catch (e) { return url; }
   }
+
+  /* ---------- foto do hero: aparece suave, sem bloco vazio ---------- */
+  document.querySelectorAll(".hero-img img").forEach(function (im) {
+    var ok = function () { im.classList.add("ok"); };
+    if (im.complete && im.naturalWidth) ok(); else { im.addEventListener("load", ok); im.addEventListener("error", ok); }
+  });
 
   /* ---------- Natal: prazo e faixa ---------- */
   (function xmas() {
@@ -103,14 +109,15 @@
       lMoment: "Qual é a ocasião?", lAbout: "Como é essa pessoa?", lStory: "Conte uma história especial para essa homenagem *" }
   };
   var PH_WORDS = ["Família", "Deus", "Amor", "Gratidão", "Superação"];
-  var d = Object.assign({ experience: "story", recipient: "", recipientName: "", pronunciation: "", moment: "", momentOther: "", aboutPerson: "", specialStory: "", feeling: "", words: [], style: "", fullName: "", whatsapp: "", email: "", plan: "" }, get("l", K_DRAFT, {}));
+  var d = Object.assign({ experience: "story", recipient: "", recipientName: "", pronunciation: "", moment: "", momentOther: "", aboutPerson: "", specialStory: "", feeling: "", words: [], style: "", fullName: "", whatsapp: "", email: "", plan: "", code: "" }, get("s", K_DRAFT, {}));
+  try { window.localStorage.removeItem("louveme:draft:v2"); window.localStorage.removeItem("louveme:draft:v3"); } catch (e) {}
   var flow = get("s", K_FLOW, { step: 1, consent: false });
   var step = [1, 2, 3, 4].indexOf(flow.step) > -1 ? flow.step : 1;
   var $ = function (id) { return document.getElementById(id); };
   var card = $("fcard");
   if (!card) return;
 
-  function save() { set("l", K_DRAFT, d); set("s", K_FLOW, { step: step, consent: $("consent").checked }); }
+  function save() { set("s", K_DRAFT, d); set("s", K_FLOW, { step: step, consent: $("consent").checked }); }
   function o() { return OPT[d.experience]; }
 
   function renderOpts(id, list, key, extra) {
@@ -140,7 +147,7 @@
   }
   function renderWords() {
     var box = $("wlist"); box.innerHTML = "";
-    if (!d.words.length) { PH_WORDS.forEach(function (w) { var s = document.createElement("span"); s.className = "wchip ph"; s.textContent = w; box.appendChild(s); }); return; }
+    if (!d.words.length) return;
     d.words.forEach(function (w) {
       var s = document.createElement("span"); s.className = "wchip"; s.textContent = w;
       var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Remover " + w); x.textContent = "×";
@@ -200,7 +207,7 @@
     $("back").disabled = step === 1;
     $("next").textContent = step < 4 ? "Continuar →" : "Finalizar meu pedido →";
     $("ftip").textContent = step === 4 ? "Depois de finalizar, você segue para o pagamento seguro da Cakto." : "Rascunho salvo neste aparelho enquanto você preenche.";
-    if (step === 4) renderSummary();
+    if (step === 4) { if (!d.code) { d.code = code(); save(); } renderSummary(); $("orderCode").textContent = d.code; $("orderWho").textContent = (d.recipientName || "").trim(); }
   }
 
   function clearErr(k) { var e = card.querySelector('[data-err="' + k + '"]'); if (e) { e.textContent = ""; e.classList.remove("on"); } }
@@ -260,11 +267,13 @@
     for (var s = 1; s <= 4; s++) { var e = validate(s); if (Object.keys(e).length) { step = s; renderAll(); showErrs(e); return; } }
     sending = true;
     var btn = $("next"); btn.disabled = true; btn.textContent = "Abrindo o pagamento…";
-    var plan = d.plan, order = Object.assign({}, d, { whatsapp: phone(d.whatsapp), email: d.email.trim(), moment: momentText(), code: code(), createdAt: new Date().toISOString(), utms: Object.assign({}, get("l", K_UTM, {}), get("s", K_UTM, {})) });
+    var plan = d.plan, order = Object.assign({}, d, { whatsapp: phone(d.whatsapp), email: d.email.trim(), moment: momentText(), code: d.code || code(), createdAt: new Date().toISOString(), utms: Object.assign({}, get("l", K_UTM, {}), get("s", K_UTM, {})) });
     set("l", K_ORDER, order);
-    trackOnce("lead", "Lead", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
-    trackOnce("ic:" + plan, "InitiateCheckout", { content_name: plan, value: PRICE[plan], currency: "BRL" }, true);
-    track("GoToCheckout", { plan: plan, value: PRICE[plan], currency: "BRL" });
+    var total = Math.round((PRICE[plan] + FEE) * 100) / 100;   /* total com a taxa: 20,89 / 28,89 */
+    trackOnce("lead", "Lead", { content_name: plan, value: total, currency: "BRL" }, true);
+    /* InitiateCheckout do pixel 1653830012927284: dispara 1 vez por plano na sessão, no clique final, antes de ir para a Cakto */
+    trackOnce("ic:" + plan, "InitiateCheckout", { content_name: plan, value: total, currency: "BRL", num_items: 1 }, true);
+    track("GoToCheckout", { plan: plan, value: total, currency: "BRL" });
     setTimeout(function () {
       setTimeout(function () { sending = false; btn.disabled = false; renderAll(); $("submitErr").textContent = "O pagamento não abriu? Seu pedido está salvo. Toque em finalizar de novo."; $("submitErr").classList.add("on"); }, 8000);
       location.href = withUtms(CHECKOUT[plan]);
