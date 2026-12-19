@@ -5,16 +5,17 @@
   if(o&&o.recipientName){
     msg+="\n\n*Pedido "+o.code+"*"+
       "\nExperiência: "+(o.experience==="kids"?"Kids":"Story")+
-      "\nPara: "+o.recipient+
+      (o.recipient?"\nPara: "+o.recipient:"")+
       "\nNome na letra: "+o.recipientName+(o.pronunciation?" (pronúncia: "+o.pronunciation+")":"")+
       "\nOcasião: "+o.moment+
       (o.aboutPerson?"\nComo é: "+o.aboutPerson:"")+
       "\nHistória: "+o.specialStory+
       (o.feeling?"\nMensagem: "+o.feeling:"")+
       (o.words&&o.words.length?"\nPalavras: "+o.words.join(", "):"")+
-      "\nEstilo: "+o.style+
-      "\nComprador: "+o.fullName+
-      (o.email?"\nE-mail: "+o.email:"");
+      (o.style?"\nEstilo: "+o.style:"")+
+      (o.fullName?"\nComprador: "+o.fullName:"")+
+      (o.email?"\nE-mail: "+o.email:"")+
+      (o.style?"":"\n\n*Para completar* (responda aqui mesmo):\n• Quem é essa pessoa para você?\n• Como se pronuncia o nome?\n• Estilo: louvor emocionante, worship, gospel acústico, piano ou infantil?");
     var c=document.getElementById("code"); c.textContent="Seu pedido: "+o.code; c.hidden=false;
   }
   if(msg.length>1800) msg=msg.slice(0,1797)+"…";
