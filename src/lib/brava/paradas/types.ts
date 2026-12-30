@@ -28,6 +28,15 @@ interface ParadaNodeBase {
   status: ParadaNodeStatus;
   statusUpdatedAt?: string;
   statusUpdatedByName?: string;
+  /**
+   * Reference dates from the official macrocronograma (.mpp) — purely
+   * informational ("previsto"), never edited from this panel's UI, so a
+   * later cronograma revision can refresh them without touching anyone's
+   * manual folder-status work. A node with no known schedule (a brand-new
+   * parada built from the generic template) simply omits them.
+   */
+  plannedStart?: string | null;
+  plannedEnd?: string | null;
 }
 
 /** One deliverable/"pasta" — the card the SharePoint folder check lands on. */

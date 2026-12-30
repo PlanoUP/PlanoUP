@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, X } from "lucide-react";
+import { CalendarDays, Lock, X } from "lucide-react";
 import { ParadaNode, ParadaNodeStatus, isParadaItem } from "@/lib/brava/paradas/types";
 import { cn } from "@/lib/brava/cn";
 import { STATUS_LABEL } from "./statusStyles";
+import { formatPlannedRange } from "./formatPlanned";
 
 const ITEM_STATUSES: ParadaNodeStatus[] = ["SEM_ARQUIVO", "EM_ANDAMENTO", "CONCLUIDO", "CANCELADO"];
 const MARCO_STATUSES: ParadaNodeStatus[] = ["SEM_ARQUIVO", "CONCLUIDO", "CANCELADO"];
@@ -34,6 +35,7 @@ export default function ParadaNodeEditModal({
   const [sharepointFolderUrl, setSharepointFolderUrl] = useState(item?.sharepointFolderUrl ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const planned = formatPlannedRange(node.plannedStart, node.plannedEnd);
 
   async function handleSave() {
     setSaving(true);
@@ -61,6 +63,12 @@ export default function ParadaNodeEditModal({
           <div>
             <p className="font-mono text-[11px] font-bold text-brava-text-secondary">{node.code}</p>
             <h3 className="text-[15px] font-extrabold leading-snug text-brava-blue-dark">{node.title}</h3>
+            {planned && (
+              <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-medium text-brava-text-secondary">
+                <CalendarDays className="h-3.5 w-3.5" />
+                Previsto no macrocronograma: {planned}
+              </p>
+            )}
           </div>
           <button type="button" onClick={onClose} className="text-brava-text-secondary hover:text-brava-text">
             <X className="h-5 w-5" />

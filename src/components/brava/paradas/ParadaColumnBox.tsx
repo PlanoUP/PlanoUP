@@ -34,6 +34,9 @@ export default function ParadaColumnBox({
         className={cn("flex items-center justify-between gap-2 border-b px-3 py-2 text-left", AGGREGATE_BAR_CLASSES[status])}
       >
         <div>
+          {column.targetLabel && (
+            <p className="text-[9.5px] font-bold uppercase tracking-wide opacity-70">{column.targetLabel}</p>
+          )}
           <p className="text-[12.5px] font-extrabold leading-tight">{column.title}</p>
           <p className="text-[10px] font-semibold opacity-80">
             {done}/{total} concluídos

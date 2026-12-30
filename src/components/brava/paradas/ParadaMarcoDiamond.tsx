@@ -2,6 +2,7 @@
 
 import { ParadaMarco } from "@/lib/brava/paradas/types";
 import { cn } from "@/lib/brava/cn";
+import { formatPlannedRange } from "./formatPlanned";
 
 const DIAMOND_CLASSES: Record<ParadaMarco["status"], string> = {
   SEM_ARQUIVO: "border-brava-border bg-brava-white",
@@ -27,6 +28,7 @@ export default function ParadaMarcoDiamond({
   onClick: () => void;
 }) {
   const cancelled = marco.status === "CANCELADO";
+  const planned = formatPlannedRange(marco.plannedStart, marco.plannedEnd);
   return (
     <button
       type="button"
@@ -55,6 +57,7 @@ export default function ParadaMarcoDiamond({
       >
         {marco.title}
       </span>
+      {planned && <span className="text-[9px] font-medium text-brava-text-secondary/80">{planned}</span>}
     </button>
   );
 }

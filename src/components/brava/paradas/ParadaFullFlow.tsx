@@ -52,8 +52,10 @@ export default function ParadaFullFlow({
 
   const iniciacao = project.columns.find((c) => c.id === "iniciacao")!;
   const basico = project.columns.find((c) => c.id === "planejamento-basico")!;
-  const detalhado = project.columns.find((c) => c.id === "planejamento-detalhado")!;
   const encerramento = project.columns.find((c) => c.id === "encerramento")!;
+  // Detalhado is per-target (one unit's Detalhado list is unrelated to the
+  // other's — different items, dates and progress), same idiom as Execução.
+  const detalhadoCols = project.columns.filter((c) => c.id.startsWith("planejamento-detalhado__"));
   const execucaoCols = {
     pre: project.columns.filter((c) => c.id.startsWith("execucao-pre__")),
     parada: project.columns.filter((c) => c.id.startsWith("execucao-parada__")),
@@ -79,7 +81,11 @@ export default function ParadaFullFlow({
           <ParadaGroupLabel code="1.2" title="Planejamento" status={groupStatus("planejamento")} done={planejamentoCount.done} total={planejamentoCount.total} />
           <div className="flex items-start gap-3">
             <ColumnWithMarcos project={project} column={basico} canEdit={canEdit} onSelectNode={onSelectNode} />
-            <ColumnWithMarcos project={project} column={detalhado} canEdit={canEdit} onSelectNode={onSelectNode} />
+            {detalhadoCols
+              .sort((a, b) => a.order - b.order)
+              .map((col) => (
+                <ColumnWithMarcos key={col.id} project={project} column={col} canEdit={canEdit} onSelectNode={onSelectNode} />
+              ))}
           </div>
         </div>
 

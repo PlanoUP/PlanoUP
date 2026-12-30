@@ -16,9 +16,35 @@ async function ensureSeeded(): Promise<void> {
   }
 }
 
+/**
+ * Real macrocronograma import (30/12/2026, Rev. 01) for "parada-2027-u270-u260"
+ * — replaces the earlier diagram-derived placeholder structure (generic
+ * template, every item at 0%) with the official .mpp's real phases/items/
+ * gates, dates and progress. The item set itself changed shape (different
+ * titles, different gate numbering — P1/PVC2/P2/... instead of the old
+ * PVC0/P3/P4/...), so old and new node ids don't line up; this is a
+ * wholesale replace, same as a tank's first real-schedule import in
+ * tanksRepo.ts. stillStale checks the seed's own new docRef against
+ * whatever is live, so this fires exactly once per revision and never
+ * re-fires once applied — a later manual edit to a node survives untouched
+ * since nothing here runs again after the docRef matches.
+ */
+const MACROCRONOGRAMA_REV01_DOC_REF_PREFIX = "Macrocronograma Paradas Refino 2027";
+
+async function reconcileMacrocronograma2027Rev01(): Promise<void> {
+  const seed = PARADAS_SEED.find((p) => p.id === "parada-2027-u270-u260");
+  if (!seed) return;
+  const sql = getSql();
+  const rows = await sql.query("SELECT data FROM paradas WHERE id = $1", ["parada-2027-u270-u260"]);
+  const current = rows[0]?.data as ParadaProject | undefined;
+  if (!current || current.docRef?.startsWith(MACROCRONOGRAMA_REV01_DOC_REF_PREFIX)) return;
+  await saveParada(seed);
+}
+
 export async function listParadas(): Promise<ParadaProject[]> {
   await ensureSchema();
   await ensureSeeded();
+  await reconcileMacrocronograma2027Rev01();
   const sql = getSql();
   const rows = await sql.query("SELECT data FROM paradas ORDER BY id");
   return rows.map((r: Record<string, unknown>) => r.data as ParadaProject);
@@ -27,6 +53,7 @@ export async function listParadas(): Promise<ParadaProject[]> {
 export async function getParada(id: string): Promise<ParadaProject | null> {
   await ensureSchema();
   await ensureSeeded();
+  await reconcileMacrocronograma2027Rev01();
   const sql = getSql();
   const rows = await sql.query("SELECT data FROM paradas WHERE id = $1", [id]);
   return rows[0]?.data ?? null;
